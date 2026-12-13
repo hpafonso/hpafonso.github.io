@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-13_
+_Last updated: 2026-12-13 (workflow: Claude runs git, Rui calls the merge)_
 
 ---
 
@@ -187,18 +187,22 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 
 ## 7. Workflow — every phase is a GitHub issue
 
-**Setup:** Rui works from the macOS terminal with two tabs. Claude Code runs in one tab, and Rui does git himself in the other.
+**Setup:** Claude handles all git and GitHub work end to end. Rui doesn't run git commands himself.
 
-**Rule: Claude never runs git write commands.** No `git add`, `commit`, `push`, `checkout -b`, `merge`, `rebase` or `reset`. Read-only commands such as `git status`, `git diff` and `git log` are fine. When a chunk of work is ready, stop and tell Rui. Suggest a commit message that references the issue, and say which files changed. Claude may create GitHub issues, and read issues and PRs, with `gh` when Rui asks. Rui opens and merges the PRs himself.
+**Rule: Claude does everything up to the merge; the merge is Rui's call.**
+- Claude creates the branch, commits, pushes, opens the PR and updates the issue.
+- **Claude never merges a PR.** When the PR is ready and CI is green, stop and tell Rui. Wait for his explicit "merge" call, then merge (squash) and clean up.
+- **Commit and push only when every local check passes:** type check, build, unit tests (when any exist) and, from Phase 2 on, the full Playwright suite. If anything fails, fix it first. Never commit or push red work, and never skip or weaken a test to get to green.
+- Never force-push, rewrite published history or push directly to `main`.
 
 **Rule: no work happens without an issue.** Each phase in §8 is exactly **one GitHub issue** in `hpafonso/hpafonso.github.io`. Follow this flow:
 
-1. **Create the issues first.** At the start of the project, create one issue per phase using the titles, descriptions and acceptance criteria in §8 (`gh issue create`, or ask Rui to create them). Add the label `phase` and number the titles, e.g. `Phase 3 — Design system & layout`. Post-launch items get the label `backlog`.
+1. **Create the issues first.** At the start of the project, create one issue per phase using the titles, descriptions and acceptance criteria in §8 (`gh issue create`). Add the label `phase` and number the titles, e.g. `Phase 3 — Design system & layout`. Post-launch items get the label `backlog`. *(Done: phases are #1–#9, backlog is #10–#13.)*
 2. **One phase at a time, in order.** Don't start a phase until the previous phase's PR is merged. Don't pull work from a later phase into the current one. If something comes up that belongs elsewhere, comment on the right issue or open a new `backlog` issue.
-3. **Branch per issue** (Rui creates it), named `phase-<n>-<short-name>` (e.g. `phase-3-design-system`). Before starting, check with `git branch --show-current` that you're on the right branch.
-4. **Small commits.** Pause at sensible points so Rui can commit. Suggested messages reference the issue (`#<issue>`).
-5. **Pull request** (Rui opens it): the description says `Closes #<issue>`, summarises what changed, and ticks off each acceptance criterion. Claude drafts the PR text when asked.
-6. **Merge only when CI is green** (from Phase 2 on, that means the Playwright suite passes). Rui reviews and merges.
+3. **Branch per issue** (Claude creates it from an up-to-date `main`), named `phase-<n>-<short-name>` (e.g. `phase-3-design-system`).
+4. **Small commits**, each referencing the issue (`#<issue>`), made only when the local checks pass.
+5. **Pull request** (Claude opens it): the description says `Closes #<issue>`, summarises what changed, and ticks off each acceptance criterion.
+6. **Merge only when CI is green and Rui says so.** Claude reports the PR link and CI status, then waits. After Rui's call: squash-merge, delete the branch, pull `main`.
 7. Every phase from Phase 4 onward **adds or updates Playwright tests** for what it builds. A phase isn't done without its tests.
 8. When a decision changes, update this CLAUDE.md in the same PR.
 
