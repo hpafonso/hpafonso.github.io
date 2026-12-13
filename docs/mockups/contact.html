@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Arcade Night (mockup)</title>
+<!-- Design reference only, exported from the approved mockup. Rebuild it as Next.js components; don't copy this file into the app. -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2C0734}
+a{color:#D975DB}a:hover{color:#FFFFFF}
+.px{font-family:'Press Start 2P',monospace}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 #12021A !important}
+.nl:hover{background:#5B0E6B !important}
+.card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 #12021A !important}
+.bob{animation:bob 1.4s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.blink{animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.in::placeholder{color:#B99BBD}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #2C0734; font-family: Inter, sans-serif; color: #F4E8F5; background-image: radial-gradient(#5B0E6B 1.5px, transparent 1.5px); background-size: 24px 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; background: #1A0420; border-bottom: 4px solid #912D9B">
+<a href="home.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none">
+<img src="../../public/logo_hpafonso.png" alt="HP Afonso logo" style="width: 48px; height: 48px; border: 3px solid #D975DB; display: block">
+<span class="px" style="font-size: 12px; color: #FFFFFF; line-height: 1.6">RUI RODRIGUES<br><span style="color: #D975DB; font-size: 9px">QA ANALYST</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px">
+<a class="px nl" href="home.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: transparent; color: #EBD9EE">HOME</a>
+<a class="px nl" href="resume.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: transparent; color: #EBD9EE">RESUME</a>
+<a class="px nl" href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: transparent; color: #EBD9EE">PROJECTS</a>
+<a class="px nl" href="quality.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: transparent; color: #EBD9EE">QUALITY LOG</a>
+<a class="px nl" href="contact.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: #912D9B; color: #FFFFFF; box-shadow: 4px 4px 0 #12021A">▶ CONTACT</a>
+</nav>
+</header>
+<main style="max-width: 1100px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-direction: column; gap: 44px">
+<section style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p class="px" style="margin: 0; font-size: 11px; color: #D975DB">GAME OVER? NOT YET.</p>
+<h1 class="px" style="margin: 0; font-size: 36px; line-height: 1.4; color: #FFFFFF">CONTINUE? <span class="blink" aria-live="off" style="color: #D975DB; display: inline-block; min-width: 1ch"><span id="countdown">9</span></span></h1>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #EBD9EE; max-width: 460px">Looking for a QA Analyst who also understands how products get built? Let's talk.</p>
+</section>
+<section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<form style="flex: 1 1 520px; min-width: 0; background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<h2 class="px" style="margin: 0; font-size: 14px; color: #FFFFFF">SEND A MESSAGE</h2>
+<div style="display: flex; flex-direction: column; gap: 10px"><label for="cn" class="px" style="font-size: 10px; color: #D975DB">YOUR NAME</label><input class="in" id="cn" placeholder="Jane Doe" style="font: inherit; font-size: 17px; min-height: 52px; padding: 0 14px; color: #FFFFFF; background: #2C0734; border: 4px solid #1A0420"></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><label for="ce" class="px" style="font-size: 10px; color: #D975DB">YOUR EMAIL</label><input class="in" id="ce" placeholder="jane@company.com" style="font: inherit; font-size: 17px; min-height: 52px; padding: 0 14px; color: #FFFFFF; background: #2C0734; border: 4px solid #1A0420"></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><label for="cm" class="px" style="font-size: 10px; color: #D975DB">MESSAGE</label><textarea class="in" id="cm" placeholder="Hi Rui, …" rows="5" style="font: inherit; font-size: 17px; padding: 12px 14px; color: #FFFFFF; background: #2C0734; border: 4px solid #1A0420; resize: vertical"></textarea></div>
+<button class="px btn" type="button" style="align-self: flex-start; min-height: 52px; padding: 0 22px; font-size: 12px; color: #FFFFFF; background: #912D9B; border: 4px solid #1A0420; box-shadow: 6px 6px 0 #12021A; cursor: pointer">SEND MESSAGE ▶</button>
+</form>
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<a class="card" href="#" style="text-decoration: none; background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; min-height: 64px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span class="px" style="font-size: 10px; color: #D975DB">EMAIL</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF; overflow-wrap: anywhere; text-align: right">[your.email@example.com]</span></a>
+<a class="card" href="#" style="text-decoration: none; background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; min-height: 64px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span class="px" style="font-size: 10px; color: #D975DB">LINKEDIN</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF; overflow-wrap: anywhere; text-align: right">[your profile]</span></a>
+<a class="card" href="https://github.com/hpafonso" style="text-decoration: none; background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; min-height: 64px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span class="px" style="font-size: 10px; color: #D975DB">GITHUB</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF; overflow-wrap: anywhere; text-align: right">hpafonso</span></a>
+<a class="card" href="#" style="text-decoration: none; background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; min-height: 64px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span class="px" style="font-size: 10px; color: #D975DB">CV</span><span style="font-size: 16px; font-weight: 600; color: #FFFFFF; overflow-wrap: anywhere; text-align: right">Download PDF ⬇</span></a>
+<div style="display: flex; align-items: center; gap: 18px; padding-top: 16px">
+<img class="bob" src="../../public/ghost-curious.png" alt="" style="width: 144px; height: 162px; image-rendering: pixelated; display: block; flex: none">
+<div style="background: #FFFFFF; border: 4px solid #1A0420; box-shadow: 6px 6px 0 #12021A; padding: 14px 16px"><p class="px" style="margin: 0; font-size: 10px; line-height: 1.9; color: #2C0734">I'll float your message straight to Rui's inbox.</p></div>
+</div>
+</aside>
+</section>
+</main>
+<footer style="margin-top: 32px; padding: 28px 32px; background: #1A0420; border-top: 4px solid #5B0E6B; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<p class="px" style="margin: 0; font-size: 9px; color: #D975DB; line-height: 1.8">© 2026 RUI RODRIGUES · HPAFONSO.GITHUB.IO</p>
+<p style="margin: 0; font-family: Inter, sans-serif; font-size: 14px; color: #EBD9EE">Built with Next.js &amp; Claude Code · Tested with Playwright on every deploy</p>
+</footer>
+</div>
+<script>
+let n = 9; const el = document.getElementById('countdown');
+setInterval(() => { n = n === 0 ? 9 : n - 1; el.textContent = n; }, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albergue case study · Arcade Night (mockup)</title>
+<!-- Design reference only, exported from the approved mockup. Rebuild it as Next.js components; don't copy this file into the app. -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2C0734}
+a{color:#D975DB}a:hover{color:#FFFFFF}
+.px{font-family:'Press Start 2P',monospace}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 #12021A !important}
+.nl:hover{background:#5B0E6B !important}
+.card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 #12021A !important}
+.bob{animation:bob 1.4s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.blink{animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:none}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #2C0734; font-family: Inter, sans-serif; color: #F4E8F5; background-image: radial-gradient(#5B0E6B 1.5px, transparent 1.5px); background-size: 24px 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; background: #1A0420; border-bottom: 4px solid #912D9B">
+<a href="home.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none">
+<img src="../../public/logo_hpafonso.png" alt="HP Afonso logo" style="width: 48px; height: 48px; border: 3px solid #D975DB; display: block">
+<span class="px" style="font-size: 12px; color: #FFFFFF; line-height: 1.6">RUI RODRIGUES<br><span style="color: #D975DB; font-size: 9px">QA ANALYST</span></span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px">
+<a class="px nl" href="home.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: transparent; color: #EBD9EE">HOME</a>
+<a class="px nl" href="resume.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: transparent; color: #EBD9EE">RESUME</a>
+<a class="px nl" href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: #912D9B; color: #FFFFFF; box-shadow: 4px 4px 0 #12021A">▶ PROJECTS</a>
+<a class="px nl" href="quality.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: transparent; color: #EBD9EE">QUALITY LOG</a>
+<a class="px nl" href="contact.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 10px; text-decoration: none; background: transparent; color: #EBD9EE">CONTACT</a>
+</nav>
+</header>
+<main style="max-width: 1100px; margin: 0 auto; padding: 56px 32px 40px; display: flex; flex-direction: column; gap: 56px">
+<a class="px" href="projects.html" style="font-size: 10px; text-decoration: none">◀ BACK TO PROJECTS</a>
+<section style="display: flex; flex-direction: column; gap: 22px">
+<p class="px" style="margin: 0; font-size: 11px; color: #D975DB">CASE STUDY · WORLD 1</p>
+<h1 class="px" style="margin: 0; font-size: 38px; line-height: 1.45; color: #FFFFFF">Albergue das Veigas</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #EBD9EE; max-width: 760px">A website for my family's albergue (hostel), with sign-in by one-time codes and a database behind it.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a class="px btn" href="https://albergue-das-veigas.vercel.app" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; font-size: 12px; color: #FFFFFF; text-decoration: none; background: #912D9B; border: 4px solid #1A0420; box-shadow: 6px 6px 0 #12021A">▶ VISIT LIVE SITE</a>
+<a class="px btn" href="quality.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; font-size: 12px; color: #FFFFFF; text-decoration: none; background: #2C0734; border: 4px solid #D975DB; box-shadow: 6px 6px 0 #12021A">SEE TEST RESULTS</a>
+</div>
+</section>
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 8; background: #4A0B57; border: 4px solid #1A0420; box-shadow: 10px 10px 0 #12021A; color: #D975DB; display: flex; align-items: center; justify-content: center; font-size: 15px">Main screenshot of the albergue site</div>
+<section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p class="px" style="margin: 0; font-size: 10px; color: #D975DB">MY ROLE</p><p style="margin: 0; font-size: 16px; line-height: 1.6">Product owner, QA and test strategy. Code written with Claude Code.</p></div>
+<div style="background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p class="px" style="margin: 0; font-size: 10px; color: #D975DB">STATUS</p><p style="margin: 0; font-size: 16px; line-height: 1.6">Live on Vercel; moving to its own domain.</p></div>
+<div style="background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p class="px" style="margin: 0; font-size: 10px; color: #D975DB">TIMELINE</p><p style="margin: 0; font-size: 16px; line-height: 1.6">[Start date] – ongoing</p></div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="px" style="margin: 0; font-size: 18px; color: #FFFFFF">THE BRIEF</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #EBD9EE">[Why the albergue needed a site, who uses it, and what it had to do. Two or three sentences in your own words.]</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="px" style="margin: 0; font-size: 18px; color: #FFFFFF">WHAT I BUILT</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #EBD9EE">A Next.js site with a Supabase database, email one-time codes sent through Resend, and SMS codes on the way.</p>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 18px">
+<h2 class="px" style="margin: 0; font-size: 18px; color: #FFFFFF">STACK</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span style="font-size: 14px; font-weight: 600; padding: 8px 12px; background: #2C0734; color: #F4E8F5; border: 2px solid #912D9B">Next.js</span><span style="font-size: 14px; font-weight: 600; padding: 8px 12px; background: #2C0734; color: #F4E8F5; border: 2px solid #912D9B">Supabase</span><span style="font-size: 14px; font-weight: 600; padding: 8px 12px; background: #2C0734; color: #F4E8F5; border: 2px solid #912D9B">Resend</span><span style="font-size: 14px; font-weight: 600; padding: 8px 12px; background: #2C0734; color: #F4E8F5; border: 2px solid #912D9B">Playwright</span><span style="font-size: 14px; font-weight: 600; padding: 8px 12px; background: #2C0734; color: #F4E8F5; border: 2px solid #912D9B">Vercel</span><span style="font-size: 14px; font-weight: 600; padding: 8px 12px; background: #2C0734; color: #F4E8F5; border: 2px solid #912D9B">Cloudflare (planned)</span></div>
+</section>
+<section style="background: #4A0B57; border: 4px solid #1A0420; box-shadow: 8px 8px 0 #12021A; padding: 36px; display: flex; flex-direction: column; gap: 26px">
+<h2 class="px" style="margin: 0; font-size: 18px; color: #FFFFFF">HOW I TESTED IT</h2>
+<div style="display: flex; gap: 18px; align-items: flex-start">
+<span class="px" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #912D9B; border: 3px solid #1A0420; font-size: 12px; color: #FFFFFF">1</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Automated suite on every change</p><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #EBD9EE">A Playwright suite runs whenever new work lands, so regressions show up before they reach the live site.</p></div>
+</div>
+<div style="display: flex; gap: 18px; align-items: flex-start">
+<span class="px" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #912D9B; border: 3px solid #1A0420; font-size: 12px; color: #FFFFFF">2</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Hand-written tests against the live deploy</p><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #EBD9EE">I write my own Playwright tests against the Vercel deploy to sharpen my automation skills.</p></div>
+</div>
+<div style="display: flex; gap: 18px; align-items: flex-start">
+<span class="px" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #912D9B; border: 3px solid #1A0420; font-size: 12px; color: #FFFFFF">3</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Verification flows</p><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #EBD9EE">Email one-time codes checked end to end: request, receive, enter, reject expired codes.</p></div>
+</div>
+<div style="display: flex; gap: 18px; align-items: flex-start">
+<span class="px" style="flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #912D9B; border: 3px solid #1A0420; font-size: 12px; color: #FFFFFF">4</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">[Exploratory testing]</p><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #EBD9EE">[What you check by hand before a release: devices, browsers, edge cases]</p></div>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div data-picture-slot style="aspect-ratio: 4 / 3; background: #4A0B57; border: 4px solid #1A0420; color: #D975DB; display: flex; align-items: center; justify-content: center; font-size: 14px">Mobile screenshot</div>
+<div data-picture-slot style="aspect-ratio: 4 / 3; background: #4A0B57; border: 4px solid #1A0420; color: #D975DB; display: flex; align-items: center; justify-content: center; font-size: 14px">Playwright report screenshot</div>
+</section>
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+<img class="bob" src="../../public/ghost-net.png" alt="" style="width: 204px; height: 162px; image-rendering: pixelated; display: block">
+<div style="position: relative; max-width: 340px; background: #FFFFFF; border: 4px solid #1A0420; box-shadow: 6px 6px 0 #12021A; padding: 16px 18px">
+<p class="px" style="margin: 0; font-size: 10px; line-height: 1.9; color: #2C0734">WORLD 1 CLEAR! [What you learned or would do next.]</p>
+</div>
+</section>
+</main>
+<footer style="margin-top: 32px; padding: 28px 32px; background: #1A0420; border-top: 4px solid #5B0E6B; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<p class="px" style="margin: 0; font-size: 9px; color: #D975DB; line-height: 1.8">© 2026 RUI RODRIGUES · HPAFONSO.GITHUB.IO</p>
+<p style="margin: 0; font-family: Inter, sans-serif; font-size: 14px; color: #EBD9EE">Built with Next.js &amp; Claude Code · Tested with Playwright on every deploy</p>
+</footer>
+</div>
+
+</body>
+</html>
