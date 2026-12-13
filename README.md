@@ -23,23 +23,40 @@ npm run build      # static export into ./out
 npm start          # serves ./out at http://localhost:3000
 ```
 
-Other scripts:
+## Tests
+
+End-to-end tests use [Playwright](https://playwright.dev/) and run against the
+static build in `./out`, at a desktop and a mobile (Pixel 7) viewport.
+
+```bash
+npx playwright install chromium   # first time only
+npm run build                     # tests need a fresh ./out
+npm test                          # run the suite
+npm run test:report               # open the HTML report
+```
 
 | Script | What it does |
 |---|---|
+| `npm test` | Playwright suite (serves `./out` on port 4173 automatically) |
+| `npm run test:report` | Open the last Playwright HTML report |
 | `npm run typecheck` | TypeScript check with no output files |
 
-## Deploys
+## CI and deploys
 
 `.github/workflows/deploy.yml` runs on every push and pull request to `main`:
-install → type check → build. On `main` it then deploys `./out` to GitHub Pages
-(Settings → Pages → Source: **GitHub Actions**).
+
+1. **Build**: install → type check → static export.
+2. **Playwright tests**: the suite runs against that exact build. The HTML
+   report is uploaded as the `playwright-report` workflow artifact.
+3. **Deploy** (only on `main`): publishes `./out` to GitHub Pages, and **only
+   runs if the build and every test passed**.
 
 ## Project layout
 
 | Path | What's there |
 |---|---|
 | `app/` | Next.js App Router pages |
+| `tests/` | Playwright specs |
 | `public/` | Static assets (logo, mascot sprites) |
 | `docs/mockups/` | Approved design mockups (reference only, not shipped) |
 | `CLAUDE.md` | Project brief and decisions |

@@ -194,6 +194,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - **Claude never merges a PR.** When the PR is ready and CI is green, stop and tell Rui. Wait for his explicit "merge" call, then merge (squash) and clean up.
 - **Commit and push only when every local check passes:** type check, build, unit tests (when any exist) and, from Phase 2 on, the full Playwright suite. If anything fails, fix it first. Never commit or push red work, and never skip or weaken a test to get to green.
 - Never force-push, rewrite published history or push directly to `main`.
+- **`main` is protected** (set up in Phase 2): changes land only through a PR, the `Build` and `Playwright tests` checks must pass before merging, force-pushes and deletion are blocked, and the rules apply to admins too.
 
 **Rule: no work happens without an issue.** Each phase in §8 is exactly **one GitHub issue** in `hpafonso/hpafonso.github.io`. Follow this flow:
 
