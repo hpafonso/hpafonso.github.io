@@ -1,0 +1,269 @@
+# Portfolio site — project brief for Claude Code
+
+Living document from the planning sessions. It records every decision made so far.
+Treat it as the source of truth; ask before deviating from it.
+
+_Last updated: 2026-12-13_
+
+---
+
+## 1. What we're building
+
+A personal portfolio + interactive resume for **Rui Rodrigues**, QA Analyst (Porto, Portugal).
+
+- Showcases the products Rui builds with Claude Code, starting with the **Albergue das Veigas** site.
+- Doubles as a QA showcase: the site itself is tested with **Playwright** in CI and only deploys when the tests pass. The test results are shown on the site.
+- Audience: recruiters and hiring managers for QA Tester / QA Analyst roles.
+- Language: English for now. A PT/EN toggle is an optional later addition.
+
+### Tone rules
+- Use game-UI wording for the theme only (PRESS START, level select, save data, CONTINUE?).
+- **Do not** say Rui is a gamer, and do not mention any games or franchises by name. No Pokémon, Crash Bandicoot, Spyro or similar.
+- **No third-party characters, logos or game art anywhere**, including sprites, icons, backgrounds and easter eggs. All art is original.
+- Be honest about AI assistance: "Built with Claude Code. I own the product decisions, QA and test strategy."
+
+---
+
+## 2. Hosting & stack
+
+| Decision | Value |
+|---|---|
+| Framework | **Next.js** with static export (`output: 'export'`, `images: { unoptimized: true }`) |
+| Hosting | **GitHub Pages**, user site |
+| GitHub account | `hpafonso` (it also holds the albergue project) |
+| Repo name | `hpafonso.github.io`, so no `basePath` is needed |
+| URL | `https://hpafonso.github.io` |
+| Custom domain | **None for now** (may be added later) |
+| Tests | Playwright (TypeScript) |
+| CI/CD | GitHub Actions: install → build → Playwright tests → deploy to Pages **only if all tests pass** |
+
+### CI details
+- Run the Playwright suite against the static build, for example `npx serve out` or Playwright's `webServer`.
+- Generate the Playwright HTML report, and publish the pass/fail summary on the site's Quality Log page. Real numbers fill the placeholders: tests, duration, last run, commit. Linking the full HTML report is a bonus.
+- Test at desktop and mobile widths.
+
+### Privacy / security
+- The **albergue repo stays private**: it holds API keys, Supabase config and possibly guest data. On the portfolio, show it only through screenshots and the live link.
+- Never commit secrets to the portfolio repo.
+
+---
+
+## 3. Visual design — "Arcade Night" (Design A, chosen)
+
+**The approved mockups are in the repo at `docs/mockups/`**: one standalone HTML page per page of the site (`home.html`, `resume.html`, `projects.html`, `albergue.html`, `quality.html`, `contact.html`). Open them in a browser to see them; they link to each other, the resume level select works, and the contact countdown runs. They load images from `../../public/`.
+
+- **They are the visual source of truth.** Match their layout, spacing, colours, type sizes, borders, shadows and copy. Before building a page, read its mockup's HTML for the exact values.
+- **They are a reference, not code to ship.** Rebuild each page as Next.js components with the shared design tokens from Phase 3. Don't copy the files into the app, and don't keep their inline styles.
+- If a mockup and the text in §5 disagree, ask Rui.
+- The original design canvas (Rui's Claude account only): https://claude.ai/artifact/UDFk3SbC3a3vjgbKxtogSJ, page "Design A · Arcade Night".
+Design B ("Pocket Console", light lilac) was **not chosen**. Only its Contact layout was reused (see §5).
+
+### Colour tokens (taken from Rui's logo)
+| Token | Hex | Use |
+|---|---|---|
+| `night` | `#2C0734` | Page background |
+| `ink` | `#1A0420` | Nav/footer background, outlines, borders |
+| `shadow` | `#12021A` | Hard pixel drop shadows |
+| `panel` | `#4A0B57` | Cards / panels (passes contrast with lilac labels) |
+| `deep` | `#5B0E6B` | Background dot grid, hover states |
+| `mid` | `#3E0A49` | Map panel background |
+| `signature` | `#912D9B` | Buttons, active nav, highlights |
+| `lilac` | `#D975DB` | Kickers, labels, links, accents |
+| `text` | `#F4E8F5` / `#EBD9EE` | Body text on dark |
+| `white` | `#FFFFFF` | Headings, button text |
+| `pass` | `#7CF29A` | PASS chips, the "bug" colour |
+| `gold` | `#F2C14E` | Mascot eyes / net hoop only |
+
+### Typography
+- Headings, labels, buttons and nav: **Press Start 2P** (Google Fonts).
+- Body text: **Inter** (400/500/600/700). Never set paragraphs in the pixel font.
+
+### Visual language
+- Background: `#2C0734` with a radial dot grid (`#5B0E6B`, 1.5px dots every 24px).
+- Panels: `panel` fill, 4px `ink` border, `8px 8px 0 #12021A` hard shadow, no border radius.
+- Buttons: chunky, 4px border, hard shadow. On hover they shift down-right by 3px and the shadow shrinks.
+- Cards lift on hover (translate -3px, bigger shadow).
+- Animations use `steps()` timing for an 8-bit feel: the mascot bobs, cursors and countdowns blink.
+- Nav: `ink` bar with a 4px `signature` bottom border. The logo sits at 48px with a lilac border, then "RUI RODRIGUES / QA ANALYST". The active link is filled `signature` and starts with "▶ ".
+- Footer: "© 2026 RUI RODRIGUES · HPAFONSO.GITHUB.IO" and "Built with Next.js & Claude Code · Tested with Playwright on every deploy".
+
+### Logo
+- Rui's own logo (purple, made by a friend for his Twitch). File: `logo_hpafonso.png`.
+- Used **only small**: in the nav brand and as the favicon. It is **not** used large in the home hero; the mascot is there instead.
+
+---
+
+## 4. Mascot — the hooded ghost
+
+Original character: a small hooded spirit in a purple cloak, with glowing gold eyes in a dark hood and a curled hood tip. Small mitten hands float beside the body, and the cloak's hem crumbles into drifting pixels.
+- **Name:** TBD.
+- Not based on any existing character. Keep it that way in any redraw.
+
+### Sprites (pixel art, 1x source files)
+| Pose | File | Size (px) | Used on |
+|---|---|---|---|
+| Mischievous | `ghost-mischievous.png` | 48×54 | Home tip section, Resume |
+| Happy | `ghost-happy.png` | 48×54 | Quality Log (all green) |
+| Curious | `ghost-curious.png` | 48×54 | Projects, Contact |
+| With bug net | `ghost-net.png` | 68×54 | Home hero (large), Albergue case study |
+
+Rendering rules:
+- Always scale by **whole numbers** with `image-rendering: pixelated`. 3× is the normal page size (144×162; net 204×162). 6× is the home hero size (net 408×324).
+- Decorative instances get `alt=""` when a speech bubble next to them carries the meaning. The hero gets `alt="Hooded ghost mascot holding a bug net"`.
+- Speech bubbles: white box, 4px `ink` border, hard shadow, Press Start 2P at 10px, `#2C0734` text.
+
+### Future animation (agreed: later, after launch)
+- Export the body, each hand and the net as **separate layers** and animate them independently with CSS `steps()` keyframes. Ideas: hands bobbing out of sync, a wave or hand-rub loop, cloak pixels flickering and drifting, blinks and eye glances, a net swing on hover or when tests pass.
+- Respect `prefers-reduced-motion`.
+
+---
+
+## 5. Pages & content
+
+Placeholders in `[brackets]` are things Rui still has to provide. Never invent them.
+
+### Home
+- Hero, left: kicker "PLAYER 1 · PORTO, PORTUGAL _" (blinking cursor), then H1 "Hi, I'm Rui. / I find bugs / before users do." with "I find bugs" in lilac. Intro: "QA Analyst since 2020. I test web and retail systems for a living, and I build my own products with AI-assisted development, then test them properly." Buttons: "▶ PRESS START" goes to Projects; "VIEW RESUME" goes to Resume.
+- Hero, right: the **ghost with the bug net** at 6×, bobbing over a small oval shadow, with the speech bubble "Bugs, beware."
+- Stat strip with 3 panels: "6+ YRS" (hands-on QA experience), "E2E · BDD" (regression, acceptance, smoke & Gherkin scenarios), "CI ✓" (this site runs Playwright tests before every deploy).
+- Featured project card: Albergue das Veigas, with a screenshot, short blurb, stack chips and "PLAY CASE STUDY ▶".
+- Mascot tip (mischievous): "Psst… every page on this site is covered by automated tests. Check the Quality Log ▶".
+
+### Resume ("World map · level select")
+- **Interactive:** clicking a level card updates the RPG dialog box below it. The default selection is LV 02.
+  - LV 01 · QAValue · QA Analyst · Sep 2020 – Oct 2024 · "CLEARED ✓". Details: `[what you did there, highlights, tools]`.
+  - LV 02 · Noesis · QA Consultant, client MC Digital · Jan 2025 – present · "IN PROGRESS". Details: functional testing of Worten point-of-sale systems (In-Store Checkout scenarios); regression, acceptance, E2E and smoke testing; BDD scenarios in Gherkin, test batteries in JIRA; POS contingency scenarios (sales and returns when the main tool is down).
+  - LV ?? · "???" · Next level · "LOCKED" · "This level unlocks soon." Don't reveal the 2027 job change publicly.
+- The dialog box has a blinking ▼, with the mischievous ghost beside it.
+- "Inventory · Skills" panel with chip groups:
+  - Testing: Regression, Acceptance, E2E, Smoke, Functional
+  - Methods: BDD/Gherkin, Test case design, Test batteries
+  - Tools: JIRA, Playwright, Git & GitHub, Claude Code
+  - I build with: Next.js, Supabase, Vercel
+- Languages: Portuguese (native), English (fluent), Spanish (conversational).
+- Education: Bachelor in Computer Engineering, Universidade Fernando Pessoa, started 2018 (paused).
+- Button: "⬇ DOWNLOAD CV (PDF)". The CV file is TBD.
+- No self-rated skill bars and no invented stats.
+
+### Projects ("Select a cartridge")
+- Intro: "Products I built with Claude Code. I own the product decisions, the QA and the test strategy for each one."
+- Three cartridge cards (screenshot, status chip, title, blurb, tags):
+  1. Albergue das Veigas: LIVE, links to the case study.
+  2. This portfolio: LIVE, links to the Quality Log.
+  3. `[Next project]`: "LOADING…" / coming soon.
+- Curious ghost: "Pick a cartridge to open its case study."
+
+### Albergue das Veigas case study
+- Back link, kicker "CASE STUDY · WORLD 1", title and summary ("A website for my family's albergue (hostel), with sign-in by one-time codes and a database behind it.").
+- Buttons: "▶ VISIT LIVE SITE" (currently https://albergue-das-veigas.vercel.app; will move to its own domain on Cloudflare, domain TBD) and "SEE TEST RESULTS".
+- Main screenshot. Info panels: My role (product owner, QA and test strategy; code written with Claude Code), Status (live on Vercel, moving to its own domain), Timeline `[start date] – ongoing`.
+- The brief `[in Rui's words]`. What I built: Next.js + Supabase, email one-time codes via Resend, SMS codes coming (Twilio planned).
+- Stack chips: Next.js, Supabase, Resend, Playwright, Vercel, Cloudflare (planned).
+- "How I tested it", in 4 numbered steps: (1) automated Playwright suite on every change; (2) hand-written Playwright tests against the live deploy; (3) end-to-end checks of the verification-code flows; (4) `[exploratory testing]`.
+- Two extra screenshot slots: mobile, and the Playwright report.
+- Ghost with net: "WORLD 1 CLEAR! `[what you learned / next]`".
+
+### Quality Log ("Save data")
+- Intro: every push runs the Playwright suite in GitHub Actions and only deploys if everything passes.
+- Four tiles: RESULT ("ALL GREEN"), TESTS, DURATION, LAST RUN. CI fills in the real values.
+- A table of suites (a real `<table>`): Suite / Spec file / Tests / Status (green PASS chip). Suites: Home, Navigation, Resume level select, Projects & case studies, Contact links, Mobile layout.
+- Happy ghost: "All green! Deploy unlocked." Button: "OPEN FULL REPORT ▶".
+
+### Contact (uses Design B's layout in Arcade Night styling)
+- Top row: kicker "GAME OVER? NOT YET.", H1 "CONTINUE? N" with a live **countdown**: N goes 9 → 0 once per second and loops back to 9, and the digit also blinks (1s `steps(1)` opacity blink, in sync with the tick). Mark it `aria-hidden` or `aria-live="off"` so screen readers don't announce every tick. With `prefers-reduced-motion`, show a static 9. On the right: "Looking for a QA Analyst who also understands how products get built? Let's talk."
+- Left column: "SEND A MESSAGE" form card with Your name, Your email and Message fields, and a "SEND MESSAGE ▶" button.
+  - GitHub Pages can't send email. Use a form service, likely **Formspree** (not decided yet).
+- Right column: link rows for Email `[address]`, LinkedIn `[profile]`, GitHub (hpafonso), and CV (Download PDF ⬇). Below them, the curious ghost: "I'll float your message straight to Rui's inbox."
+
+---
+
+## 6. Quality bar
+- Accessibility: semantic HTML, real `<button>`, `<a>`, `<label>` and `<table>` elements, visible focus states, 4.5:1 text contrast, 44px touch targets, and `aria-label`s where needed.
+- Responsive down to phone width: nav wraps, grids stack.
+- `prefers-reduced-motion` turns off the bobbing and blinking.
+- Playwright tests cover navigation, the resume level select, external links, the contact form validation, the contact countdown (ticks down and loops; use Playwright's clock API) and the mobile layout.
+
+---
+
+## 7. Workflow — every phase is a GitHub issue
+
+**Setup:** Rui works from the macOS terminal with two tabs. Claude Code runs in one tab, and Rui does git himself in the other.
+
+**Rule: Claude never runs git write commands.** No `git add`, `commit`, `push`, `checkout -b`, `merge`, `rebase` or `reset`. Read-only commands such as `git status`, `git diff` and `git log` are fine. When a chunk of work is ready, stop and tell Rui. Suggest a commit message that references the issue, and say which files changed. Claude may create GitHub issues, and read issues and PRs, with `gh` when Rui asks. Rui opens and merges the PRs himself.
+
+**Rule: no work happens without an issue.** Each phase in §8 is exactly **one GitHub issue** in `hpafonso/hpafonso.github.io`. Follow this flow:
+
+1. **Create the issues first.** At the start of the project, create one issue per phase using the titles, descriptions and acceptance criteria in §8 (`gh issue create`, or ask Rui to create them). Add the label `phase` and number the titles, e.g. `Phase 3 — Design system & layout`. Post-launch items get the label `backlog`.
+2. **One phase at a time, in order.** Don't start a phase until the previous phase's PR is merged. Don't pull work from a later phase into the current one. If something comes up that belongs elsewhere, comment on the right issue or open a new `backlog` issue.
+3. **Branch per issue** (Rui creates it), named `phase-<n>-<short-name>` (e.g. `phase-3-design-system`). Before starting, check with `git branch --show-current` that you're on the right branch.
+4. **Small commits.** Pause at sensible points so Rui can commit. Suggested messages reference the issue (`#<issue>`).
+5. **Pull request** (Rui opens it): the description says `Closes #<issue>`, summarises what changed, and ticks off each acceptance criterion. Claude drafts the PR text when asked.
+6. **Merge only when CI is green** (from Phase 2 on, that means the Playwright suite passes). Rui reviews and merges.
+7. Every phase from Phase 4 onward **adds or updates Playwright tests** for what it builds. A phase isn't done without its tests.
+8. When a decision changes, update this CLAUDE.md in the same PR.
+
+---
+
+## 8. Phases
+
+### Phase 1 — Project skeleton & deploy pipeline
+- Scaffold Next.js + TypeScript in the repo root, configured for static export (`output: 'export'`, `images.unoptimized`), with no `basePath`.
+- GitHub Actions workflow that builds and deploys to GitHub Pages on every push to `main` (Pages source: GitHub Actions).
+- A placeholder home page.
+- **Done when:** the placeholder page is live at https://hpafonso.github.io, and the README explains how to run the site locally.
+
+### Phase 2 — Playwright setup & CI test gate
+- Install Playwright (TypeScript) with desktop Chromium and a mobile viewport project.
+- First smoke test: the home page loads with no console errors.
+- The workflow runs the tests against the static build on every push and PR; **deploy only runs if the tests pass**. Upload the HTML report as a workflow artifact.
+- **Done when:** a deliberately failing test blocks the deploy (show this in the PR), and the passing suite lets it through.
+
+### Phase 3 — Design system & shared layout
+- Colour tokens, fonts (Press Start 2P + Inter), dot-grid background, panels, buttons, chips, speech bubble, a pixel-sprite image component (integer scaling, `pixelated`), and `bob`/`blink` animations with `prefers-reduced-motion` support.
+- Shared nav (logo, name, active state, wraps on mobile), footer and favicon from the logo.
+- Empty routes for every page so the nav works.
+- **Done when:** every route renders with nav + footer, and tests cover nav links and the active state at desktop and mobile widths.
+
+### Phase 4 — Home page
+- Hero with the netted ghost and "Bugs, beware." bubble, the stat strip, the featured project card and the mascot tip, as in §5.
+- **Done when:** it matches `docs/mockups/home.html`, works at phone width, and tests cover the hero buttons and the featured card link.
+
+### Phase 5 — Resume page
+- The interactive level select with the RPG dialog box, plus the skills inventory, languages, education and CV button, as in §5.
+- **Done when:** it matches `docs/mockups/resume.html`, clicking each level updates the dialog, it works by keyboard, and tests cover level switching.
+
+### Phase 6 — Projects page & Albergue case study
+- The cartridge grid and the full Albergue case study, as in §5. Screenshots are placeholders until Rui provides real ones.
+- **Done when:** both pages match `docs/mockups/projects.html` and `albergue.html`, every card links correctly, the external link to the live site works, and tests cover them.
+
+### Phase 7 — Contact page
+- Two-column layout, form with validation, link rows, the looping countdown and the curious ghost, as in §5.
+- Wire the form to the chosen form service (confirm with Rui first; Formspree is the likely pick).
+- **Done when:** it matches `docs/mockups/contact.html`, form validation and the countdown are tested (use Playwright's clock API), and a real test submission arrives.
+
+### Phase 8 — Quality Log with real results
+- CI writes a JSON summary of the Playwright run (tests, passed, failed, duration, date, commit) into the build. The Quality Log page renders it. Link to the full report.
+- **Done when:** it matches `docs/mockups/quality.html`, shows the numbers from the latest real run and updates on each deploy.
+
+### Phase 9 — Polish & launch
+- Accessibility pass (contrast, focus states, labels, alt text), responsive check, page titles and meta/Open Graph tags, a 404 page, Lighthouse check.
+- Fill in Rui's real content and remove every `[placeholder]`.
+- **Done when:** no placeholders remain, the accessibility checks pass, and Rui signs off.
+
+### Backlog (after launch, one `backlog` issue each)
+- Layered mascot animation (body, hands and net animated independently; see §4).
+- PT/EN language toggle.
+- Custom domain for the portfolio.
+- More projects as they're built.
+
+---
+
+## 9. Open items / TBD
+- [ ] Mascot name
+- [ ] QAValue experience details
+- [ ] Email, LinkedIn URL, CV PDF
+- [ ] Albergue brief, timeline, screenshots, final domain (.com vs .pt)
+- [ ] Contact form service (Formspree?)
+- [ ] Mascot layered animation (post-launch)
+- [ ] Optional PT/EN toggle
+- [ ] Custom domain for the portfolio (later, optional)
