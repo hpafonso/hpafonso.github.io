@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-14 (Phase 8: Quality Log with real results)_
+_Last updated: 2026-12-14 (Phase 9: polish & launch)_
 
 ---
 
@@ -96,7 +96,7 @@ Design B ("Pocket Console", light lilac) was **not chosen**. Only its Contact la
 ## 4. Mascot — the hooded ghost
 
 Original character: a small hooded spirit in a purple cloak, with glowing gold eyes in a dark hood and a curled hood tip. Small mitten hands float beside the body, and the cloak's hem crumbles into drifting pixels.
-- **Name:** TBD.
+- **Name:** none. Rui decided the mascot stays unnamed.
 - Not based on any existing character. Keep it that way in any redraw.
 
 ### Sprites (pixel art, 1x source files)
@@ -152,7 +152,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - Three cartridge cards (screenshot, status chip, title, blurb, tags), content in `content/projects.ts`:
   1. Albergue das Veigas: LIVE, links to the case study.
   2. This portfolio: LIVE, links to the Quality Log.
-  3. `[Next project]`: "LOADING…" / coming soon. Not a link until the project exists.
+  3. "Next project": "LOADING…" / coming soon (Rui's decision: keep it that way until a real project exists). Not a link until then.
 - Curious ghost: "Pick a cartridge to open its case study."
 
 ### Albergue das Veigas case study
@@ -189,6 +189,9 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - Responsive down to phone width: nav wraps, grids stack.
 - `prefers-reduced-motion` turns off the bobbing and blinking.
 - Playwright tests cover navigation, the resume level select, external links, the contact form validation, the contact countdown (ticks down and loops; use Playwright's clock API) and the mobile layout.
+- **Automated accessibility checks** (`tests/accessibility.spec.ts`): axe (WCAG 2.2 A/AA plus best practices) on every page and in each page state (form errors, failed send, Quality Log with and without data, each resume level); a keyboard walk of every page that checks each control shows a focus ring and is at least 44×44px (links inside sentences are exempt); and no sideways scrolling at 320px.
+- **Label in Name (WCAG 2.5.3):** don't put an `aria-label` on a link or button that hides its visible text. Clickable cards use the "stretched link" pattern (`.stretched-link` in `globals.css`): the link is the card's visible title or call to action, and its `::after` covers the card.
+- **Metadata:** every page builds its title, description, canonical URL and Open Graph / Twitter tags with `pageMetadata()` from `content/site.ts`. The shared social card is `public/og-image.png` (1200×630, made by `node scripts/capture-og-image.mjs` from original art only). `sitemap.xml` and `robots.txt` are generated; `/report/` is kept out of search. Unknown paths get the 404 page ("Level not found").
 
 ---
 
@@ -271,7 +274,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 ---
 
 ## 9. Open items / TBD
-- [ ] Mascot name
+- [x] Mascot name: stays unnamed
 - [x] QAValue experience details (from the CV)
 - [x] Email, LinkedIn URL
 - [x] Web copy of the CV PDF (`public/cv-rui-rodrigues.pdf`)

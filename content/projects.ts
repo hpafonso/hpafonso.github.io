@@ -22,8 +22,6 @@ export type Project = {
   tags: string[];
   /** Where the cartridge leads; null while the project doesn't exist yet. */
   href: string | null;
-  /** Accessible name of the cartridge link. */
-  linkLabel: string;
   screenshot: Screenshot | null;
   screenshotLabel: string;
 };
@@ -54,7 +52,6 @@ export const PROJECTS: Project[] = [
       "Booking site and phone-first back office for my family's albergue on the Camino, with email verification codes.",
     tags: ["NEXT.JS", "SUPABASE", "PLAYWRIGHT"],
     href: "/projects/albergue/",
-    linkLabel: "Albergue das Veigas: open the case study",
     screenshot: ALBERGUE_SCREENSHOTS.desktop,
     screenshotLabel: "Albergue screenshot",
   },
@@ -65,7 +62,6 @@ export const PROJECTS: Project[] = [
     blurb: "The site you're on. Deployed by GitHub Actions only when its Playwright suite passes.",
     tags: ["NEXT.JS", "GITHUB PAGES", "CI"],
     href: "/quality/",
-    linkLabel: "This portfolio: open the Quality Log",
     screenshot: {
       src: "/projects/portfolio-desktop.jpg",
       alt: "This portfolio's home page with the hooded ghost mascot",
@@ -77,12 +73,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "next",
-    title: "[Next project]",
+    title: "Next project",
     status: "LOADING…",
-    blurb: "[A short line about the next thing you build]",
+    blurb: "The next cartridge is still in development. It lands here once it's live.",
     tags: ["COMING SOON"],
     href: null,
-    linkLabel: "",
     screenshot: null,
     screenshotLabel: "?",
   },

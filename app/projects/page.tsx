@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/content/site";
 import PixelSprite from "@/components/PixelSprite";
 import SpeechBubble from "@/components/SpeechBubble";
 import { PROJECTS } from "@/content/projects";
 import Cartridge from "./Cartridge";
 import styles from "./projects.module.css";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = pageMetadata({
+  title: "Projects",
+  description:
+    "Products Rui Rodrigues built with Claude Code, with the product decisions, QA and test strategy owned by him.",
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
   return (

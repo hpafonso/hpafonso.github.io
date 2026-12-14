@@ -41,6 +41,7 @@ npm run test:report               # open the HTML report
 | `npm run test:report` | Open the last Playwright HTML report |
 | `npm run typecheck` | TypeScript check with no output files |
 | `npm run quality:summary` | After `npm test`: write `out/quality/results.json` from the last run, to preview the Quality Log locally (copy `playwright-report/` to `out/report/` for the report link) |
+| `node scripts/capture-og-image.mjs` | Re-render the social card `public/og-image.png` (1200×630) |
 | `node scripts/capture-screenshots.mjs` | Retake the project screenshots in `public/projects/` (albergue public pages + this site served on :4173) |
 
 ## CI and deploys
@@ -67,15 +68,19 @@ npm run test:report               # open the HTML report
 | `/projects/albergue/` | Albergue das Veigas case study |
 | `/quality/` | Quality Log |
 | `/contact/` | Contact |
+| `/quality/results.json`, `/report/` | Latest test summary and full Playwright report (added by CI at deploy) |
+| `/sitemap.xml`, `/robots.txt` | Generated at build |
+| anything else | 404 page ("Level not found", `out/404.html`) |
 
 ## Project layout
 
 | Path | What's there |
 |---|---|
 | `app/` | Next.js App Router pages, `globals.css` (design tokens and shared styles), `icon.png` (favicon) |
-| `content/` | Page copy and data (resume, projects) |
+| `content/` | Page copy and data (resume, projects, contact, quality) and `site.ts` (page metadata helper) |
 | `components/` | Shared layout and design-system components (nav, footer, pixel sprite, speech bubble) |
-| `tests/` | Playwright specs |
-| `public/` | Static assets (logo, mascot sprites) |
+| `tests/` | Playwright specs, including `accessibility.spec.ts` (axe, keyboard, touch targets, 320px) and `meta.spec.ts` (titles, Open Graph, 404) |
+| `public/` | Static assets (logo, mascot sprites, CV, project screenshots, `og-image.png` social card) |
+| `scripts/` | Screenshot and social-card capture, and the Quality Log summary |
 | `docs/mockups/` | Approved design mockups (reference only, not shipped) |
 | `CLAUDE.md` | Project brief and decisions |

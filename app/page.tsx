@@ -73,11 +73,8 @@ export default function Home() {
             Albergue das Veigas
           </h2>
         </div>
-        <Link
-          href="/projects/albergue/"
-          className={`panel card ${styles.featuredCard}`}
-          aria-label="Albergue das Veigas: play case study"
-        >
+        {/* The CTA link stretches over the whole card (see .stretched-link in globals.css). */}
+        <div className={`panel card ${styles.featuredCard}`}>
           <div className={styles.screenshot}>
             <img
               src={ALBERGUE_SCREENSHOTS.desktop.src}
@@ -100,9 +97,12 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <span className={styles.featuredCta}>PLAY CASE STUDY ▶</span>
+            <Link href="/projects/albergue/" className={`stretched-link ${styles.featuredCta}`}>
+              PLAY CASE STUDY<span aria-hidden="true"> ▶</span>
+              <span className="sr-only"> (Albergue das Veigas)</span>
+            </Link>
           </div>
-        </Link>
+        </div>
       </section>
 
       <section className={`mascot-row ${styles.tip}`} aria-label="Tip">

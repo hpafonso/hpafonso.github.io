@@ -31,7 +31,15 @@ export default function Cartridge({ project }: { project: Project }) {
         <span className={project.status === "LIVE" ? styles.live : styles.loading}>
           {project.status}
         </span>
-        <h2 className={styles.title}>{project.title}</h2>
+        <h2 className={styles.title}>
+          {project.href ? (
+            <Link href={project.href} className="stretched-link">
+              {project.title}
+            </Link>
+          ) : (
+            project.title
+          )}
+        </h2>
         <p className={styles.blurb}>{project.blurb}</p>
         <ul className={styles.tags} aria-label="Tags">
           {project.tags.map((tag) => (
@@ -44,21 +52,13 @@ export default function Cartridge({ project }: { project: Project }) {
     </>
   );
 
-  if (!project.href) {
-    return (
-      <div className={`panel ${styles.cartridge}`} data-project={project.id}>
-        {body}
-      </div>
-    );
-  }
+  // The title link stretches over the whole card (see .stretched-link in globals.css).
   return (
-    <Link
-      href={project.href}
-      className={`panel card ${styles.cartridge}`}
-      aria-label={project.linkLabel}
+    <div
+      className={`panel ${project.href ? "card" : ""} ${styles.cartridge}`}
       data-project={project.id}
     >
       {body}
-    </Link>
+    </div>
   );
 }

@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/content/site";
 import Link from "next/link";
 import PixelSprite from "@/components/PixelSprite";
 import SpeechBubble from "@/components/SpeechBubble";
 import { ALBERGUE, ALBERGUE_LIVE_URL, ALBERGUE_SCREENSHOTS } from "@/content/projects";
 import styles from "./albergue.module.css";
 
-export const metadata: Metadata = { title: "Albergue das Veigas" };
+export const metadata: Metadata = pageMetadata({
+  title: "Albergue das Veigas",
+  description:
+    "Case study: a booking site and phone-first back office for a family albergue on the Camino de Santiago, built with Next.js and Supabase, tested with Playwright.",
+  path: "/projects/albergue/",
+});
 
 export default function AlbergueCaseStudy() {
   const { desktop, mobile } = ALBERGUE_SCREENSHOTS;
