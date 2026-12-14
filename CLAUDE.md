@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-14 (Phase 3: case study route)_
+_Last updated: 2026-12-14 (Phase 5: resume content file, CV button placeholder)_
 
 ---
 
@@ -142,7 +142,8 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
   - I build with: Next.js, Supabase, Vercel
 - Languages: Portuguese (native), English (fluent), Spanish (conversational).
 - Education: Bachelor in Computer Engineering, Universidade Fernando Pessoa, started 2018 (paused).
-- Button: "⬇ DOWNLOAD CV (PDF)". The CV file is TBD.
+- Button: "⬇ DOWNLOAD CV (PDF)". The CV file is TBD. Until it exists the button is shown but not linked (`aria-disabled`); set `CV_URL` in `content/resume.ts` to wire it up.
+- The page H1 is "Career · level select" (kicker "WORLD MAP"), as in the mockup. Resume text lives in `content/resume.ts`.
 - No self-rated skill bars and no invented stats.
 
 ### Projects ("Select a cartridge")

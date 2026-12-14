@@ -1,0 +1,174 @@
+import { test, expect, type Page } from "@playwright/test";
+
+const LEVELS = [
+  {
+    name: /^LV 01/,
+    title: "QAValue — QA Analyst",
+    status: "CLEARED ✓",
+    lines: [
+      "[What you worked on at QAValue: clients, domains, types of testing]",
+      "[A highlight or result you are proud of]",
+      "[Tools used there]",
+    ],
+  },
+  {
+    name: /^LV 02/,
+    title: "Noesis — QA Consultant · client MC Digital",
+    status: "IN PROGRESS",
+    lines: [
+      "Functional testing of Worten point-of-sale systems, In-Store Checkout scenarios",
+      "Regression, acceptance, E2E and smoke testing",
+      "BDD scenarios written in Gherkin; test batteries managed in JIRA",
+      "POS contingency scenarios: sales and returns when the main tool is down",
+    ],
+  },
+  {
+    name: /^LV \?\?/,
+    title: "??? — Next level",
+    status: "LOCKED",
+    lines: ["This level unlocks soon."],
+  },
+] as const;
+
+const levels = (page: Page) =>
+  page.getByRole("region", { name: "Career levels" }).getByRole("button");
+const level = (page: Page, i: number) =>
+  page.getByRole("button", { name: LEVELS[i].name });
+const dialog = (page: Page) => page.getByRole("region", { name: "Level details" });
+
+async function expectSelected(page: Page, i: number) {
+  for (let j = 0; j < LEVELS.length; j++) {
+    const card = level(page, j);
+    if (j === i) {
+      await expect(card).toHaveAttribute("aria-pressed", "true");
+      await expect(card).toContainText("SELECTED");
+      await expect(card).toHaveCSS("background-color", "rgb(145, 45, 155)");
+    } else {
+      await expect(card).toHaveAttribute("aria-pressed", "false");
+      await expect(card).toContainText(LEVELS[j].status);
+    }
+  }
+  await expect(dialog(page).locator("p").first()).toHaveText(LEVELS[i].title);
+  await expect(dialog(page).getByRole("listitem")).toHaveText(
+    LEVELS[i].lines.map((line) => `▸ ${line}`),
+  );
+}
+
+test.describe("Resume page", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/resume/");
+  });
+
+  test("shows the world map heading and three levels", async ({ page }) => {
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Career · level select");
+    await expect(page.getByText("Click a level to see what happened there.")).toBeVisible();
+    await expect(levels(page)).toHaveCount(3);
+    await expect(level(page, 0)).toContainText("QAValue");
+    await expect(level(page, 0)).toContainText("Sep 2020 – Oct 2024");
+    await expect(level(page, 1)).toContainText("Noesis");
+    await expect(level(page, 1)).toContainText("Jan 2025 – present");
+    await expect(level(page, 2)).toContainText("Coming soon");
+  });
+
+  test("LV 02 is selected by default", async ({ page }) => {
+    await expectSelected(page, 1);
+  });
+
+  test("clicking each level updates the dialog", async ({ page }) => {
+    for (const i of [0, 2, 1]) {
+      await level(page, i).click();
+      await expectSelected(page, i);
+    }
+  });
+
+  test("clicking the selected level keeps it selected", async ({ page }) => {
+    await level(page, 1).click();
+    await expectSelected(page, 1);
+  });
+
+  test("level select works by keyboard (Tab + Enter / Space)", async ({ page }) => {
+    await level(page, 1).focus();
+    await page.keyboard.press("Shift+Tab");
+    await expect(level(page, 0)).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expectSelected(page, 0);
+
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(level(page, 2)).toBeFocused();
+    await page.keyboard.press("Space");
+    await expectSelected(page, 2);
+  });
+
+  test("focused level shows a visible focus ring", async ({ page }) => {
+    await level(page, 1).focus();
+    await page.keyboard.press("Tab");
+    await expect(level(page, 2)).toBeFocused();
+    await expect(level(page, 2)).toHaveCSS("outline-style", "solid");
+    await expect(level(page, 2)).toHaveCSS("outline-width", "3px");
+  });
+
+  test("dialog announces changes politely and has the blinking ▼", async ({ page }) => {
+    await expect(dialog(page)).toHaveAttribute("aria-live", "polite");
+    await expect(dialog(page).locator(".blink")).toHaveText("▼");
+    await expect(
+      page.getByRole("region", { name: "Career levels" }).locator("img.sprite"),
+    ).toHaveAttribute("src", "/ghost-mischievous.png");
+  });
+
+  test("skills inventory lists every group", async ({ page }) => {
+    const skills = page.getByRole("region", { name: "INVENTORY · SKILLS" });
+    const groups = {
+      TESTING: ["Regression", "Acceptance", "E2E", "Smoke", "Functional"],
+      METHODS: ["BDD / Gherkin", "Test case design", "Test batteries"],
+      TOOLS: ["JIRA", "Playwright", "Git & GitHub", "Claude Code"],
+      "I BUILD WITH": ["Next.js", "Supabase", "Vercel"],
+    };
+    await expect(skills.getByRole("heading", { level: 3 })).toHaveText(Object.keys(groups));
+    await expect(skills.getByRole("listitem")).toHaveText(Object.values(groups).flat());
+    // No self-rated skill bars.
+    await expect(page.getByRole("progressbar")).toHaveCount(0);
+    await expect(page.getByRole("meter")).toHaveCount(0);
+  });
+
+  test("languages and education are listed", async ({ page }) => {
+    await expect(page.getByRole("region", { name: "LANGUAGES" }).getByRole("listitem")).toHaveText([
+      "Portuguese · native",
+      "English · fluent",
+      "Spanish · conversational",
+    ]);
+    const education = page.getByRole("region", { name: "EDUCATION" });
+    await expect(education).toContainText("Bachelor in Computer Engineering");
+    await expect(education).toContainText("Universidade Fernando Pessoa · started 2018 (paused)");
+  });
+
+  test("CV button is shown but not linked until the PDF exists", async ({ page }) => {
+    const cv = page.getByText("DOWNLOAD CV (PDF)");
+    await expect(cv).toBeVisible();
+    await expect(cv).toHaveAttribute("aria-disabled", "true");
+    await expect(page.getByRole("link", { name: /DOWNLOAD CV/ })).toHaveCount(0);
+  });
+});
+
+test.describe("Resume page · phone width", () => {
+  test.skip(({ isMobile }) => !isMobile, "phone-width checks");
+
+  test("level cards stack and nothing scrolls sideways", async ({ page }) => {
+    await page.goto("/resume/");
+    const xs = await levels(page).evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().x)),
+    );
+    expect(new Set(xs).size).toBe(1);
+    const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
+  });
+
+  test("tapping a level updates the dialog", async ({ page }) => {
+    await page.goto("/resume/");
+    await level(page, 0).tap();
+    await expectSelected(page, 0);
+  });
+});
