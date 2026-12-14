@@ -174,11 +174,22 @@ test.describe("Resume page", () => {
     }
   });
 
-  test("CV button is shown but not linked until the PDF exists", async ({ page }) => {
-    const cv = page.getByText("DOWNLOAD CV (PDF)");
+  test("CV button downloads the public PDF", async ({ page, request }) => {
+    const cv = page.getByRole("link", { name: "DOWNLOAD CV (PDF)" });
     await expect(cv).toBeVisible();
-    await expect(cv).toHaveAttribute("aria-disabled", "true");
-    await expect(page.getByRole("link", { name: /DOWNLOAD CV/ })).toHaveCount(0);
+    await expect(cv).toHaveAttribute("href", "/cv-rui-rodrigues.pdf");
+    await expect(cv).toHaveAttribute("download", "");
+
+    const response = await request.get("/cv-rui-rodrigues.pdf");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    const body = await response.body();
+    expect(body.subarray(0, 5).toString()).toBe("%PDF-");
+  });
+
+  test("CV button is big enough to tap", async ({ page }) => {
+    const box = await page.getByRole("link", { name: "DOWNLOAD CV (PDF)" }).boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
   });
 });
 

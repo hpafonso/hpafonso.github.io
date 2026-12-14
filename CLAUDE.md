@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-14 (Phase 5: resume content from Rui's CV; CV kept private)_
+_Last updated: 2026-12-14 (Phase 5: resume content from Rui's CV; public CV copy)_
 
 ---
 
@@ -143,7 +143,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
   - I build with: Next.js, Supabase, Vercel
 - Languages (CEFR levels from the CV): Portuguese · native; English · C1 proficient; Spanish · B2 listening & reading · B1 speaking · A2 writing.
 - Education: Bachelor's Degree in Computer Engineering, Universidade Fernando Pessoa, started 2018 (on hold).
-- Button: "⬇ DOWNLOAD CV (PDF)". The CV file is TBD. Rui's full CV is in `docs/cv/` but is **private** (phone number, date of birth, client end date): it is git-ignored and must never be committed or published. Rui will export a web copy without those details. Until it exists the button is shown but not linked (`aria-disabled`); set `CV_URL` in `content/resume.ts` to wire it up.
+- Button: "⬇ DOWNLOAD CV (PDF)" downloads `public/cv-rui-rodrigues.pdf`, a public web copy of the CV with no phone number, date of birth, email or client end date. Rui's private CV files in `docs/cv/` are git-ignored and must never be committed. Before replacing the public copy, check the new file (visible text, text layer and metadata) for those details.
 - The page H1 is "Career · level select" (kicker "WORLD MAP"), as in the mockup. Resume text lives in `content/resume.ts`.
 - No self-rated skill bars and no invented stats.
 
@@ -270,7 +270,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - [ ] Mascot name
 - [x] QAValue experience details (from the CV)
 - [ ] Email, LinkedIn URL
-- [ ] Web copy of the CV PDF (no phone, date of birth or client end date)
+- [x] Web copy of the CV PDF (`public/cv-rui-rodrigues.pdf`)
 - [ ] Albergue brief, timeline, screenshots, final domain (.com vs .pt)
 - [ ] Contact form service (Formspree?)
 - [ ] Mascot layered animation (post-launch)

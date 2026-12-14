@@ -102,7 +102,8 @@ export const EDUCATION = {
 };
 
 /**
- * Path of the CV PDF in /public. null until Rui provides a web copy without
- * phone number, date of birth or the client end date (docs/cv/ is private).
+ * Public web copy of the CV (no phone number, date of birth or client end date).
+ * Rui's private files in docs/cv/ are never committed; check any replacement
+ * for those details before copying it here.
  */
-export const CV_URL: string | null = null;
+export const CV_URL: string | null = "/cv-rui-rodrigues.pdf";
