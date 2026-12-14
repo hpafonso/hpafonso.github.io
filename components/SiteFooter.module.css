@@ -1,0 +1,31 @@
+.footer {
+  margin-top: 32px;
+  padding: 28px 32px;
+  background: var(--ink);
+  border-top: 4px solid var(--deep);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copy {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.8;
+  color: var(--lilac);
+}
+
+.credits {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 24px 20px;
+  }
+}
