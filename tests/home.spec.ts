@@ -43,7 +43,7 @@ test.describe("Home page", () => {
     await page.goto("/");
     await main(page).getByRole("link", { name: "VIEW RESUME" }).click();
     await expect(page).toHaveURL("/resume/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Resume");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Career · level select");
   });
 
   test("hero buttons are big enough to tap", async ({ page }) => {
