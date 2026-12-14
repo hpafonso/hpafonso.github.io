@@ -1,0 +1,77 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 32px;
+  background: var(--ink);
+  border-bottom: 4px solid var(--signature);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  box-sizing: content-box; /* 48px logo plus its border, as in the mockups */
+  border: 3px solid var(--lilac);
+}
+
+.name {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--white);
+}
+
+.role {
+  font-size: 9px;
+  color: var(--lilac);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  text-decoration: none;
+  color: var(--text-soft);
+  background: transparent;
+}
+
+.link:hover {
+  color: var(--white);
+  background: var(--deep);
+}
+
+.active,
+.active:hover {
+  color: var(--white);
+  background: var(--signature);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 14px 20px;
+  }
+}
