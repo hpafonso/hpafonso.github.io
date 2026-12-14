@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function AlbergueCaseStudy() {
-  const { desktop, mobile } = ALBERGUE_SCREENSHOTS;
+  const { desktop, mobile, report } = ALBERGUE_SCREENSHOTS;
 
   return (
     <main id="main" className={`page page--narrow ${styles.study}`}>
@@ -118,10 +118,19 @@ export default function AlbergueCaseStudy() {
             className={styles.phoneShot}
           />
         </div>
-        {/* Placeholder until Rui provides a Playwright report screenshot. */}
-        <div className={styles.shot} data-picture-slot>
-          Playwright report screenshot
-        </div>
+        <figure className={`${styles.shot} ${styles.reportFigure}`}>
+          <img
+            src={report.src}
+            alt={report.alt}
+            width={report.width}
+            height={report.height}
+            loading="lazy"
+            className={styles.reportShot}
+          />
+          <figcaption className={styles.reportCaption}>
+            The albergue&apos;s own Playwright suite, at desktop and phone size: every test green.
+          </figcaption>
+        </figure>
       </section>
 
       <section className="mascot-row" aria-label="World 1 clear">

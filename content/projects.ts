@@ -35,6 +35,16 @@ export const ALBERGUE_SCREENSHOTS = {
     width: 1280,
     height: 800,
   },
+  /**
+   * Only the summary bar of the albergue's own Playwright report. Its test names
+   * describe the back office's access rules, so the rest of the report stays private.
+   */
+  report: {
+    src: "/projects/albergue-playwright-summary.png",
+    alt: "The albergue's Playwright report: 271 tests, 271 passed, 0 failed, 0 flaky, 28 skipped. Run on 14 December 2026, total time 2.0 minutes.",
+    width: 1180,
+    height: 152,
+  },
   mobile: {
     src: "/projects/albergue-mobile.jpg",
     alt: "Albergue das Veigas home page on a phone",

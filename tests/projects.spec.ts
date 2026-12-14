@@ -160,10 +160,14 @@ test.describe("Albergue case study", () => {
     await expect(popup).toHaveTitle("Albergue das Veigas");
   });
 
-  test("screenshots load, with the report slot as a placeholder", async ({ page }) => {
+  test("screenshots load, including the albergue's Playwright summary", async ({ page }) => {
     await expect(page.getByRole("main").getByRole("img", { name: /Albergue das Veigas home page/ })).toHaveCount(2);
+    const report = page.getByRole("figure").filter({ has: page.getByRole("img", { name: /Playwright report/ }) });
+    await expect(report.getByRole("img")).toHaveAttribute("src", "/projects/albergue-playwright-summary.png");
+    await expect(report.getByRole("img")).toHaveAttribute("alt", /271 passed, 0 failed, 0 flaky/);
+    await expect(report).toContainText("every test green");
+    await expect(page.locator("[data-picture-slot]")).toHaveCount(0);
     await expectImagesLoaded(page);
-    await expect(page.locator("[data-picture-slot]")).toHaveText("Playwright report screenshot");
   });
 
   test("never links to the albergue back office or repo", async ({ page }) => {
