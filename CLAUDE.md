@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-14 (Phase 7: contact page, Formspree)_
+_Last updated: 2026-12-14 (Phase 8: Quality Log with real results)_
 
 ---
 
@@ -171,7 +171,8 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 ### Quality Log ("Save data")
 - Intro: every push runs the Playwright suite in GitHub Actions and only deploys if everything passes.
 - Four tiles: RESULT ("ALL GREEN"), TESTS, DURATION, LAST RUN. CI fills in the real values.
-- A table of suites (a real `<table>`): Suite / Spec file / Tests / Status (green PASS chip). Suites: Home, Navigation, Resume level select, Projects & case studies, Contact links, Mobile layout.
+- A table of suites (a real `<table>`): Suite / Spec file / Tests / Status (green PASS chip). **One row per real spec file** (home, navigation, resume, projects, contact, quality, design-system), named in `content/quality.ts`. The mockup's `nav.spec.ts` and `mobile.spec.ts` don't exist: every spec runs at desktop and phone width, which a note under the table says, with links to the Actions run and the commit.
+- **How the numbers get there:** the deploy ships the exact build that was tested, plus `/quality/results.json` (written by `scripts/quality-summary.mjs` from Playwright's JSON reporter) and the full HTML report at `/report/`. The page loads the JSON when it opens, and shows a "NO DATA" state when the file is missing (local builds, PR builds).
 - Happy ghost: "All green! Deploy unlocked." Button: "OPEN FULL REPORT ▶".
 
 ### Contact (uses Design B's layout in Arcade Night styling)

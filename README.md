@@ -40,6 +40,7 @@ npm run test:report               # open the HTML report
 | `npm test` | Playwright suite (serves `./out` on port 4173 automatically) |
 | `npm run test:report` | Open the last Playwright HTML report |
 | `npm run typecheck` | TypeScript check with no output files |
+| `npm run quality:summary` | After `npm test`: write `out/quality/results.json` from the last run, to preview the Quality Log locally (copy `playwright-report/` to `out/report/` for the report link) |
 | `node scripts/capture-screenshots.mjs` | Retake the project screenshots in `public/projects/` (albergue public pages + this site served on :4173) |
 
 ## CI and deploys
@@ -48,9 +49,13 @@ npm run test:report               # open the HTML report
 
 1. **Build**: install → type check → static export.
 2. **Playwright tests**: the suite runs against that exact build. The HTML
-   report is uploaded as the `playwright-report` workflow artifact.
-3. **Deploy** (only on `main`): publishes `./out` to GitHub Pages, and **only
-   runs if the build and every test passed**.
+   report is uploaded as the `playwright-report` workflow artifact. When every
+   test passes, `scripts/quality-summary.mjs` turns the JSON reporter's output
+   into the Quality Log summary (`quality-results` artifact).
+3. **Deploy** (only on `main`): takes the tested build, adds the summary at
+   `/quality/results.json` and the HTML report at `/report/` (nothing is
+   rebuilt), and publishes it to GitHub Pages. It **only runs if the build and
+   every test passed**.
 
 ## Routes
 
