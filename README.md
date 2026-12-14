@@ -51,11 +51,23 @@ npm run test:report               # open the HTML report
 3. **Deploy** (only on `main`): publishes `./out` to GitHub Pages, and **only
    runs if the build and every test passed**.
 
+## Routes
+
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/resume/` | Resume |
+| `/projects/` | Projects |
+| `/projects/albergue/` | Albergue das Veigas case study |
+| `/quality/` | Quality Log |
+| `/contact/` | Contact |
+
 ## Project layout
 
 | Path | What's there |
 |---|---|
-| `app/` | Next.js App Router pages |
+| `app/` | Next.js App Router pages, `globals.css` (design tokens and shared styles), `icon.png` (favicon) |
+| `components/` | Shared layout and design-system components (nav, footer, pixel sprite, speech bubble) |
 | `tests/` | Playwright specs |
 | `public/` | Static assets (logo, mascot sprites) |
 | `docs/mockups/` | Approved design mockups (reference only, not shipped) |

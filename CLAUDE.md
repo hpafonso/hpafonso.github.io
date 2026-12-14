@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-13 (workflow: Claude runs git, Rui calls the merge)_
+_Last updated: 2026-12-14 (Phase 3: case study route)_
 
 ---
 
@@ -154,6 +154,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - Curious ghost: "Pick a cartridge to open its case study."
 
 ### Albergue das Veigas case study
+- Route: `/projects/albergue/`. The nav shows PROJECTS as active on it.
 - Back link, kicker "CASE STUDY · WORLD 1", title and summary ("A website for my family's albergue (hostel), with sign-in by one-time codes and a database behind it.").
 - Buttons: "▶ VISIT LIVE SITE" (currently https://albergue-das-veigas.vercel.app; will move to its own domain on Cloudflare, domain TBD) and "SEE TEST RESULTS".
 - Main screenshot. Info panels: My role (product owner, QA and test strategy; code written with Claude Code), Status (live on Vercel, moving to its own domain), Timeline `[start date] – ongoing`.
