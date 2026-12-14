@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-14 (Phase 6: projects and albergue case study)_
+_Last updated: 2026-12-14 (Phase 7: contact page, Formspree)_
 
 ---
 
@@ -177,8 +177,9 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 ### Contact (uses Design B's layout in Arcade Night styling)
 - Top row: kicker "GAME OVER? NOT YET.", H1 "CONTINUE? N" with a live **countdown**: N goes 9 → 0 once per second and loops back to 9, and the digit also blinks (1s `steps(1)` opacity blink, in sync with the tick). Mark it `aria-hidden` or `aria-live="off"` so screen readers don't announce every tick. With `prefers-reduced-motion`, show a static 9. On the right: "Looking for a QA Analyst who also understands how products get built? Let's talk."
 - Left column: "SEND A MESSAGE" form card with Your name, Your email and Message fields, and a "SEND MESSAGE ▶" button.
-  - GitHub Pages can't send email. Use a form service, likely **Formspree** (not decided yet).
-- Right column: link rows for Email `[address]`, LinkedIn `[profile]`, GitHub (hpafonso), and CV (Download PDF ⬇). Below them, the curious ghost: "I'll float your message straight to Rui's inbox."
+  - Validation runs in the browser (name required; a valid email; message of at least 10 characters), with the error under each field, `aria-invalid`, and focus moved to the first invalid field.
+  - GitHub Pages can't send email, so the form posts to **Formspree** (decided). The form ID is set in `content/contact.ts`. A hidden `_gotcha` field traps spam bots. If sending fails, the form shows an "email me instead" message.
+- Right column: link rows for Email (ruiafonsor@outlook.com; Rui chose to publish it), LinkedIn (the profile linked from the CV), GitHub (hpafonso), and CV (Download PDF ⬇). Content is in `content/contact.ts`. Below them, the curious ghost: "I'll float your message straight to Rui's inbox."
 
 ---
 
@@ -271,10 +272,10 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 ## 9. Open items / TBD
 - [ ] Mascot name
 - [x] QAValue experience details (from the CV)
-- [ ] Email, LinkedIn URL
+- [x] Email, LinkedIn URL
 - [x] Web copy of the CV PDF (`public/cv-rui-rodrigues.pdf`)
 - [ ] Albergue brief (in Rui's words), exploratory testing, what I learned, Playwright report screenshot (timeline and site screenshots done in Phase 6)
-- [ ] Contact form service (Formspree?)
+- [x] Contact form service: Formspree
 - [ ] Mascot layered animation (post-launch)
 - [ ] Optional PT/EN toggle
 - [ ] Custom domain for the portfolio (later, optional)
