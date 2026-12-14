@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PixelSprite from "@/components/PixelSprite";
 import SpeechBubble from "@/components/SpeechBubble";
+import { ALBERGUE_SCREENSHOTS } from "@/content/projects";
 import styles from "./home.module.css";
 
 const STATS = [
@@ -77,14 +78,20 @@ export default function Home() {
           className={`panel card ${styles.featuredCard}`}
           aria-label="Albergue das Veigas: play case study"
         >
-          {/* Placeholder until Rui provides the real screenshot (Phase 6 / Phase 9). */}
-          <div className={styles.screenshot} data-picture-slot>
-            Albergue site screenshot
+          <div className={styles.screenshot}>
+            <img
+              src={ALBERGUE_SCREENSHOTS.desktop.src}
+              alt={ALBERGUE_SCREENSHOTS.desktop.alt}
+              width={ALBERGUE_SCREENSHOTS.desktop.width}
+              height={ALBERGUE_SCREENSHOTS.desktop.height}
+              loading="lazy"
+            />
           </div>
           <div className={styles.featuredBody}>
             <p className={styles.featuredBlurb}>
-              Website for my family&apos;s albergue (hostel), with email verification codes and a
-              database behind it. Built with Claude Code, tested with Playwright.
+              Booking website for my family&apos;s albergue (hostel) on the Camino: guests confirm
+              requests with a code sent by email, and staff run it from a phone-first back office.
+              Built with Claude Code, tested with Playwright.
             </p>
             <ul className={styles.chips} aria-label="Stack">
               {FEATURED_STACK.map((tech) => (

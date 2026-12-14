@@ -1,0 +1,133 @@
+/**
+ * Projects and the Albergue das Veigas case study (CLAUDE.md §5).
+ * Text in [brackets] is a placeholder Rui still has to provide. Never invent it.
+ * The albergue repo is private: describe it only at this level, never its
+ * security internals, and show it only through public screenshots and the live link.
+ */
+
+export type Screenshot = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** CSS object-position when the frame crops the shot. Defaults to "center top". */
+  position?: string;
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  status: "LIVE" | "LOADING…";
+  blurb: string;
+  tags: string[];
+  /** Where the cartridge leads; null while the project doesn't exist yet. */
+  href: string | null;
+  /** Accessible name of the cartridge link. */
+  linkLabel: string;
+  screenshot: Screenshot | null;
+  screenshotLabel: string;
+};
+
+export const ALBERGUE_LIVE_URL = "https://albergue-das-veigas.vercel.app";
+
+export const ALBERGUE_SCREENSHOTS = {
+  desktop: {
+    src: "/projects/albergue-desktop.jpg",
+    alt: "Albergue das Veigas home page: “Walk. Rest. Repeat.” over a photo of the stone albergue",
+    width: 1280,
+    height: 800,
+  },
+  mobile: {
+    src: "/projects/albergue-mobile.jpg",
+    alt: "Albergue das Veigas home page on a phone",
+    width: 824,
+    height: 1678,
+  },
+} satisfies Record<string, Screenshot>;
+
+export const PROJECTS: Project[] = [
+  {
+    id: "albergue",
+    title: "Albergue das Veigas",
+    status: "LIVE",
+    blurb:
+      "Booking site and phone-first back office for my family's albergue on the Camino, with email verification codes.",
+    tags: ["NEXT.JS", "SUPABASE", "PLAYWRIGHT"],
+    href: "/projects/albergue/",
+    linkLabel: "Albergue das Veigas: open the case study",
+    screenshot: ALBERGUE_SCREENSHOTS.desktop,
+    screenshotLabel: "Albergue screenshot",
+  },
+  {
+    id: "portfolio",
+    title: "This portfolio",
+    status: "LIVE",
+    blurb: "The site you're on. Deployed by GitHub Actions only when its Playwright suite passes.",
+    tags: ["NEXT.JS", "GITHUB PAGES", "CI"],
+    href: "/quality/",
+    linkLabel: "This portfolio: open the Quality Log",
+    screenshot: {
+      src: "/projects/portfolio-desktop.jpg",
+      alt: "This portfolio's home page with the hooded ghost mascot",
+      width: 1280,
+      height: 800,
+      position: "left top",
+    },
+    screenshotLabel: "Portfolio screenshot",
+  },
+  {
+    id: "next",
+    title: "[Next project]",
+    status: "LOADING…",
+    blurb: "[A short line about the next thing you build]",
+    tags: ["COMING SOON"],
+    href: null,
+    linkLabel: "",
+    screenshot: null,
+    screenshotLabel: "?",
+  },
+];
+
+export const ALBERGUE = {
+  summary:
+    "A booking website for my family's albergue (hostel) on the Camino de Santiago. Guests request a bed or a guided walk and confirm it with a code sent by email; the family runs the albergue from a phone-first back office.",
+  role: "Product owner, QA and test strategy. Code written with Claude Code.",
+  status: "Live on Vercel, and the family already runs the albergue from its back office. Moving to its own domain.",
+  timeline: "Sep 2026 – ongoing",
+  brief:
+    "[Why the albergue needed a site, who uses it, and what it had to do. Two or three sentences in your own words.]",
+  built: [
+    "A Next.js app on Supabase with two sides. Guests get a landing page and a booking flow in English, Portuguese and Spanish: they ask for a stay or a guided activity and confirm the request with a one-time code sent by email through Resend.",
+    "Staff get a back office built phone-first, because that's where they use it: stays, bookings, availability, guests and statistics, with roles that decide who can see and change what, and privacy tools to export or anonymise a guest's data. SMS codes are planned.",
+  ],
+  stack: [
+    "Next.js",
+    "Supabase",
+    "Resend",
+    "Tailwind",
+    "Vitest",
+    "Playwright",
+    "Vercel",
+    "Twilio (planned)",
+    "Cloudflare (planned)",
+  ],
+  testing: [
+    {
+      title: "Automated suite on every change",
+      text: "One command runs everything before a change ships: lint, Vitest unit tests with coverage minimums, the production build, Playwright at desktop and phone size, and read-only database checks. It stops at the first failure.",
+    },
+    {
+      title: "Hand-written tests against the live deploy",
+      text: "I write my own Playwright tests against the Vercel deploy to sharpen my automation skills.",
+    },
+    {
+      title: "Verification flows",
+      text: "The email-code flows are tested end to end: a guest asks for a stay or an activity, confirms it with the code, and staff take it from request to confirmed. Roles and access, refused double bookings and the language switch are covered too.",
+    },
+    {
+      title: "[Exploratory testing]",
+      text: "[What you check by hand before a release: devices, browsers, edge cases]",
+    },
+  ],
+  clear: "WORLD 1 CLEAR! [What you learned or would do next.]",
+};

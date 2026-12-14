@@ -166,8 +166,8 @@ test.describe("Home page · phone width", () => {
     expect(new Set(xs).size).toBe(1);
 
     const card = page.getByRole("link", { name: "Albergue das Veigas: play case study" });
-    const shot = card.locator("[data-picture-slot]");
-    const blurb = card.getByText(/Website for my family/);
+    const shot = card.getByRole("img");
+    const blurb = card.getByText(/Booking website for my family/);
     expect((await blurb.boundingBox())!.y).toBeGreaterThan(
       (await shot.boundingBox())!.y + (await shot.boundingBox())!.height - 1,
     );
