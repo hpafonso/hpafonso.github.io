@@ -53,7 +53,7 @@ test.describe("Quality Log · latest run", () => {
   });
 
   test("shows the heading and intro", async ({ page }) => {
-    await expect(page.getByText("SAVE DATA")).toBeVisible();
+    await expect(page.getByText("SAVE DATA", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quality log");
     await expect(
       page.getByText("Every push runs this site's Playwright suite in GitHub Actions. It only deploys if everything passes."),
