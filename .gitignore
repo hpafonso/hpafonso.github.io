@@ -26,3 +26,6 @@ GIT_STEPS.txt
 
 # Rui's private CV (has phone number and date of birth); never commit
 docs/cv/
+
+# Copy of the private albergue repo's CLAUDE.md (security design); never commit
+docs/albergue-docs/

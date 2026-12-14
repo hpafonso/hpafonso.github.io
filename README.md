@@ -40,6 +40,7 @@ npm run test:report               # open the HTML report
 | `npm test` | Playwright suite (serves `./out` on port 4173 automatically) |
 | `npm run test:report` | Open the last Playwright HTML report |
 | `npm run typecheck` | TypeScript check with no output files |
+| `node scripts/capture-screenshots.mjs` | Retake the project screenshots in `public/projects/` (albergue public pages + this site served on :4173) |
 
 ## CI and deploys
 
@@ -67,6 +68,7 @@ npm run test:report               # open the HTML report
 | Path | What's there |
 |---|---|
 | `app/` | Next.js App Router pages, `globals.css` (design tokens and shared styles), `icon.png` (favicon) |
+| `content/` | Page copy and data (resume, projects) |
 | `components/` | Shared layout and design-system components (nav, footer, pixel sprite, speech bubble) |
 | `tests/` | Playwright specs |
 | `public/` | Static assets (logo, mascot sprites) |

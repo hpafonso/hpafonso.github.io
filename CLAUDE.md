@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-14 (Phase 5: resume content from Rui's CV; public CV copy)_
+_Last updated: 2026-12-14 (Phase 6: projects and albergue case study)_
 
 ---
 
@@ -149,22 +149,24 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 
 ### Projects ("Select a cartridge")
 - Intro: "Products I built with Claude Code. I own the product decisions, the QA and the test strategy for each one."
-- Three cartridge cards (screenshot, status chip, title, blurb, tags):
+- Three cartridge cards (screenshot, status chip, title, blurb, tags), content in `content/projects.ts`:
   1. Albergue das Veigas: LIVE, links to the case study.
   2. This portfolio: LIVE, links to the Quality Log.
-  3. `[Next project]`: "LOADING…" / coming soon.
+  3. `[Next project]`: "LOADING…" / coming soon. Not a link until the project exists.
 - Curious ghost: "Pick a cartridge to open its case study."
 
 ### Albergue das Veigas case study
-- Route: `/projects/albergue/`. The nav shows PROJECTS as active on it.
-- Back link, kicker "CASE STUDY · WORLD 1", title and summary ("A website for my family's albergue (hostel), with sign-in by one-time codes and a database behind it.").
-- Buttons: "▶ VISIT LIVE SITE" (currently https://albergue-das-veigas.vercel.app; will move to its own domain on Cloudflare, domain TBD) and "SEE TEST RESULTS".
-- Main screenshot. Info panels: My role (product owner, QA and test strategy; code written with Claude Code), Status (live on Vercel, moving to its own domain), Timeline `[start date] – ongoing`.
-- The brief `[in Rui's words]`. What I built: Next.js + Supabase, email one-time codes via Resend, SMS codes coming (Twilio planned).
-- Stack chips: Next.js, Supabase, Resend, Playwright, Vercel, Cloudflare (planned).
-- "How I tested it", in 4 numbered steps: (1) automated Playwright suite on every change; (2) hand-written Playwright tests against the live deploy; (3) end-to-end checks of the verification-code flows; (4) `[exploratory testing]`.
-- Two extra screenshot slots: mobile, and the Playwright report.
+- Route: `/projects/albergue/`. The nav shows PROJECTS as active on it. Content in `content/projects.ts`.
+- **Source:** a copy of the albergue repo's CLAUDE.md is in `docs/albergue-docs/` (git-ignored: it describes the private repo's security design). Describe the product only at a high level: never its security internals (access rules, how codes are signed, test bypasses), never the back office's screens or data.
+- Back link, kicker "CASE STUDY · WORLD 1", title and summary: a booking website for the family's albergue on the Camino de Santiago; guests request a bed or a guided walk and confirm with an emailed code; the family runs it from a phone-first back office.
+- Buttons: "▶ VISIT LIVE SITE" (https://albergue-das-veigas.vercel.app, opens in a new tab; will move to its own domain, alberguedasveigas.com per the albergue docs, via Cloudflare) and "SEE TEST RESULTS" (Quality Log).
+- Main screenshot. Info panels: My role (product owner, QA and test strategy; code written with Claude Code), Status (live on Vercel, the family already runs the albergue from its back office, moving to its own domain), Timeline "Sep 2026 – ongoing".
+- The brief `[in Rui's words]`. What I built: Next.js + Supabase; landing page and booking flow in EN/PT/ES with email one-time codes via Resend; phone-first back office (stays, bookings, availability, guests, statistics, roles, privacy tools); SMS codes planned (Twilio).
+- Stack chips: Next.js, Supabase, Resend, Tailwind, Vitest, Playwright, Vercel, Twilio (planned), Cloudflare (planned).
+- "How I tested it", in 4 numbered steps: (1) one command runs lint, Vitest with coverage minimums, the build, Playwright (desktop + phone) and read-only database checks; (2) hand-written Playwright tests against the live deploy; (3) end-to-end checks of the email-code flows, roles and access, refused double bookings, the language switch; (4) `[exploratory testing]`.
+- Two extra screenshot slots: mobile (real), and the Playwright report (`[placeholder]`).
 - Ghost with net: "WORLD 1 CLEAR! `[what you learned / next]`".
+- **Screenshots** are in `public/projects/`, taken from the albergue's **public pages only** (never `/admin`) and from this site, by `node scripts/capture-screenshots.mjs`.
 
 ### Quality Log ("Save data")
 - Intro: every push runs the Playwright suite in GitHub Actions and only deploys if everything passes.
@@ -271,7 +273,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - [x] QAValue experience details (from the CV)
 - [ ] Email, LinkedIn URL
 - [x] Web copy of the CV PDF (`public/cv-rui-rodrigues.pdf`)
-- [ ] Albergue brief, timeline, screenshots, final domain (.com vs .pt)
+- [ ] Albergue brief (in Rui's words), exploratory testing, what I learned, Playwright report screenshot (timeline and site screenshots done in Phase 6)
 - [ ] Contact form service (Formspree?)
 - [ ] Mascot layered animation (post-launch)
 - [ ] Optional PT/EN toggle
