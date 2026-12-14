@@ -193,6 +193,89 @@ test.describe("Contact form validation", () => {
   });
 });
 
+test.describe("Contact form submission", () => {
+  // Every test intercepts Formspree: the suite must never send a real message.
+  const ENDPOINT = "https://formspree.io/f/xnpvdwzk";
+
+  test("a valid form posts to Formspree and shows the sent message", async ({ page }) => {
+    let posted: { fields: Record<string, string>; accept: string | undefined } | null = null;
+    await page.route(ENDPOINT, async (route) => {
+      const request = route.request();
+      const body = request.postDataBuffer()!.toString();
+      const fields: Record<string, string> = {};
+      for (const match of body.matchAll(/name="([^"]+)"\r\n\r\n([\s\S]*?)\r\n--/g)) {
+        fields[match[1]] = match[2];
+      }
+      posted = { fields, accept: request.headers()["accept"] };
+      await route.fulfill({ status: 200, json: { ok: true } });
+    });
+
+    await page.goto("/contact/");
+    await nameField(page).fill("  Jane Doe ");
+    await emailField(page).fill("jane@company.com");
+    await messageField(page).fill("Hi Rui, we have a QA Analyst role you might like.");
+    await send(page).click();
+
+    await expect(form(page).getByRole("status")).toContainText("MESSAGE SENT ✓");
+    expect(posted).toEqual({
+      fields: {
+        name: "Jane Doe",
+        email: "jane@company.com",
+        message: "Hi Rui, we have a QA Analyst role you might like.",
+        _gotcha: "",
+        _subject: "Portfolio message from Jane Doe",
+      },
+      accept: "application/json",
+    });
+    // The form resets for the next message.
+    await expect(nameField(page)).toHaveValue("");
+    await expect(emailField(page)).toHaveValue("");
+    await expect(messageField(page)).toHaveValue("");
+  });
+
+  test("the button shows SENDING… and can't double-send while waiting", async ({ page }) => {
+    let calls = 0;
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route(ENDPOINT, async (route) => {
+      calls++;
+      await held;
+      await route.fulfill({ status: 200, json: { ok: true } });
+    });
+
+    await page.goto("/contact/");
+    await fillValid(page);
+    await send(page).click();
+    const sending = page.getByRole("button", { name: "SENDING…" });
+    await expect(sending).toBeDisabled();
+    await sending.click({ force: true });
+    release();
+    await expect(form(page).getByRole("status")).toContainText("MESSAGE SENT ✓");
+    expect(calls).toBe(1);
+  });
+
+  for (const [label, fail] of [
+    ["the service answers with an error", { status: 422 }],
+    ["the network fails", "abort"],
+  ] as const) {
+    test(`falls back to email when ${label}`, async ({ page }) => {
+      await page.route(ENDPOINT, (route) =>
+        fail === "abort" ? route.abort() : route.fulfill({ ...fail, json: { error: "nope" } }),
+      );
+      await page.goto("/contact/");
+      await fillValid(page);
+      await send(page).click();
+
+      const alert = form(page).getByRole("alert");
+      await expect(alert).toContainText("MESSAGE NOT SENT.");
+      await expect(alert.getByRole("link", { name: EMAIL })).toHaveAttribute("href", `mailto:${EMAIL}`);
+      // What the visitor wrote is kept so nothing is lost.
+      await expect(nameField(page)).toHaveValue("Jane Doe");
+      await expect(form(page).getByRole("status")).toBeEmpty();
+    });
+  }
+});
+
 test.describe("Contact page · phone width", () => {
   test.skip(({ isMobile }) => !isMobile, "phone-width checks");
 

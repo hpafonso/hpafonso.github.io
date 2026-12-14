@@ -125,8 +125,10 @@
   opacity: 0.8;
 }
 
+/* Empty live regions stay in the accessibility tree (so screen readers announce what
+   lands in them) but drop out of the flex flow so they add no gap. */
 .statusSlot:empty {
-  display: none;
+  position: absolute;
 }
 
 .status {

@@ -12,7 +12,7 @@ export const GITHUB_URL = "https://github.com/hpafonso";
  * Formspree form ID (the part after /f/ in the form's endpoint).
  * While it's null the form still validates, but sending falls back to "email me instead".
  */
-export const FORMSPREE_FORM_ID: string | null = null;
+export const FORMSPREE_FORM_ID: string | null = "xnpvdwzk";
 
 export const FORMSPREE_ENDPOINT = FORMSPREE_FORM_ID
   ? `https://formspree.io/f/${FORMSPREE_FORM_ID}`
