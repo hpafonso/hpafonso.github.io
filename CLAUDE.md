@@ -263,7 +263,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 ### Phase 9 — Polish & launch
 - Accessibility pass (contrast, focus states, labels, alt text), responsive check, page titles and meta/Open Graph tags, a 404 page, Lighthouse check.
 - Fill in Rui's real content and remove every `[placeholder]`.
-- **Done when:** no placeholders remain, the accessibility checks pass, and Rui signs off.
+- **Done when:** no placeholders remain, the accessibility checks pass, and Rui signs off. *(Rui moved the albergue case-study text, the last placeholders, to #25 and signed off on the rest.)*
 
 ### Backlog (after launch, one `backlog` issue each)
 - Layered mascot animation (body, hands and net animated independently; see §4).
@@ -278,7 +278,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - [x] QAValue experience details (from the CV)
 - [x] Email, LinkedIn URL
 - [x] Web copy of the CV PDF (`public/cv-rui-rodrigues.pdf`)
-- [ ] Albergue brief (in Rui's words), exploratory testing, what I learned, Playwright report screenshot (timeline and site screenshots done in Phase 6)
+- [ ] Albergue brief (in Rui's words), exploratory testing, what I learned: **moved out of Phase 9 to #25** by Rui's call (timeline and site screenshots done in Phase 6; the report screenshot done in Phase 9 as the summary bar only, by Rui's choice, since the full report lists the back office's access rules)
 - [x] Contact form service: Formspree
 - [ ] Mascot layered animation (post-launch)
 - [ ] Optional PT/EN toggle
