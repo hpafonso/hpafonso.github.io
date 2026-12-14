@@ -8,7 +8,8 @@
     "start": "serve out -l 3000",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "quality:summary": "node scripts/quality-summary.mjs reports/playwright-results.json out/quality/results.json"
   },
   "dependencies": {
     "next": "^16.5.1",

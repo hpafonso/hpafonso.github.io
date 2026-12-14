@@ -12,7 +12,12 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
-  reporter: [["list"], ["html", { open: "never" }]],
+  reporter: [
+    ["list"],
+    ["html", { open: "never" }],
+    // Raw results for scripts/quality-summary.mjs, which feeds the Quality Log page.
+    ["json", { outputFile: "reports/playwright-results.json" }],
+  ],
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
