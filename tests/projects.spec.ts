@@ -26,7 +26,7 @@ test.describe("Projects page", () => {
     await expect(projects(page).getByRole("heading", { level: 2 })).toHaveText([
       "Albergue das Veigas",
       "This portfolio",
-      "[Next project]",
+      "Next project",
     ]);
   });
 
@@ -45,19 +45,34 @@ test.describe("Projects page", () => {
   });
 
   test("Albergue cartridge opens the case study", async ({ page }) => {
-    await page.getByRole("link", { name: "Albergue das Veigas: open the case study" }).click();
+    await page.getByRole("link", { name: "Albergue das Veigas", exact: true }).click();
     await expect(page).toHaveURL("/projects/albergue/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Albergue das Veigas");
   });
 
+  test("the whole cartridge is clickable, not just its title", async ({ page }) => {
+    // A point over the screenshot, far from the title link itself.
+    await page.locator('[data-project="albergue"]').click({ position: { x: 60, y: 80 } });
+    await expect(page).toHaveURL("/projects/albergue/");
+  });
+
+  test("a focused cartridge shows its focus ring on the whole card", async ({ page }) => {
+    await page.getByRole("link", { name: "Albergue das Veigas", exact: true }).focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    const card = page.locator('[data-project="albergue"]');
+    await expect(card).toHaveCSS("outline-style", "solid");
+    await expect(card).toHaveCSS("outline-width", "3px");
+  });
+
   test("portfolio cartridge opens the Quality Log", async ({ page }) => {
-    await page.getByRole("link", { name: "This portfolio: open the Quality Log" }).click();
+    await page.getByRole("link", { name: "This portfolio", exact: true }).click();
     await expect(page).toHaveURL("/quality/");
   });
 
   test("the next-project cartridge is not a link yet", async ({ page }) => {
     await expect(projects(page).getByRole("link")).toHaveCount(2);
-    await expect(page.locator('[data-project="next"]')).not.toHaveAttribute("href");
+    await expect(page.locator('[data-project="next"]').getByRole("link")).toHaveCount(0);
   });
 
   test("screenshots load and have alt text", async ({ page }) => {
@@ -145,10 +160,14 @@ test.describe("Albergue case study", () => {
     await expect(popup).toHaveTitle("Albergue das Veigas");
   });
 
-  test("screenshots load, with the report slot as a placeholder", async ({ page }) => {
+  test("screenshots load, including the albergue's Playwright summary", async ({ page }) => {
     await expect(page.getByRole("main").getByRole("img", { name: /Albergue das Veigas home page/ })).toHaveCount(2);
+    const report = page.getByRole("figure").filter({ has: page.getByRole("img", { name: /Playwright report/ }) });
+    await expect(report.getByRole("img")).toHaveAttribute("src", "/projects/albergue-playwright-summary.png");
+    await expect(report.getByRole("img")).toHaveAttribute("alt", /271 passed, 0 failed, 0 flaky/);
+    await expect(report).toContainText("every test green");
+    await expect(page.locator("[data-picture-slot]")).toHaveCount(0);
     await expectImagesLoaded(page);
-    await expect(page.locator("[data-picture-slot]")).toHaveText("Playwright report screenshot");
   });
 
   test("never links to the albergue back office or repo", async ({ page }) => {

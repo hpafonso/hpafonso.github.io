@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Press_Start_2P } from "next/font/google";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import { SITE_URL, pageMetadata } from "@/content/site";
 import "./globals.css";
 
 const pressStart = Press_Start_2P({
@@ -19,11 +20,21 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Rui Rodrigues · QA Analyst",
     template: "%s · Rui Rodrigues",
   },
-  description: "Portfolio and interactive resume of Rui Rodrigues, QA Analyst in Porto, Portugal.",
+  ...pageMetadata({
+    description:
+      "Portfolio and interactive resume of Rui Rodrigues, QA Analyst in Porto, Portugal. Products built with Claude Code and tested with Playwright.",
+    path: "/",
+  }),
+  authors: [{ name: "Rui Rodrigues", url: SITE_URL }],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#2C0734",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

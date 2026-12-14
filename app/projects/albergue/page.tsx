@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/content/site";
 import Link from "next/link";
 import PixelSprite from "@/components/PixelSprite";
 import SpeechBubble from "@/components/SpeechBubble";
 import { ALBERGUE, ALBERGUE_LIVE_URL, ALBERGUE_SCREENSHOTS } from "@/content/projects";
 import styles from "./albergue.module.css";
 
-export const metadata: Metadata = { title: "Albergue das Veigas" };
+export const metadata: Metadata = pageMetadata({
+  title: "Albergue das Veigas",
+  description:
+    "Case study: a booking site and phone-first back office for a family albergue on the Camino de Santiago, built with Next.js and Supabase, tested with Playwright.",
+  path: "/projects/albergue/",
+});
 
 export default function AlbergueCaseStudy() {
-  const { desktop, mobile } = ALBERGUE_SCREENSHOTS;
+  const { desktop, mobile, report } = ALBERGUE_SCREENSHOTS;
 
   return (
     <main id="main" className={`page page--narrow ${styles.study}`}>
@@ -112,10 +118,19 @@ export default function AlbergueCaseStudy() {
             className={styles.phoneShot}
           />
         </div>
-        {/* Placeholder until Rui provides a Playwright report screenshot. */}
-        <div className={styles.shot} data-picture-slot>
-          Playwright report screenshot
-        </div>
+        <figure className={`${styles.shot} ${styles.reportFigure}`}>
+          <img
+            src={report.src}
+            alt={report.alt}
+            width={report.width}
+            height={report.height}
+            loading="lazy"
+            className={styles.reportShot}
+          />
+          <figcaption className={styles.reportCaption}>
+            The albergue&apos;s own Playwright suite, at desktop and phone size: every test green.
+          </figcaption>
+        </figure>
       </section>
 
       <section className="mascot-row" aria-label="World 1 clear">

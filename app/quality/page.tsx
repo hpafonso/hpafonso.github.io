@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/content/site";
 import QualityResults from "./QualityResults";
 import styles from "./quality.module.css";
 
-export const metadata: Metadata = { title: "Quality Log" };
+export const metadata: Metadata = pageMetadata({
+  title: "Quality Log",
+  description:
+    "Live results of this site's Playwright suite: every push runs it in GitHub Actions, and the site only deploys when everything passes.",
+  path: "/quality/",
+});
 
 export default function QualityPage() {
   return (

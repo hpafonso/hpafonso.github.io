@@ -22,25 +22,15 @@ export type ContactLink = {
   label: string;
   value: string;
   href: string;
-  /** Accessible name; the visible label + value when omitted. */
-  ariaLabel: string;
   external?: boolean;
   download?: boolean;
 };
 
 export const CONTACT_LINKS: ContactLink[] = [
-  { label: "EMAIL", value: EMAIL, href: `mailto:${EMAIL}`, ariaLabel: `Email: ${EMAIL}` },
-  {
-    label: "LINKEDIN",
-    value: "Rui Afonso Rodrigues",
-    href: LINKEDIN_URL,
-    ariaLabel: "LinkedIn: Rui Afonso Rodrigues",
-    external: true,
-  },
-  { label: "GITHUB", value: "hpafonso", href: GITHUB_URL, ariaLabel: "GitHub: hpafonso", external: true },
-  ...(CV_URL
-    ? [{ label: "CV", value: "Download PDF ⬇", href: CV_URL, ariaLabel: "CV: Download PDF", download: true }]
-    : []),
+  { label: "EMAIL", value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: "LINKEDIN", value: "Rui Afonso Rodrigues", href: LINKEDIN_URL, external: true },
+  { label: "GITHUB", value: "hpafonso", href: GITHUB_URL, external: true },
+  ...(CV_URL ? [{ label: "CV", value: "Download PDF", href: CV_URL, download: true }] : []),
 ];
 
 /** Form limits, mirrored in the inputs and the validation messages. */

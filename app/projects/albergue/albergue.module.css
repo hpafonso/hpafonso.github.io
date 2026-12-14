@@ -92,6 +92,29 @@
   border: 4px solid var(--ink);
 }
 
+/* The report's summary bar: a wide strip, centred in the frame with its caption */
+.reportFigure {
+  margin: 0;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 24px;
+  background: var(--white);
+}
+
+.reportShot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.reportCaption {
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--night);
+}
+
 /* ---------- Facts ---------- */
 
 .facts {

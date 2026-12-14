@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/content/site";
 import PixelSprite from "@/components/PixelSprite";
 import SpeechBubble from "@/components/SpeechBubble";
 import { CONTACT_LINKS } from "@/content/contact";
@@ -6,7 +7,11 @@ import ContactForm from "./ContactForm";
 import Countdown from "./Countdown";
 import styles from "./contact.module.css";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
+  description: "Get in touch with Rui Rodrigues, QA Analyst in Porto: send a message, or find him by email, LinkedIn or GitHub.",
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (
@@ -33,12 +38,15 @@ export default function ContactPage() {
                 <a
                   href={link.href}
                   className={`panel card ${styles.linkRow}`}
-                  aria-label={link.external ? `${link.ariaLabel} (opens in a new tab)` : link.ariaLabel}
                   {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   {...(link.download ? { download: "" } : {})}
                 >
-                  <span className={styles.linkLabel}>{link.label}</span>
-                  <span className={styles.linkValue}>{link.value}</span>
+                  <span className={styles.linkLabel}>{link.label}</span>{" "}
+                  <span className={styles.linkValue}>
+                    {link.value}
+                    {link.download && <span aria-hidden="true"> ⬇</span>}
+                  </span>
+                  {link.external && <span className="sr-only"> (opens in a new tab)</span>}
                 </a>
               </li>
             ))}

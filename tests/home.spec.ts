@@ -126,12 +126,15 @@ test.describe("Home page", () => {
     const featured = page.getByRole("region", { name: "Albergue das Veigas" });
     await expect(featured.getByRole("heading", { level: 2 })).toHaveText("Albergue das Veigas");
 
-    const card = featured.getByRole("link", { name: "Albergue das Veigas: play case study" });
-    await expect(card).toHaveAttribute("href", "/projects/albergue/");
-    await expect(card).toContainText("PLAY CASE STUDY ▶");
+    const card = featured.locator(".card");
+    const link = card.getByRole("link", { name: "PLAY CASE STUDY (Albergue das Veigas)", exact: true });
+    await expect(card.getByRole("link")).toHaveCount(1);
+    await expect(link).toHaveAttribute("href", "/projects/albergue/");
+    await expect(link).toContainText("PLAY CASE STUDY ▶");
     await expect(card.getByRole("listitem")).toHaveText(["NEXT.JS", "SUPABASE", "PLAYWRIGHT"]);
 
-    await card.click();
+    // The whole card is clickable, not just the call to action: click over the screenshot.
+    await card.click({ position: { x: 60, y: 60 } });
     await expect(page).toHaveURL("/projects/albergue/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Albergue das Veigas");
   });
@@ -165,7 +168,7 @@ test.describe("Home page · phone width", () => {
     );
     expect(new Set(xs).size).toBe(1);
 
-    const card = page.getByRole("link", { name: "Albergue das Veigas: play case study" });
+    const card = page.getByRole("region", { name: "Albergue das Veigas" }).locator(".card");
     const shot = card.getByRole("img");
     const blurb = card.getByText(/Booking website for my family/);
     expect((await blurb.boundingBox())!.y).toBeGreaterThan(

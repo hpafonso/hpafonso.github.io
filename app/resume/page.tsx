@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/content/site";
 import { CV_URL, EDUCATION, LANGUAGES, SKILL_GROUPS } from "@/content/resume";
 import LevelSelect from "./LevelSelect";
 import styles from "./resume.module.css";
 
-export const metadata: Metadata = { title: "Resume" };
+export const metadata: Metadata = pageMetadata({
+  title: "Resume",
+  description:
+    "Rui Rodrigues' career as a level select: QA Analyst at QAValue, QA Consultant at Noesis, plus skills, languages, education and a downloadable CV.",
+  path: "/resume/",
+});
 
 export default function ResumePage() {
   return (

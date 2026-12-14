@@ -28,21 +28,21 @@ test.describe("Contact page", () => {
 
   test("link rows point to email, LinkedIn, GitHub and the CV", async ({ page }) => {
     await page.goto("/contact/");
-    const email = page.getByRole("link", { name: `Email: ${EMAIL}` });
+    const email = page.getByRole("link", { name: `EMAIL ${EMAIL}`, exact: true });
     await expect(email).toHaveAttribute("href", `mailto:${EMAIL}`);
     await expect(email).toContainText(EMAIL);
 
-    const linkedin = page.getByRole("link", { name: /^LinkedIn/ });
+    const linkedin = page.getByRole("link", { name: "LINKEDIN Rui Afonso Rodrigues (opens in a new tab)", exact: true });
     await expect(linkedin).toHaveAttribute("href", LINKEDIN);
     await expect(linkedin).toHaveAttribute("target", "_blank");
     await expect(linkedin).toHaveAttribute("rel", "noopener noreferrer");
 
-    const github = page.getByRole("link", { name: /^GitHub: hpafonso/ });
+    const github = page.getByRole("link", { name: "GITHUB hpafonso (opens in a new tab)", exact: true });
     await expect(github).toHaveAttribute("href", "https://github.com/hpafonso");
     await expect(github).toHaveAttribute("target", "_blank");
     await expect(github).toHaveAttribute("rel", "noopener noreferrer");
 
-    const cv = page.getByRole("link", { name: "CV: Download PDF" });
+    const cv = page.getByRole("link", { name: "CV Download PDF", exact: true });
     await expect(cv).toHaveAttribute("href", "/cv-rui-rodrigues.pdf");
     await expect(cv).toHaveAttribute("download", "");
 
