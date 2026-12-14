@@ -16,7 +16,7 @@ export default function Home() {
     <main id="main" className={`page ${styles.home}`}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroText}>
-          <p className="kicker">
+          <p className={`kicker ${styles.heroKicker}`}>
             PLAYER 1 · PORTO, PORTUGAL{" "}
             <span className="blink" aria-hidden="true">
               _

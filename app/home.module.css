@@ -188,6 +188,69 @@
   max-width: 384px; /* 340px of text, as in the mockup */
 }
 
+/* ---------- Narrower than the two-column hero (tablet and phone) ---------- */
+
+/*
+ * Below 1080px the desktop hero would wrap and push the ghost under the
+ * buttons. Instead: kicker and headline full width, then the bio with the
+ * ghost beside it, then the buttons.
+ */
+@media (max-width: 1079px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "kicker kicker"
+      "title title"
+      "intro art"
+      "actions actions";
+    column-gap: 32px;
+    row-gap: 26px;
+    align-items: center;
+  }
+
+  .heroText {
+    display: contents;
+  }
+
+  .heroKicker {
+    grid-area: kicker;
+  }
+
+  .heroTitle {
+    grid-area: title;
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .actions {
+    grid-area: actions;
+    padding-top: 0;
+  }
+
+  .heroArt {
+    grid-area: art;
+    padding: 0;
+  }
+
+  .heroBubble {
+    align-self: center;
+  }
+
+  /* 3x: 6x is too wide to sit beside the bio (still a whole number). */
+  .heroSprite {
+    width: 204px;
+    height: 162px;
+  }
+
+  .heroShadow {
+    width: 120px;
+    height: 12px;
+  }
+}
+
 /* ---------- Phone width ---------- */
 
 @media (max-width: 900px) {
@@ -209,11 +272,8 @@
   }
 
   .hero {
-    gap: 32px;
-  }
-
-  .heroText {
-    flex-basis: 100%;
+    column-gap: 12px;
+    row-gap: 22px;
   }
 
   .heroTitle {
@@ -221,21 +281,26 @@
   }
 
   .intro {
-    font-size: 17px;
+    font-size: 16px;
   }
 
-  .heroArt {
-    flex-basis: 100%;
-  }
-
-  /* 6x does not fit a phone; drop to the 3x page size (still a whole number). */
+  /* 2x so the ghost fits beside the bio on a phone (still a whole number). */
   .heroSprite {
-    width: 204px;
-    height: 162px;
+    width: 136px;
+    height: 108px;
   }
 
   .heroBubble {
-    align-self: center;
+    padding: 8px 10px;
+  }
+
+  .heroBubble p {
+    font-size: 10px;
+  }
+
+  .heroShadow {
+    width: 80px;
+    height: 10px;
   }
 
   .featuredTitle {
@@ -248,5 +313,20 @@
 
   .featuredBlurb {
     font-size: 16px;
+  }
+}
+
+/* Small phones: let the bubble wrap so the ghost column stays sprite-wide. */
+@media (max-width: 380px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) min-content;
+  }
+
+  .heroKicker {
+    line-height: 1.6;
+  }
+
+  .intro {
+    font-size: 15px;
   }
 }

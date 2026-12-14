@@ -108,7 +108,7 @@ Original character: a small hooded spirit in a purple cloak, with glowing gold e
 | With bug net | `ghost-net.png` | 68×54 | Home hero (large), Albergue case study |
 
 Rendering rules:
-- Always scale by **whole numbers** with `image-rendering: pixelated`. 3× is the normal page size (144×162; net 204×162). 6× is the home hero size (net 408×324).
+- Always scale by **whole numbers** with `image-rendering: pixelated`. 3× is the normal page size (144×162; net 204×162). 6× is the home hero size (net 408×324). Below 1080px the hero ghost sits beside the bio instead of under the buttons, at 3× (204×162), and at 2× (136×108) on phones.
 - Decorative instances get `alt=""` when a speech bubble next to them carries the meaning. The hero gets `alt="Hooded ghost mascot holding a bug net"`.
 - Speech bubbles: white box, 4px `ink` border, hard shadow, Press Start 2P at 10px, `#2C0734` text.
 

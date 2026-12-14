@@ -61,11 +61,49 @@ test.describe("Home page", () => {
     await expect(ghost).toHaveCSS("image-rendering", "pixelated");
     await expect(main(page).getByText("Bugs, beware.")).toBeVisible();
 
-    // 6x on desktop; 3x at phone width, where 6x would not fit. Always a whole number.
+    // 6x on desktop; 2x at phone width so it fits beside the bio. Always a whole number.
     const box = (await ghost.boundingBox())!;
-    const expected = testInfo.project.name === "mobile-chromium" ? [204, 162] : [408, 324];
+    const expected = testInfo.project.name === "mobile-chromium" ? [136, 108] : [408, 324];
     expect([box.width, box.height]).toEqual(expected);
   });
+
+  // Below 1080px the ghost sits to the right of the bio, above the buttons (#19).
+  // The project's own viewport is checked, plus a tablet and a small phone.
+  for (const width of [undefined, 820, 320] as const) {
+    test(`hero ghost stays beside the bio${width ? ` at ${width}px` : ""}`, async ({
+      page,
+      isMobile,
+    }) => {
+      // Desktop (1280px) keeps the mockup's two-column hero; checked by the sizing test above.
+      test.skip(!width && !isMobile, "desktop layout is the two-column hero");
+      if (width) await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+
+      const ghost = (await page
+        .getByRole("img", { name: "Hooded ghost mascot holding a bug net" })
+        .boundingBox())!;
+      const bio = (await main(page).getByText(/^QA Analyst since 2020/).boundingBox())!;
+      const pressStart = (await main(page).getByRole("link", { name: "PRESS START" }).boundingBox())!;
+
+      // Right of the bio text...
+      expect(ghost.x).toBeGreaterThanOrEqual(bio.x + bio.width);
+      // ...level with it, not below it...
+      expect(ghost.y).toBeLessThan(bio.y + bio.height);
+      expect(ghost.y + ghost.height).toBeGreaterThan(bio.y);
+      // ...and above the buttons.
+      expect(ghost.y + ghost.height).toBeLessThanOrEqual(pressStart.y);
+
+      // Inside the viewport and drawn at a whole-number scale of the 68x54 sprite.
+      const viewport = page.viewportSize()!;
+      expect(ghost.x + ghost.width).toBeLessThanOrEqual(viewport.width);
+      expect(Number.isInteger(ghost.width / 68)).toBe(true);
+      expect(ghost.height / 54).toBe(ghost.width / 68);
+
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scrollWidth).toBeLessThanOrEqual(viewport.width);
+    });
+  }
 
   test("stat strip shows the three stats", async ({ page }) => {
     await page.goto("/");
