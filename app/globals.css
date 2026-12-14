@@ -92,7 +92,6 @@ a:hover {
   margin: 0;
   font-family: var(--font-pixel);
   font-size: 11px;
-  line-height: 1.6;
   color: var(--lilac);
 }
 
@@ -123,7 +122,8 @@ a:hover {
 .page {
   flex: 1 0 auto;
   width: 100%;
-  max-width: 1200px;
+  /* Mockups size the content box: 1200px of content plus 32px padding each side. */
+  max-width: calc(1200px + 64px);
   margin: 0 auto;
   padding: 64px 32px 40px;
   display: flex;
@@ -132,7 +132,7 @@ a:hover {
 }
 
 .page--narrow {
-  max-width: 1100px;
+  max-width: calc(1100px + 64px);
 }
 
 /* ---------- Panels ---------- */

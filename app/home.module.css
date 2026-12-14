@@ -1,0 +1,252 @@
+/* Home page, matching docs/mockups/home.html */
+
+.home {
+  padding-top: 72px;
+  gap: 72px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+}
+
+.heroText {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--white);
+}
+
+.accent {
+  color: var(--lilac);
+}
+
+.intro {
+  margin: 0;
+  max-width: 560px;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 6px;
+}
+
+.heroArt {
+  flex: 0 1 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+}
+
+.heroBubble {
+  align-self: flex-end;
+  padding: 12px 16px;
+}
+
+.heroBubble p {
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.heroShadow {
+  width: 200px;
+  height: 16px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+/* ---------- Stat strip ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.stat {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.statValue {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 22px;
+  color: var(--white);
+}
+
+.statLabel {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-soft);
+}
+
+/* ---------- Featured project ---------- */
+
+.featured {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.featuredHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.featuredTitle {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.featuredCard {
+  display: flex;
+  flex-wrap: wrap;
+  text-decoration: none;
+  color: inherit;
+}
+
+.featuredCard:hover {
+  color: inherit;
+}
+
+.screenshot {
+  flex: 1 1 460px;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--night);
+  color: var(--lilac);
+  font-size: 14px;
+  border-right: 4px solid var(--ink);
+}
+
+.featuredBody {
+  flex: 1 1 380px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+}
+
+.featuredBlurb {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featuredCta {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--white);
+}
+
+/* ---------- Mascot tip ---------- */
+
+.tipBubble {
+  position: relative;
+  max-width: 384px; /* 340px of text, as in the mockup */
+}
+
+/* ---------- Phone width ---------- */
+
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screenshot {
+    flex-basis: 100%;
+    border-right: none;
+    border-bottom: 4px solid var(--ink);
+  }
+}
+
+@media (max-width: 640px) {
+  .home {
+    padding-top: 40px;
+    gap: 48px;
+  }
+
+  .hero {
+    gap: 32px;
+  }
+
+  .heroText {
+    flex-basis: 100%;
+  }
+
+  .heroTitle {
+    font-size: 22px;
+  }
+
+  .intro {
+    font-size: 17px;
+  }
+
+  .heroArt {
+    flex-basis: 100%;
+  }
+
+  /* 6x does not fit a phone; drop to the 3x page size (still a whole number). */
+  .heroSprite {
+    width: 204px;
+    height: 162px;
+  }
+
+  .heroBubble {
+    align-self: center;
+  }
+
+  .featuredTitle {
+    font-size: 18px;
+  }
+
+  .featuredBody {
+    padding: 24px;
+  }
+
+  .featuredBlurb {
+    font-size: 16px;
+  }
+}
