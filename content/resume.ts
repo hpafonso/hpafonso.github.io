@@ -23,9 +23,10 @@ export const LEVELS: Level[] = [
     when: "Sep 2020 – Oct 2024",
     status: "CLEARED ✓",
     lines: [
-      "[What you worked on at QAValue: clients, domains, types of testing]",
-      "[A highlight or result you are proud of]",
-      "[Tools used there]",
+      "Manual testing of a web application for an international client, in direct contact with the client",
+      "Designed test cases, wrote BDD scenarios in Gherkin and reported defects, using Cucumber Studio",
+      "Developed automated tests for an internal e-commerce web application with Selenium and PHP",
+      "Worked in Agile (Scrum) and Kanban teams, tracking tasks in Trello",
     ],
   },
   {
@@ -36,10 +37,13 @@ export const LEVELS: Level[] = [
     when: "Jan 2025 – present",
     status: "IN PROGRESS",
     lines: [
-      "Functional testing of Worten point-of-sale systems, In-Store Checkout scenarios",
-      "Regression, acceptance, E2E and smoke testing",
-      "BDD scenarios written in Gherkin; test batteries managed in JIRA",
+      "Regression, acceptance, end-to-end and smoke testing of in-store checkout on the POS systems of a major electronics retailer, mostly manual with some automation",
+      "Certified new POS software versions for release",
+      "Designed test cases and organized them in Xray into test plans, test sets and test executions; maintained the project's test repository",
       "POS contingency scenarios: sales and returns when the main tool is down",
+      "Reported defects and followed them up directly with the developers",
+      "API testing with Postman and Bruno; SQL queries in DBeaver to retrieve data for the automated tests",
+      "Worked in an Agile (Scrum) team",
     ],
   },
   {
@@ -58,22 +62,47 @@ export const LEVELS: Level[] = [
 export const DEFAULT_LEVEL = "lv-02";
 
 export const SKILL_GROUPS = [
-  { name: "TESTING", skills: ["Regression", "Acceptance", "E2E", "Smoke", "Functional"] },
-  { name: "METHODS", skills: ["BDD / Gherkin", "Test case design", "Test batteries"] },
-  { name: "TOOLS", skills: ["JIRA", "Playwright", "Git & GitHub", "Claude Code"] },
+  {
+    name: "TESTING",
+    skills: ["Regression", "Acceptance", "E2E", "Smoke", "Functional", "API testing", "Release certification"],
+  },
+  {
+    name: "METHODS",
+    skills: ["BDD / Gherkin", "Test case design", "Test batteries", "Agile (Scrum, Kanban)"],
+  },
+  {
+    name: "TOOLS",
+    skills: [
+      "JIRA",
+      "Xray",
+      "Cucumber Studio",
+      "Postman",
+      "Bruno",
+      "Selenium",
+      "PHP",
+      "Playwright",
+      "SQL (DBeaver)",
+      "Trello",
+      "Git & GitHub",
+      "Claude Code",
+    ],
+  },
   { name: "I BUILD WITH", skills: ["Next.js", "Supabase", "Vercel"] },
 ];
 
 export const LANGUAGES = [
   "Portuguese · native",
-  "English · fluent",
-  "Spanish · conversational",
+  "English · C1 proficient",
+  "Spanish · B2 listening & reading · B1 speaking · A2 writing",
 ];
 
 export const EDUCATION = {
-  degree: "Bachelor in Computer Engineering",
-  detail: "Universidade Fernando Pessoa · started 2018 (paused)",
+  degree: "Bachelor's Degree in Computer Engineering",
+  detail: "Universidade Fernando Pessoa · started 2018 (on hold)",
 };
 
-/** Path of the CV PDF in /public. null until Rui provides the file. */
+/**
+ * Path of the CV PDF in /public. null until Rui provides a web copy without
+ * phone number, date of birth or the client end date (docs/cv/ is private).
+ */
 export const CV_URL: string | null = null;

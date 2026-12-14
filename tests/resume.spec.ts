@@ -6,9 +6,10 @@ const LEVELS = [
     title: "QAValue — QA Analyst",
     status: "CLEARED ✓",
     lines: [
-      "[What you worked on at QAValue: clients, domains, types of testing]",
-      "[A highlight or result you are proud of]",
-      "[Tools used there]",
+      "Manual testing of a web application for an international client, in direct contact with the client",
+      "Designed test cases, wrote BDD scenarios in Gherkin and reported defects, using Cucumber Studio",
+      "Developed automated tests for an internal e-commerce web application with Selenium and PHP",
+      "Worked in Agile (Scrum) and Kanban teams, tracking tasks in Trello",
     ],
   },
   {
@@ -16,10 +17,13 @@ const LEVELS = [
     title: "Noesis — QA Consultant · client MC Digital",
     status: "IN PROGRESS",
     lines: [
-      "Functional testing of Worten point-of-sale systems, In-Store Checkout scenarios",
-      "Regression, acceptance, E2E and smoke testing",
-      "BDD scenarios written in Gherkin; test batteries managed in JIRA",
+      "Regression, acceptance, end-to-end and smoke testing of in-store checkout on the POS systems of a major electronics retailer, mostly manual with some automation",
+      "Certified new POS software versions for release",
+      "Designed test cases and organized them in Xray into test plans, test sets and test executions; maintained the project's test repository",
       "POS contingency scenarios: sales and returns when the main tool is down",
+      "Reported defects and followed them up directly with the developers",
+      "API testing with Postman and Bruno; SQL queries in DBeaver to retrieve data for the automated tests",
+      "Worked in an Agile (Scrum) team",
     ],
   },
   {
@@ -119,9 +123,30 @@ test.describe("Resume page", () => {
   test("skills inventory lists every group", async ({ page }) => {
     const skills = page.getByRole("region", { name: "INVENTORY · SKILLS" });
     const groups = {
-      TESTING: ["Regression", "Acceptance", "E2E", "Smoke", "Functional"],
-      METHODS: ["BDD / Gherkin", "Test case design", "Test batteries"],
-      TOOLS: ["JIRA", "Playwright", "Git & GitHub", "Claude Code"],
+      TESTING: [
+        "Regression",
+        "Acceptance",
+        "E2E",
+        "Smoke",
+        "Functional",
+        "API testing",
+        "Release certification",
+      ],
+      METHODS: ["BDD / Gherkin", "Test case design", "Test batteries", "Agile (Scrum, Kanban)"],
+      TOOLS: [
+        "JIRA",
+        "Xray",
+        "Cucumber Studio",
+        "Postman",
+        "Bruno",
+        "Selenium",
+        "PHP",
+        "Playwright",
+        "SQL (DBeaver)",
+        "Trello",
+        "Git & GitHub",
+        "Claude Code",
+      ],
       "I BUILD WITH": ["Next.js", "Supabase", "Vercel"],
     };
     await expect(skills.getByRole("heading", { level: 3 })).toHaveText(Object.keys(groups));
@@ -134,12 +159,19 @@ test.describe("Resume page", () => {
   test("languages and education are listed", async ({ page }) => {
     await expect(page.getByRole("region", { name: "LANGUAGES" }).getByRole("listitem")).toHaveText([
       "Portuguese · native",
-      "English · fluent",
-      "Spanish · conversational",
+      "English · C1 proficient",
+      "Spanish · B2 listening & reading · B1 speaking · A2 writing",
     ]);
     const education = page.getByRole("region", { name: "EDUCATION" });
-    await expect(education).toContainText("Bachelor in Computer Engineering");
-    await expect(education).toContainText("Universidade Fernando Pessoa · started 2018 (paused)");
+    await expect(education).toContainText("Bachelor's Degree in Computer Engineering");
+    await expect(education).toContainText("Universidade Fernando Pessoa · started 2018 (on hold)");
+  });
+
+  test("never names the POS client's retailer", async ({ page }) => {
+    for (const i of [0, 1, 2]) {
+      await level(page, i).click();
+      await expect(page.getByRole("main")).not.toContainText("Worten");
+    }
   });
 
   test("CV button is shown but not linked until the PDF exists", async ({ page }) => {

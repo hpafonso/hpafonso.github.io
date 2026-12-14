@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-14 (Phase 5: resume content file, CV button placeholder)_
+_Last updated: 2026-12-14 (Phase 5: resume content from Rui's CV; CV kept private)_
 
 ---
 
@@ -131,18 +131,19 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 
 ### Resume ("World map · level select")
 - **Interactive:** clicking a level card updates the RPG dialog box below it. The default selection is LV 02.
-  - LV 01 · QAValue · QA Analyst · Sep 2020 – Oct 2024 · "CLEARED ✓". Details: `[what you did there, highlights, tools]`.
-  - LV 02 · Noesis · QA Consultant, client MC Digital · Jan 2025 – present · "IN PROGRESS". Details: functional testing of Worten point-of-sale systems (In-Store Checkout scenarios); regression, acceptance, E2E and smoke testing; BDD scenarios in Gherkin, test batteries in JIRA; POS contingency scenarios (sales and returns when the main tool is down).
+  - LV 01 · QAValue · QA Analyst · Sep 2020 – Oct 2024 · "CLEARED ✓". Details (from the CV): manual testing of a web application for an international client, in direct contact with the client; test cases, BDD scenarios in Gherkin and defect reports in Cucumber Studio; automated tests for an internal e-commerce web app with Selenium and PHP; Agile (Scrum) and Kanban teams, tasks in Trello.
+  - LV 02 · Noesis · QA Consultant, client MC Digital · Jan 2025 – present · "IN PROGRESS". Details (from the CV): regression, acceptance, E2E and smoke testing of in-store checkout on the POS systems of a major electronics retailer, mostly manual with some automation; release certification of new POS versions; test cases organised in Xray (test plans, sets, executions); POS contingency scenarios (sales and returns when the main tool is down); defect follow-up with developers; API testing with Postman and Bruno, SQL in DBeaver; Agile (Scrum).
+  - **Don't name the end retailer** (say "a major electronics retailer"), and don't show the client end date (Dec 2026).
   - LV ?? · "???" · Next level · "LOCKED" · "This level unlocks soon." Don't reveal the 2027 job change publicly.
 - The dialog box has a blinking ▼, with the mischievous ghost beside it.
 - "Inventory · Skills" panel with chip groups:
-  - Testing: Regression, Acceptance, E2E, Smoke, Functional
-  - Methods: BDD/Gherkin, Test case design, Test batteries
-  - Tools: JIRA, Playwright, Git & GitHub, Claude Code
+  - Testing: Regression, Acceptance, E2E, Smoke, Functional, API testing, Release certification
+  - Methods: BDD/Gherkin, Test case design, Test batteries, Agile (Scrum, Kanban)
+  - Tools: JIRA, Xray, Cucumber Studio, Postman, Bruno, Selenium, PHP, Playwright, SQL (DBeaver), Trello, Git & GitHub, Claude Code
   - I build with: Next.js, Supabase, Vercel
-- Languages: Portuguese (native), English (fluent), Spanish (conversational).
-- Education: Bachelor in Computer Engineering, Universidade Fernando Pessoa, started 2018 (paused).
-- Button: "⬇ DOWNLOAD CV (PDF)". The CV file is TBD. Until it exists the button is shown but not linked (`aria-disabled`); set `CV_URL` in `content/resume.ts` to wire it up.
+- Languages (CEFR levels from the CV): Portuguese · native; English · C1 proficient; Spanish · B2 listening & reading · B1 speaking · A2 writing.
+- Education: Bachelor's Degree in Computer Engineering, Universidade Fernando Pessoa, started 2018 (on hold).
+- Button: "⬇ DOWNLOAD CV (PDF)". The CV file is TBD. Rui's full CV is in `docs/cv/` but is **private** (phone number, date of birth, client end date): it is git-ignored and must never be committed or published. Rui will export a web copy without those details. Until it exists the button is shown but not linked (`aria-disabled`); set `CV_URL` in `content/resume.ts` to wire it up.
 - The page H1 is "Career · level select" (kicker "WORLD MAP"), as in the mockup. Resume text lives in `content/resume.ts`.
 - No self-rated skill bars and no invented stats.
 
@@ -267,8 +268,9 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 
 ## 9. Open items / TBD
 - [ ] Mascot name
-- [ ] QAValue experience details
-- [ ] Email, LinkedIn URL, CV PDF
+- [x] QAValue experience details (from the CV)
+- [ ] Email, LinkedIn URL
+- [ ] Web copy of the CV PDF (no phone, date of birth or client end date)
 - [ ] Albergue brief, timeline, screenshots, final domain (.com vs .pt)
 - [ ] Contact form service (Formspree?)
 - [ ] Mascot layered animation (post-launch)
