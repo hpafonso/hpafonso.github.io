@@ -21,7 +21,7 @@ test.describe("Design system", () => {
     await expect(panel).toHaveCSS("border-radius", "0px");
   });
 
-  test("sprites scale by whole numbers with pixelated rendering", async ({ page }) => {
+  test("sprites scale by whole numbers with pixelated rendering", async ({ page, isMobile }) => {
     await page.goto("/");
     // The mischievous ghost in the mascot tip, at the normal 3x page size.
     const sprite = page.getByRole("region", { name: "Tip" }).locator("img.sprite");
@@ -34,9 +34,9 @@ test.describe("Design system", () => {
       scale: Number(img.dataset.scale),
     }));
     expect(Number.isInteger(scale)).toBe(true);
-    expect(rendered[0]).toBe(natural[0] * scale);
-    expect(rendered[1]).toBe(natural[1] * scale);
-    expect(rendered).toEqual([144, 162]);
+    expect(rendered[0] / natural[0]).toBe(isMobile ? 2 : scale);
+    expect(rendered[1] / natural[1]).toBe(isMobile ? 2 : scale);
+    expect(rendered).toEqual(isMobile ? [96, 108] : [144, 162]);
   });
 
   test("bob and blink animate with steps()", async ({ page }) => {
@@ -54,5 +54,30 @@ test.describe("Design system", () => {
     await page.goto("/");
     await expect(page.locator(".bob").first()).toHaveCSS("animation-name", "none");
     await expect(page.locator(".blink").first()).toHaveCSS("animation-name", "none");
+  });
+});
+
+test.describe("Phone layout", () => {
+  test.skip(({ isMobile }) => !isMobile, "phone-width checks");
+
+  for (const path of ["/", "/projects/", "/projects/albergue/", "/no-such-level/", "/contact/", "/quality/"]) {
+    test(`${path}: the ghost is 2x with its bubble beside it`, async ({ page }) => {
+      await page.goto(path);
+      // The last ghost on the page is the one with the tip.
+      const ghost = (await page.locator("main .mascot").last().boundingBox())!;
+      const bubble = (await page.locator("main .bubble").last().boundingBox())!;
+      expect(ghost.height).toBe(108);
+      expect(bubble.x).toBeGreaterThanOrEqual(ghost.x + ghost.width);
+      expect(bubble.y).toBeLessThan(ghost.y + ghost.height);
+    });
+  }
+
+  test("stacked buttons share one width", async ({ page }) => {
+    for (const path of ["/pt/", "/pt/projects/albergue/", "/pt/no-such-level/"]) {
+      await page.goto(path);
+      const widths = await page.locator("main .btn").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+      expect(widths.length).toBeGreaterThan(1);
+      expect(new Set(widths).size).toBe(1);
+    }
   });
 });

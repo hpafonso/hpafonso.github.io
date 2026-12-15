@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-15 (#11: PT/EN language toggle)_
+_Last updated: 2026-12-15 (#29: phone design)_
 
 ---
 
@@ -88,6 +88,14 @@ Design B ("Pocket Console", light lilac) was **not chosen**. Only its Contact la
 - Nav: `ink` bar with a 4px `signature` bottom border. The logo sits at 48px with a lilac border, then "AFONSO RODRIGUES / QA ANALYST". The active link is filled `signature` and starts with "▶ ".
 - Footer: "© 2026 AFONSO RODRIGUES · HPAFONSO.GITHUB.IO" and "Built with Next.js & Claude Code · Tested with Playwright on every deploy".
 
+### Phone design (#29)
+The mockups only show desktop, so these rules are the reference at 640px and below. Wider screens follow the mockups.
+- **Header:** one row with the logo, the name on two lines, the EN / PT switch and a menu button. The links open in an `ink` panel over the page; Escape, a tap outside, tabbing out or choosing a link closes it. Without JavaScript the links are always visible. Below 360px the name is hidden.
+- **Resume levels** (whenever the cards stack, 900px and below): the details open right under the selected card. The tapped card keeps its place on screen, and the page scrolls only if the details would open off screen.
+- **Ghost tips:** 2x ghost with its bubble beside it (they stack below 360px).
+- **Buttons** fill their column, with room for a second line. Pixel-font text that can wrap needs a line height of at least 1.4.
+- **Case study:** compact spacing, step text at full width, and the Playwright report's numbers as text instead of the image (`report` in `content/projects.ts`; keep it in step with the image).
+
 ### Logo
 - Afonso's own logo (purple, made by a friend for his Twitch). File: `logo_hpafonso.png`.
 - Used **only small**: in the nav brand and as the favicon. It is **not** used large in the home hero; the mascot is there instead.
@@ -109,7 +117,7 @@ Original character: a small hooded spirit in a purple cloak, with glowing gold e
 | With bug net | `ghost-net.png` | 68×54 | Home hero (large), Albergue case study |
 
 Rendering rules:
-- Always scale by **whole numbers** with `image-rendering: pixelated`. 3× is the normal page size (144×162; net 204×162). 6× is the home hero size (net 408×324). Below 1080px the hero ghost sits beside the bio instead of under the buttons, at 3× (204×162), and at 2× (136×108) on phones.
+- Always scale by **whole numbers** with `image-rendering: pixelated`. 3× is the normal page size (144×162; net 204×162), 2× on phones. 6× is the home hero size (net 408×324). Below 1080px the hero ghost sits beside the bio instead of under the buttons, at 3× (204×162), and at 2× (136×108) on phones.
 - Decorative instances get `alt=""` when a speech bubble next to them carries the meaning. The hero gets `alt="Hooded ghost mascot holding a bug net"`.
 - Speech bubbles: white box, 4px `ink` border, hard shadow, Press Start 2P at 10px, `#2C0734` text.
 
@@ -200,9 +208,9 @@ The copy below is the English one.
 
 ## 6. Quality bar
 - Accessibility: semantic HTML, real `<button>`, `<a>`, `<label>` and `<table>` elements, visible focus states, 4.5:1 text contrast, 44px touch targets, and `aria-label`s where needed.
-- Responsive down to phone width: nav wraps, grids stack.
+- Responsive down to phone width: the nav becomes a menu, grids stack.
 - `prefers-reduced-motion` turns off the bobbing and blinking.
-- Playwright tests cover navigation, the resume level select, external links, the contact form validation, the contact countdown (ticks down and loops; use Playwright's clock API) and the mobile layout.
+- Playwright tests cover navigation, the resume level select, external links, the contact form validation, the contact countdown (ticks down and loops; use Playwright's clock API) and the mobile layout (`tests/menu.ts` opens the phone menu).
 - **Automated accessibility checks** (`tests/accessibility.spec.ts`): axe (WCAG 2.2 A/AA plus best practices) on every page and in each page state (form errors, failed send, Quality Log with and without data, each resume level); a keyboard walk of every page that checks each control shows a focus ring and is at least 44×44px (links inside sentences are exempt); and no sideways scrolling at 320px.
 - **Label in Name (WCAG 2.5.3):** don't put an `aria-label` on a link or button that hides its visible text. Clickable cards use the "stretched link" pattern (`.stretched-link` in `globals.css`): the link is the card's visible title or call to action, and its `::after` covers the card.
 - **Metadata:** every page builds its title, description, canonical URL and Open Graph / Twitter tags with `pageMetadata()` from `content/site.ts`. The shared social card is `public/og-image.png` (1200×630, made by `node scripts/capture-og-image.mjs` from original art only). `sitemap.xml` and `robots.txt` are generated; `/report/` is kept out of search. Unknown paths get the 404 page ("Level not found").
@@ -282,6 +290,7 @@ The copy below is the English one.
 ### Backlog (after launch, one `backlog` issue each)
 - Layered mascot animation (body, hands and net animated independently; see §4). *(Done: #10.)*
 - PT/EN language toggle. *(Done: #11.)*
+- Design changes, mainly for mobile. *(Done: #29.)*
 - Custom domain for the portfolio.
 - More projects as they're built.
 

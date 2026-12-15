@@ -6,6 +6,7 @@ const projects = (page: Page) => page.getByRole("list", { name: "Projects" });
 async function expectImagesLoaded(page: Page) {
   const images = page.getByRole("main").locator("img");
   for (const img of await images.all()) {
+    if (!(await img.isVisible())) continue; // e.g. the report image, shown as text on phones
     await img.scrollIntoViewIfNeeded();
     await expect(img).toHaveJSProperty("complete", true);
     expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
@@ -160,11 +161,16 @@ test.describe("Albergue case study", () => {
     await expect(popup).toHaveTitle("Albergue das Veigas");
   });
 
-  test("screenshots load, including the albergue's Playwright summary", async ({ page }) => {
+  test("screenshots load, including the albergue's Playwright summary", async ({ page, isMobile }) => {
     await expect(page.getByRole("main").getByRole("img", { name: /Albergue das Veigas home page/ })).toHaveCount(2);
-    const report = page.getByRole("figure").filter({ has: page.getByRole("img", { name: /Playwright report/ }) });
-    await expect(report.getByRole("img")).toHaveAttribute("src", "/projects/albergue-playwright-summary.png");
-    await expect(report.getByRole("img")).toHaveAttribute("alt", /271 passed, 0 failed, 0 flaky/);
+    const report = page.getByRole("figure");
+    const image = report.locator("img");
+    await expect(image).toHaveAttribute("src", "/projects/albergue-playwright-summary.png");
+    await expect(image).toHaveAttribute("alt", /271 passed, 0 failed, 0 flaky/);
+    // Phones get the same numbers as text, because the image would be too small to read.
+    await expect(image).toBeVisible({ visible: !isMobile });
+    await expect(report.locator("dl")).toBeVisible({ visible: isMobile });
+    await expect(report.locator("dl > div")).toHaveText([/passed\s*271/, /failed\s*0/, /flaky\s*0/, /skipped\s*28/]);
     await expect(report).toContainText("every test green");
     await expect(page.locator("[data-picture-slot]")).toHaveCount(0);
     await expectImagesLoaded(page);

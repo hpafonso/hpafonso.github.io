@@ -214,4 +214,32 @@ test.describe("Resume page · phone width", () => {
     await level(page, 0).tap();
     await expectSelected(page, 0);
   });
+
+  test("the details open right under the tapped card, which stays where it was", async ({ page }) => {
+    await page.goto("/resume/");
+    await page.evaluate(() => document.fonts.ready);
+    // LV ?? is the hard case: the long LV 02 details above it close.
+    for (const i of [2, 0, 1]) {
+      const card = level(page, i);
+      await card.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 200));
+      const before = (await card.boundingBox())!.y;
+      await card.tap();
+      await expectSelected(page, i);
+      const after = (await card.boundingBox())!;
+      expect(Math.abs(after.y - before)).toBeLessThanOrEqual(4); // the card lifts 3px while pressed
+      const gap = (await dialog(page).boundingBox())!.y - (after.y + after.height);
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThan(40);
+    }
+  });
+
+  test("scrolls when the details would open off screen", async ({ page }) => {
+    await page.goto("/resume/");
+    const card = level(page, 0);
+    // Card at the very bottom of the screen.
+    await card.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 4));
+    await card.tap();
+    await expect(dialog(page).getByRole("listitem").first()).toBeInViewport({ ratio: 1 });
+    await expect(card).toBeInViewport();
+  });
 });

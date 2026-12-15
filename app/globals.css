@@ -130,6 +130,10 @@ a:hover {
   .title {
     font-size: 24px;
   }
+
+  .kicker {
+    line-height: 1.7;
+  }
 }
 
 /* ---------- Page container ---------- */
@@ -233,6 +237,15 @@ a:hover {
 .btn--outline {
   background: var(--night);
   border-color: var(--lilac);
+}
+
+/* Phones: every button is as wide as its column, with room for a second line. */
+@media (max-width: 640px) {
+  .btn {
+    width: 100%;
+    padding: 12px 18px;
+    line-height: 1.7;
+  }
 }
 
 /* ---------- Chips ---------- */
@@ -529,6 +542,30 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 28px;
+}
+
+/* Phones: a 2x ghost leaves room for the bubble beside it. */
+@media (max-width: 640px) {
+  .mascot-row {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .mascot-row .mascot {
+    --scale: 2;
+  }
+
+  .mascot-row .bubble {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .mascot-row {
+    flex-wrap: wrap;
+  }
 }
 
 /* ---------- 404 ---------- */

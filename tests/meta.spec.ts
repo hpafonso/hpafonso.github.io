@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { openMenu } from "./menu";
 import { ALL_ROUTES } from "./routes";
 
 const SITE = "https://hpafonso.github.io";
@@ -119,7 +120,9 @@ test.describe("404 page", () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expect(page.getByText("ERROR 404")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Level not found");
+    await openMenu(page);
     await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+    await page.keyboard.press("Escape");
     await expect(page.getByText("Nothing to catch here.")).toBeVisible();
     await expect(page.locator("main img.sprite")).toHaveAttribute("src", "/ghost-curious.png");
 

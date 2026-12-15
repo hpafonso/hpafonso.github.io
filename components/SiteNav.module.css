@@ -1,4 +1,6 @@
 .header {
+  position: relative;
+  z-index: 5; /* the open menu covers the page */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -78,6 +80,12 @@
   box-shadow: 4px 4px 0 var(--shadow);
 }
 
+.menuButton {
+  display: none;
+}
+
+/* ---------- Phone width: one row, with the links behind a menu button ---------- */
+
 @media (max-width: 640px) {
   .header {
     padding: 14px 20px;
@@ -85,16 +93,81 @@
 
   .start {
     flex: 1 0 100%;
-    justify-content: space-between;
-    column-gap: 12px;
+    flex-wrap: nowrap;
+    gap: 10px;
   }
 
-  /* Keeps the name and the language switch on one row down to 375px. */
   .brand {
     gap: 10px;
+    margin-right: auto;
   }
 
   .name {
     font-size: 10px;
+  }
+
+  .firstName {
+    display: block;
+  }
+
+  .menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    background: transparent;
+    border: 3px solid var(--lilac);
+    cursor: pointer;
+  }
+
+  .menuButton[aria-expanded="true"] {
+    background: var(--signature);
+  }
+
+  /* Three pixel bars */
+  .bars {
+    width: 20px;
+    height: 4px;
+    background: var(--white);
+    box-shadow:
+      0 -8px 0 var(--white),
+      0 8px 0 var(--white);
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 12px 20px 16px;
+    background: var(--ink);
+    border-top: 4px solid var(--signature);
+    border-bottom: 4px solid var(--signature);
+    box-shadow: 0 8px 0 var(--shadow);
+  }
+
+  .open {
+    display: block;
+  }
+
+  .links {
+    flex-direction: column;
+  }
+
+  .link {
+    display: flex;
+    min-height: 48px;
+    font-size: 12px;
+  }
+}
+
+/* Very small phones: the logo alone carries the brand (its link keeps the full name). */
+@media (max-width: 359px) {
+  .name {
+    display: none;
   }
 }

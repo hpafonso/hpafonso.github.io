@@ -277,6 +277,34 @@
   .path {
     display: none;
   }
+
+  /* One column of cards, with the dialog right after the selected one. */
+  .map {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-anchor: none; /* LevelSelect keeps the tapped card in place itself */
+  }
+
+  .levels,
+  .dialogRow {
+    display: contents;
+  }
+
+  .levels > li,
+  .dialog {
+    order: var(--order);
+  }
+
+  .dialog {
+    flex: none;
+  }
+
+  .ghost {
+    --scale: 2;
+    order: 99;
+    align-self: center;
+  }
 }
 
 @media (max-width: 640px) {
@@ -296,8 +324,15 @@
     padding: 24px;
   }
 
+  .cardTitle {
+    line-height: 1.6;
+  }
+
+  .cvButton {
+    justify-content: center;
+  }
+
   .dialog {
-    flex-basis: 100%;
     padding: 20px;
   }
 

@@ -230,6 +230,7 @@
 
   .tileValue {
     font-size: 18px;
+    line-height: 1.4;
   }
 
   .table th,
@@ -259,14 +260,13 @@
     gap: 16px;
   }
 
-  .mascot img {
-    width: 96px;
-    height: 108px;
+  .mascot > :global(.mascot) {
+    --scale: 2;
   }
 }
 
 /* Small phones: the bubble's longest words don't fit beside the ghost. */
-@media (max-width: 380px) {
+@media (max-width: 359px) {
   .mascot {
     flex-wrap: wrap;
   }
