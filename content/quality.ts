@@ -42,6 +42,7 @@ export const SUITE_NAMES: Record<string, string> = {
   "contact.spec.ts": "Contact page",
   "quality.spec.ts": "Quality Log",
   "design-system.spec.ts": "Design system",
+  "mascot.spec.ts": "Mascot animation",
 };
 
 export function sortSuites(suites: SuiteResult[]): SuiteResult[] {

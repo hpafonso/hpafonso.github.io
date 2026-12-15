@@ -250,8 +250,7 @@
 
   /* 3x: 6x is too wide to sit beside the bio (still a whole number). */
   .heroSprite {
-    width: 204px;
-    height: 162px;
+    --scale: 3;
   }
 
   .heroShadow {
@@ -295,8 +294,7 @@
 
   /* 2x so the ghost fits beside the bio on a phone (still a whole number). */
   .heroSprite {
-    width: 136px;
-    height: 108px;
+    --scale: 2;
   }
 
   .heroBubble {

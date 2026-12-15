@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-15 (#25: albergue case study text)_
+_Last updated: 2026-12-15 (#10: layered mascot animation)_
 
 ---
 
@@ -112,9 +112,11 @@ Rendering rules:
 - Decorative instances get `alt=""` when a speech bubble next to them carries the meaning. The hero gets `alt="Hooded ghost mascot holding a bug net"`.
 - Speech bubbles: white box, 4px `ink` border, hard shadow, Press Start 2P at 10px, `#2C0734` text.
 
-### Future animation (agreed: later, after launch)
-- Export the body, each hand and the net as **separate layers** and animate them independently with CSS `steps()` keyframes. Ideas: hands bobbing out of sync, a wave or hand-rub loop, cloak pixels flickering and drifting, blinks and eye glances, a net swing on hover or when tests pass.
-- Respect `prefers-reduced-motion`.
+### Animation (layers, #10)
+- `node scripts/build-mascot-layers.mjs` splits each still sprite into layers (body, hands or net, eyes, crumbling cloak pixels) and writes one strip per pose, `public/ghost-<pose>-layers.png`. Cell order is in `components/mascot-layers.json`. Nothing is redrawn: the resting layers must add up to the still sprite exactly. Run it again whenever a still sprite changes.
+- `PixelSprite` stacks the layers over the still `<img>`, which keeps the alt text. The keyframes are in `globals.css` ("Mascot"): always `steps()`, and always whole sprite pixels (`--px`). To resize a sprite at a breakpoint, set `--scale` to a whole number, not a width and height.
+- All poses: cloak pixels fall and restart. All but happy: blinks and eye glances. Mischievous and curious: hands bob out of sync; mischievous waves now and then; curious's "?" bobs. Happy (Quality Log, all green): cheers. Net: both hands move with the net, which swings every 5 seconds, and continuously on hover.
+- With `prefers-reduced-motion`, only the still sprite shows.
 
 ---
 
@@ -171,7 +173,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 ### Quality Log ("Save data")
 - Intro: every push runs the Playwright suite in GitHub Actions and only deploys if everything passes.
 - Four tiles: RESULT ("ALL GREEN"), TESTS, DURATION, LAST RUN. CI fills in the real values.
-- A table of suites (a real `<table>`): Suite / Spec file / Tests / Status (green PASS chip). **One row per real spec file** (home, navigation, resume, projects, contact, quality, design-system), named in `content/quality.ts`. The mockup's `nav.spec.ts` and `mobile.spec.ts` don't exist: every spec runs at desktop and phone width, which a note under the table says, with links to the Actions run and the commit.
+- A table of suites (a real `<table>`): Suite / Spec file / Tests / Status (green PASS chip). **One row per real spec file** (home, navigation, resume, projects, contact, quality, design-system, mascot), named in `content/quality.ts`. The mockup's `nav.spec.ts` and `mobile.spec.ts` don't exist: every spec runs at desktop and phone width, which a note under the table says, with links to the Actions run and the commit.
 - **How the numbers get there:** the deploy ships the exact build that was tested, plus `/quality/results.json` (written by `scripts/quality-summary.mjs` from Playwright's JSON reporter) and the full HTML report at `/report/`. The page loads the JSON when it opens, and shows a "NO DATA" state when the file is missing (local builds, PR builds).
 - Happy ghost: "All green! Deploy unlocked." Button: "OPEN FULL REPORT ▶".
 
@@ -266,7 +268,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - **Done when:** no placeholders remain, the accessibility checks pass, and Rui signs off. *(Rui moved the albergue case-study text, the last placeholders, to #25 and signed off on the rest.)*
 
 ### Backlog (after launch, one `backlog` issue each)
-- Layered mascot animation (body, hands and net animated independently; see §4).
+- Layered mascot animation (body, hands and net animated independently; see §4). *(Done: #10.)*
 - PT/EN language toggle.
 - Custom domain for the portfolio.
 - More projects as they're built.
@@ -280,6 +282,6 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - [x] Web copy of the CV PDF (`public/cv-rui-rodrigues.pdf`)
 - [x] Albergue brief, exploratory testing, what I learned: done in #25, from Rui's notes (timeline and site screenshots done in Phase 6; the report screenshot done in Phase 9 as the summary bar only, by Rui's choice, since the full report lists the back office's access rules)
 - [x] Contact form service: Formspree
-- [ ] Mascot layered animation (post-launch)
+- [x] Mascot layered animation: done in #10
 - [ ] Optional PT/EN toggle
 - [ ] Custom domain for the portfolio (later, optional)

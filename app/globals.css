@@ -290,6 +290,201 @@ a:hover {
   image-rendering: pixelated;
 }
 
+/* ---------- Mascot ---------- */
+
+/*
+ * The still <img> sets the size; the layers are stacked on top of it. Each layer
+ * shows one cell of the pose's strip (scripts/build-mascot-layers.mjs), and
+ * every movement is a whole number of sprite pixels (--px).
+ */
+:where(.mascot) {
+  --scale: var(--default-scale);
+}
+
+.mascot {
+  --px: calc(var(--scale) * 1px);
+  --cell-w: calc((var(--w) + 2 * var(--pad)) * var(--px));
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
+}
+
+.mascot .sprite {
+  width: 100%;
+  height: 100%;
+}
+
+.mascot__layers {
+  display: none;
+}
+
+.mascot__layer {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--pad) * var(--px));
+  width: var(--cell-w);
+  height: 100%;
+  background-image: var(--strip);
+  background-repeat: no-repeat;
+  background-size: calc(var(--cells) * var(--cell-w)) 100%;
+  background-position: calc(-1 * var(--cell) * var(--cell-w)) 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot .sprite {
+    opacity: 0; /* still there for its alt text */
+  }
+
+  .mascot__layers {
+    display: block;
+  }
+
+  /* Cloak pixels crumble off the hem, fall and start again. */
+  .mascot__layer[data-layer="flakes"] {
+    animation: mascot-flakes 1.8s steps(1) infinite;
+  }
+
+  .mascot__layer[data-layer="eyes"] {
+    animation:
+      mascot-blink 4.6s steps(1) infinite,
+      mascot-glance 7.4s steps(1) infinite;
+  }
+
+  /* Different lengths keep the hands out of sync. */
+  .mascot__layer[data-layer="handLeft"] {
+    animation: mascot-hand 1.7s steps(1) infinite;
+  }
+
+  .mascot__layer[data-layer="handRight"] {
+    animation: mascot-hand 2.3s steps(1) -0.6s infinite;
+  }
+
+  .mascot__layer[data-layer="mark"] {
+    animation: mascot-hand 1.2s steps(1) infinite;
+  }
+
+  .mascot[data-pose="mischievous"] .mascot__layer[data-layer="handRight"] {
+    animation: mascot-wave 5s steps(1) infinite;
+  }
+
+  .mascot[data-pose="happy"] .mascot__layer[data-layer="handLeft"] {
+    animation: mascot-cheer 0.8s steps(1) infinite;
+  }
+
+  .mascot[data-pose="happy"] .mascot__layer[data-layer="handRight"] {
+    animation: mascot-cheer 0.8s steps(1) -0.4s infinite;
+  }
+
+  /* A swing now and then, and over and over while hovered. */
+  .mascot__layer[data-layer="net"] {
+    animation: mascot-net-idle 5s steps(1) infinite;
+  }
+
+  .mascot:hover .mascot__layer[data-layer="net"] {
+    animation: mascot-net-swing 0.8s steps(1) infinite;
+  }
+}
+
+/* Extra frames sit in the cells right after their layer's resting cell. */
+@keyframes mascot-flakes {
+  25% {
+    background-position-x: calc(-1 * (var(--cell) + 1) * var(--cell-w));
+  }
+  50% {
+    background-position-x: calc(-1 * (var(--cell) + 2) * var(--cell-w));
+  }
+  75% {
+    background-position-x: calc(-1 * (var(--cell) + 3) * var(--cell-w));
+  }
+}
+
+@keyframes mascot-blink {
+  94% {
+    background-position-x: calc(-1 * (var(--cell) + 1) * var(--cell-w));
+  }
+  97% {
+    background-position-x: calc(-1 * var(--cell) * var(--cell-w));
+  }
+}
+
+@keyframes mascot-glance {
+  30% {
+    transform: translateX(var(--px));
+  }
+  42% {
+    transform: none;
+  }
+  66% {
+    transform: translateX(calc(-1 * var(--px)));
+  }
+  78% {
+    transform: none;
+  }
+}
+
+@keyframes mascot-hand {
+  50% {
+    transform: translateY(calc(-1 * var(--px)));
+  }
+}
+
+@keyframes mascot-wave {
+  60%,
+  76% {
+    transform: translate(0, calc(-2 * var(--px)));
+  }
+  68%,
+  84% {
+    transform: translate(calc(2 * var(--px)), calc(-3 * var(--px)));
+  }
+  92% {
+    transform: none;
+  }
+}
+
+@keyframes mascot-cheer {
+  50% {
+    transform: translateY(calc(-3 * var(--px)));
+  }
+}
+
+@keyframes mascot-net-idle {
+  75% {
+    background-position-x: calc(-1 * (var(--cell) + 1) * var(--cell-w));
+  }
+  83.4% {
+    background-position-x: calc(-1 * (var(--cell) + 2) * var(--cell-w));
+  }
+  86.2% {
+    background-position-x: calc(-1 * (var(--cell) + 3) * var(--cell-w));
+  }
+  94.6% {
+    background-position-x: calc(-1 * (var(--cell) + 2) * var(--cell-w));
+  }
+  97.4% {
+    background-position-x: calc(-1 * var(--cell) * var(--cell-w));
+  }
+}
+
+@keyframes mascot-net-swing {
+  0% {
+    background-position-x: calc(-1 * (var(--cell) + 1) * var(--cell-w));
+  }
+  35% {
+    background-position-x: calc(-1 * (var(--cell) + 2) * var(--cell-w));
+  }
+  50% {
+    background-position-x: calc(-1 * (var(--cell) + 3) * var(--cell-w));
+  }
+  80% {
+    background-position-x: calc(-1 * (var(--cell) + 2) * var(--cell-w));
+  }
+}
+
 /* ---------- 8-bit animations ---------- */
 
 .bob {
