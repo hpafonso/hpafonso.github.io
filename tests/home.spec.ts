@@ -12,7 +12,7 @@ test.describe("Home page", () => {
 
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Rui Rodrigues/);
+    await expect(page).toHaveTitle(/Afonso Rodrigues/);
 
     await page.waitForLoadState("networkidle");
     expect(errors, errors.join("\n")).toEqual([]);
@@ -23,7 +23,7 @@ test.describe("Home page", () => {
     await expect(main(page).getByText("PLAYER 1 · PORTO, PORTUGAL")).toBeVisible();
 
     const h1 = page.getByRole("heading", { level: 1 });
-    await expect(h1).toHaveText("Hi, I'm Rui.I find bugsbefore users do.");
+    await expect(h1).toHaveText("Hi, I'm Afonso.I find bugsbefore users do.");
     // "I find bugs" is the lilac accent.
     await expect(h1.getByText("I find bugs")).toHaveCSS("color", "rgb(217, 117, 219)");
 

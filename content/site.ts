@@ -3,7 +3,7 @@ import { HTML_LANG, localePath, type Lang } from "./i18n";
 
 /** Site-wide facts used in metadata (CLAUDE.md §2). */
 export const SITE_URL = "https://hpafonso.github.io";
-export const SITE_NAME = "Rui Rodrigues · QA Analyst";
+export const SITE_NAME = "Afonso Rodrigues · QA Analyst";
 
 /** Shared Open Graph / Twitter card image: 1200×630, made by scripts/capture-og-image.mjs. */
 export const OG_IMAGE = {
@@ -13,8 +13,8 @@ export const OG_IMAGE = {
 };
 
 const OG_ALT: Record<Lang, string> = {
-  en: "Rui Rodrigues, QA Analyst: “I find bugs before users do.” beside the hooded ghost mascot holding a bug net",
-  pt: "Rui Rodrigues, QA Analyst: “I find bugs before users do.” ao lado da mascote, um fantasma encapuzado com uma rede de apanhar bugs",
+  en: "Afonso Rodrigues, QA Analyst: “I find bugs before users do.” beside the hooded ghost mascot holding a bug net",
+  pt: "Afonso Rodrigues, QA Analyst: “I find bugs before users do.” ao lado da mascote, um fantasma encapuzado com uma rede de apanhar bugs",
 };
 const OG_LOCALE: Record<Lang, string> = { en: "en_GB", pt: "pt_PT" };
 
@@ -29,7 +29,7 @@ export function languageAlternates(path: string, base = ""): Record<string, stri
 
 type PageMeta = {
   lang: Lang;
-  /** Page title; the layout adds " · Rui Rodrigues". Omit for the home page. */
+  /** Page title; the layout adds " · Afonso Rodrigues". Omit for the home page. */
   title?: string;
   description: string;
   /** Path with trailing slash and no language, e.g. "/resume/". */
@@ -42,7 +42,7 @@ type PageMeta = {
  * builds the full set here.
  */
 export function pageMetadata({ lang, title, description, path }: PageMeta): Metadata {
-  const fullTitle = title ? `${title} · Rui Rodrigues` : SITE_NAME;
+  const fullTitle = title ? `${title} · Afonso Rodrigues` : SITE_NAME;
   const url = localePath(lang, path);
   const image = { ...OG_IMAGE, alt: OG_ALT[lang] };
   return {

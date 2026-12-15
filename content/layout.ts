@@ -3,7 +3,7 @@ import type { Lang } from "./i18n";
 
 const en = {
   skip: "SKIP TO CONTENT",
-  brandLabel: "Rui Rodrigues, QA Analyst: home",
+  brandLabel: "Afonso Rodrigues, QA Analyst: home",
   navLabel: "Main",
   languageLabel: "Language",
   nav: { home: "HOME", resume: "RESUME", projects: "PROJECTS", quality: "QUALITY LOG", contact: "CONTACT" },
@@ -11,7 +11,7 @@ const en = {
   tipLabel: "Tip",
   newTab: "(opens in a new tab)",
   notFound: {
-    documentTitle: "Page not found · Rui Rodrigues",
+    documentTitle: "Page not found · Afonso Rodrigues",
     kicker: "ERROR 404",
     title: "Level not found",
     text: "This page doesn't exist, or it has moved. Pick another level.",
@@ -23,7 +23,7 @@ const en = {
 
 const pt: typeof en = {
   skip: "SALTAR PARA O CONTEÚDO",
-  brandLabel: "Rui Rodrigues, QA Analyst: início",
+  brandLabel: "Afonso Rodrigues, QA Analyst: início",
   navLabel: "Principal",
   languageLabel: "Idioma",
   nav: { home: "INÍCIO", resume: "CURRÍCULO", projects: "PROJETOS", quality: "QUALIDADE", contact: "CONTACTO" },
@@ -31,7 +31,7 @@ const pt: typeof en = {
   tipLabel: "Dica",
   newTab: "(abre num novo separador)",
   notFound: {
-    documentTitle: "Página não encontrada · Rui Rodrigues",
+    documentTitle: "Página não encontrada · Afonso Rodrigues",
     kicker: "ERRO 404",
     title: "Nível não encontrado",
     text: "Esta página não existe ou mudou de sítio. Escolha outro nível.",

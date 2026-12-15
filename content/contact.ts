@@ -36,13 +36,13 @@ const en = {
   meta: {
     title: "Contact",
     description:
-      "Get in touch with Rui Rodrigues, QA Analyst in Porto: send a message, or find him by email, LinkedIn or GitHub.",
+      "Get in touch with Afonso Rodrigues, QA Analyst in Porto: send a message, or find him by email, LinkedIn or GitHub.",
   },
   kicker: "GAME OVER? NOT YET.",
   title: "CONTINUE?",
   intro: "Looking for a QA Analyst who also understands how products get built? Let's talk.",
   asideLabel: "Other ways to reach me",
-  bubble: "I'll float your message straight to Rui's inbox.",
+  bubble: "I'll float your message straight to Afonso's inbox.",
   cvValue: "Download PDF",
   form: {
     title: "SEND A MESSAGE",
@@ -51,7 +51,7 @@ const en = {
     email: "YOUR EMAIL",
     emailPlaceholder: "jane@company.com",
     message: "MESSAGE",
-    messagePlaceholder: "Hi Rui, …",
+    messagePlaceholder: "Hi Afonso, …",
     send: "SEND MESSAGE",
     sending: "SENDING…",
     sentTitle: "MESSAGE SENT ✓",
@@ -75,13 +75,13 @@ const pt: typeof en = {
   meta: {
     title: "Contacto",
     description:
-      "Fale com Rui Rodrigues, QA Analyst no Porto: envie uma mensagem ou encontre-o por email, no LinkedIn ou no GitHub.",
+      "Fale com Afonso Rodrigues, QA Analyst no Porto: envie uma mensagem ou encontre-o por email, no LinkedIn ou no GitHub.",
   },
   kicker: "GAME OVER? AINDA NÃO.",
   title: "CONTINUAR?",
   intro: "Procura um QA Analyst que também perceba como se constroem produtos? Vamos falar.",
   asideLabel: "Outras formas de contacto",
-  bubble: "Levo a sua mensagem a flutuar até à caixa de entrada do Rui.",
+  bubble: "Levo a sua mensagem a flutuar até à caixa de entrada do Afonso.",
   cvValue: "Descarregar PDF (em inglês)",
   form: {
     title: "ENVIAR MENSAGEM",
@@ -90,7 +90,7 @@ const pt: typeof en = {
     email: "EMAIL",
     emailPlaceholder: "maria@empresa.pt",
     message: "MENSAGEM",
-    messagePlaceholder: "Olá Rui, …",
+    messagePlaceholder: "Olá Afonso, …",
     send: "ENVIAR",
     sending: "A ENVIAR…",
     sentTitle: "MENSAGEM ENVIADA ✓",
@@ -114,7 +114,7 @@ export const CONTACT: Record<Lang, typeof en> = { en, pt };
 export function contactLinks(lang: Lang): ContactLink[] {
   return [
     { label: "EMAIL", value: EMAIL, href: `mailto:${EMAIL}` },
-    { label: "LINKEDIN", value: "Rui Afonso Rodrigues", href: LINKEDIN_URL, external: true },
+    { label: "LINKEDIN", value: "Afonso Rodrigues", href: LINKEDIN_URL, external: true },
     { label: "GITHUB", value: "hpafonso", href: GITHUB_URL, external: true },
     ...(CV_URL ? [{ label: "CV", value: CONTACT[lang].cvValue, href: CV_URL, download: true }] : []),
   ];

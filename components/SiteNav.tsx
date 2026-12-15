@@ -18,7 +18,7 @@ export default function SiteNav({ lang, notFound = false }: { lang: Lang; notFou
         <Link href={localePath(lang, "/")} className={styles.brand} aria-label={t.brandLabel}>
           <img src="/logo_hpafonso.png" alt="" width={48} height={48} className={styles.logo} />
           <span className={styles.name}>
-            RUI RODRIGUES
+            AFONSO RODRIGUES
             <br />
             <span className={styles.role}>QA ANALYST</span>
           </span>

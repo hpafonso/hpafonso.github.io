@@ -94,11 +94,27 @@ test.describe("No placeholders", () => {
   }
 });
 
+test.describe("Name", () => {
+  test.skip(({ isMobile }) => isMobile, "content doesn't depend on the viewport");
+
+  for (const path of [...ALL_ROUTES.map((r) => r.path), "/no-such-level/", "/pt/no-such-level/"]) {
+    test(`${path} says Afonso, never Rui`, async ({ page }) => {
+      await page.goto(path);
+      await page.waitForLoadState("networkidle");
+      // Whole document: text, alt text, labels, placeholders and metadata.
+      const html = await page.evaluate(() => document.documentElement.outerHTML);
+      expect(html).toContain("AFONSO RODRIGUES");
+      // The LinkedIn address is the one thing that can't change ("/in/rui-afonso-…").
+      expect(html.replaceAll("/in/rui-afonso-rodrigues", "").match(/.{0,30}\brui\b.{0,30}/gi) ?? []).toEqual([]);
+    });
+  }
+});
+
 test.describe("404 page", () => {
   test("an unknown path answers 404 with a way back", async ({ page }) => {
     const response = await page.goto("/no-such-level/");
     expect(response!.status()).toBe(404);
-    await expect(page).toHaveTitle("Page not found · Rui Rodrigues");
+    await expect(page).toHaveTitle("Page not found · Afonso Rodrigues");
     await expect(page.locator('meta[name="robots"]')).toHaveCount(1);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expect(page.getByText("ERROR 404")).toBeVisible();

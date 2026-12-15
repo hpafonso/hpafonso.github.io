@@ -1,6 +1,6 @@
 /**
  * Resume content (CLAUDE.md §5 · Resume).
- * Text in [brackets] is a placeholder Rui still has to provide. Never invent it.
+ * Text in [brackets] is a placeholder Afonso still has to provide. Never invent it.
  */
 import type { Lang } from "./i18n";
 
@@ -38,7 +38,7 @@ const en: ResumeText = {
   meta: {
     title: "Resume",
     description:
-      "Rui Rodrigues' career as a level select: QA Analyst at QAValue, QA Consultant at Noesis, plus skills, languages, education and a downloadable CV.",
+      "Afonso Rodrigues' career as a level select: QA Analyst at QAValue, QA Consultant at Noesis, plus skills, languages, education and a downloadable CV.",
   },
   kicker: "WORLD MAP",
   title: "Career · level select",
@@ -137,7 +137,7 @@ const pt: ResumeText = {
   meta: {
     title: "Currículo",
     description:
-      "A carreira de Rui Rodrigues em níveis: QA Analyst na QAValue, QA Consultant na Noesis, e ainda competências, idiomas, formação e CV para descarregar.",
+      "A carreira de Afonso Rodrigues em níveis: QA Analyst na QAValue, QA Consultant na Noesis, e ainda competências, idiomas, formação e CV para descarregar.",
   },
   kicker: "MAPA DO MUNDO",
   title: "Carreira · escolha o nível",
@@ -223,7 +223,7 @@ export const DEFAULT_LEVEL = "lv-02";
 
 /**
  * Public web copy of the CV, in English (no phone number, date of birth or client end date).
- * Rui's private files in docs/cv/ are never committed; check any replacement
+ * Afonso's private files in docs/cv/ are never committed; check any replacement
  * for those details before copying it here.
  */
-export const CV_URL: string | null = "/cv-rui-rodrigues.pdf";
+export const CV_URL: string | null = "/cv-afonso-rodrigues.pdf";

@@ -86,5 +86,15 @@
   .start {
     flex: 1 0 100%;
     justify-content: space-between;
+    column-gap: 12px;
+  }
+
+  /* Keeps the name and the language switch on one row down to 375px. */
+  .brand {
+    gap: 10px;
+  }
+
+  .name {
+    font-size: 10px;
   }
 }

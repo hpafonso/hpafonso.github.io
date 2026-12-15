@@ -1,6 +1,6 @@
 # hpafonso.github.io
 
-Portfolio and interactive resume of **Rui Rodrigues**, QA Analyst (Porto, Portugal).
+Portfolio and interactive resume of **Afonso Rodrigues**, QA Analyst (Porto, Portugal).
 
 Live at **https://hpafonso.github.io**
 

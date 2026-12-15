@@ -47,10 +47,20 @@ test.describe("Language switch", () => {
 
   test("sits on the same row as the logo", async ({ page }) => {
     await page.goto("/pt/");
-    const brand = (await page.getByRole("link", { name: "Rui Rodrigues, QA Analyst: início" }).boundingBox())!;
+    const brand = (await page.getByRole("link", { name: "Afonso Rodrigues, QA Analyst: início" }).boundingBox())!;
     const box = (await languages(page).boundingBox())!;
     expect(box.x).toBeGreaterThan(brand.x + brand.width);
     expect(box.y).toBeLessThan(brand.y + brand.height);
+  });
+
+  test("still fits beside the logo on a 375px phone", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await page.goto("/pt/");
+    await page.evaluate(() => document.fonts.ready);
+    const brand = (await page.getByRole("link", { name: "Afonso Rodrigues, QA Analyst: início" }).boundingBox())!;
+    const box = (await languages(page).boundingBox())!;
+    expect(box.y).toBeLessThan(brand.y + brand.height);
+    expect(box.x + box.width).toBeLessThanOrEqual(375);
   });
 
   test("works with the keyboard", async ({ page }) => {
@@ -83,7 +93,7 @@ test.describe("Portuguese pages", () => {
 
   test("home", async ({ page }) => {
     await page.goto("/pt/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Olá, sou o Rui.Encontro bugsantes dos utilizadores.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sou o Afonso.Encontro bugsantes dos utilizadores.");
     await page.getByRole("main").getByRole("link", { name: "COMEÇAR" }).click();
     await expect(page).toHaveURL("/pt/projects/");
     await page.getByRole("link", { name: "Albergue das Veigas", exact: true }).click();
@@ -104,7 +114,7 @@ test.describe("Portuguese pages", () => {
     }
     // The CV only exists in English, so the button says so.
     const cv = page.getByRole("link", { name: "DESCARREGAR CV (PDF, EM INGLÊS)" });
-    await expect(cv).toHaveAttribute("href", "/cv-rui-rodrigues.pdf");
+    await expect(cv).toHaveAttribute("href", "/cv-afonso-rodrigues.pdf");
     await expect(cv).toHaveAttribute("hreflang", "en");
   });
 
@@ -133,7 +143,7 @@ test.describe("Portuguese pages", () => {
 
     await page.getByLabel("NOME", { exact: true }).fill("Maria Silva");
     await page.getByLabel("EMAIL", { exact: true }).fill("maria@empresa.pt");
-    await page.getByLabel("MENSAGEM", { exact: true }).fill("Olá Rui, temos uma vaga de QA.");
+    await page.getByLabel("MENSAGEM", { exact: true }).fill("Olá Afonso, temos uma vaga de QA.");
     await send.click();
     await expect(page.getByRole("alert").filter({ hasText: "A MENSAGEM NÃO FOI ENVIADA." })).toContainText(
       "escreva-me para ruiafonsor@outlook.com.",
@@ -147,7 +157,7 @@ test.describe("Portuguese pages", () => {
     const response = await page.goto("/pt/no-such-level/");
     expect(response!.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nível não encontrado");
-    await expect(page).toHaveTitle("Página não encontrada · Rui Rodrigues");
+    await expect(page).toHaveTitle("Página não encontrada · Afonso Rodrigues");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
     await expect(nav(page).locator("[aria-current]")).toHaveCount(0);
     await expect(english(page)).toHaveAttribute("href", "/");

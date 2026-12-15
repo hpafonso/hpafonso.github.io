@@ -24,10 +24,10 @@ export const siteMetadata = (lang: Lang): Metadata => ({
   metadataBase: new URL(SITE_URL),
   ...pageMetadata({ lang, ...HOME[lang].meta, path: "/" }),
   title: {
-    default: "Rui Rodrigues · QA Analyst",
-    template: "%s · Rui Rodrigues",
+    default: "Afonso Rodrigues · QA Analyst",
+    template: "%s · Afonso Rodrigues",
   },
-  authors: [{ name: "Rui Rodrigues", url: SITE_URL }],
+  authors: [{ name: "Afonso Rodrigues", url: SITE_URL }],
 });
 
 export const siteViewport: Viewport = {

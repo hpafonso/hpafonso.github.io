@@ -13,7 +13,7 @@ const countdown = (page: Page) => page.getByTestId("countdown");
 async function fillValid(page: Page) {
   await nameField(page).fill("Jane Doe");
   await emailField(page).fill("jane@company.com");
-  await messageField(page).fill("Hi Rui, we have a QA Analyst role you might like.");
+  await messageField(page).fill("Hi Afonso, we have a QA Analyst role you might like.");
 }
 
 test.describe("Contact page", () => {
@@ -32,7 +32,7 @@ test.describe("Contact page", () => {
     await expect(email).toHaveAttribute("href", `mailto:${EMAIL}`);
     await expect(email).toContainText(EMAIL);
 
-    const linkedin = page.getByRole("link", { name: "LINKEDIN Rui Afonso Rodrigues (opens in a new tab)", exact: true });
+    const linkedin = page.getByRole("link", { name: "LINKEDIN Afonso Rodrigues (opens in a new tab)", exact: true });
     await expect(linkedin).toHaveAttribute("href", LINKEDIN);
     await expect(linkedin).toHaveAttribute("target", "_blank");
     await expect(linkedin).toHaveAttribute("rel", "noopener noreferrer");
@@ -43,7 +43,7 @@ test.describe("Contact page", () => {
     await expect(github).toHaveAttribute("rel", "noopener noreferrer");
 
     const cv = page.getByRole("link", { name: "CV Download PDF", exact: true });
-    await expect(cv).toHaveAttribute("href", "/cv-rui-rodrigues.pdf");
+    await expect(cv).toHaveAttribute("href", "/cv-afonso-rodrigues.pdf");
     await expect(cv).toHaveAttribute("download", "");
 
     for (const link of [email, linkedin, github, cv]) {
@@ -52,12 +52,12 @@ test.describe("Contact page", () => {
     }
   });
 
-  test("curious ghost says it'll float the message to Rui", async ({ page }) => {
+  test("curious ghost says it'll float the message to Afonso", async ({ page }) => {
     await page.goto("/contact/");
     const aside = page.getByRole("complementary", { name: "Other ways to reach me" });
     await expect(aside.locator("img.sprite")).toHaveAttribute("src", "/ghost-curious.png");
     await expect(aside.locator("img.sprite")).toHaveAttribute("alt", "");
-    await expect(aside.getByText("I'll float your message straight to Rui's inbox.")).toBeVisible();
+    await expect(aside.getByText("I'll float your message straight to Afonso's inbox.")).toBeVisible();
   });
 });
 
@@ -128,7 +128,7 @@ test.describe("Contact form validation", () => {
     await expect(form(page)).toBeVisible();
     await expect(nameField(page)).toHaveAttribute("placeholder", "Jane Doe");
     await expect(emailField(page)).toHaveAttribute("type", "email");
-    await expect(messageField(page)).toHaveAttribute("placeholder", "Hi Rui, …");
+    await expect(messageField(page)).toHaveAttribute("placeholder", "Hi Afonso, …");
     await expect(send(page)).toHaveAttribute("type", "submit");
     const box = await send(page).boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -167,7 +167,7 @@ test.describe("Contact form validation", () => {
 
   test("rejects a message shorter than 10 characters", async ({ page }) => {
     await fillValid(page);
-    await messageField(page).fill("Hi Rui");
+    await messageField(page).fill("Hi Afonso");
     await send(page).click();
     await expect(messageField(page)).toBeFocused();
     await expect(messageField(page)).toHaveAccessibleDescription("Please write at least 10 characters.");
@@ -213,7 +213,7 @@ test.describe("Contact form submission", () => {
     await page.goto("/contact/");
     await nameField(page).fill("  Jane Doe ");
     await emailField(page).fill("jane@company.com");
-    await messageField(page).fill("Hi Rui, we have a QA Analyst role you might like.");
+    await messageField(page).fill("Hi Afonso, we have a QA Analyst role you might like.");
     await send(page).click();
 
     await expect(form(page).getByRole("status")).toContainText("MESSAGE SENT ✓");
@@ -221,7 +221,7 @@ test.describe("Contact form submission", () => {
       fields: {
         name: "Jane Doe",
         email: "jane@company.com",
-        message: "Hi Rui, we have a QA Analyst role you might like.",
+        message: "Hi Afonso, we have a QA Analyst role you might like.",
         _gotcha: "",
         _subject: "Portfolio message from Jane Doe",
       },

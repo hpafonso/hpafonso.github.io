@@ -1,6 +1,6 @@
 /**
  * Projects and the Albergue das Veigas case study (CLAUDE.md §5).
- * If Rui still has to provide a text, put it in [brackets]. Never invent it;
+ * If Afonso still has to provide a text, put it in [brackets]. Never invent it;
  * tests/meta.spec.ts fails while any bracketed placeholder is on a page.
  * The albergue repo is private: describe it only at this level, never its
  * security internals, and show it only through public screenshots and the live link.
@@ -79,7 +79,7 @@ const en = {
   meta: {
     title: "Projects",
     description:
-      "Products Rui Rodrigues built with Claude Code, with the product decisions, QA and test strategy owned by him.",
+      "Products Afonso Rodrigues built with Claude Code, with the product decisions, QA and test strategy owned by him.",
   },
   kicker: "SELECT A CARTRIDGE",
   title: "Projects",
@@ -102,7 +102,7 @@ const pt: typeof en = {
   meta: {
     title: "Projetos",
     description:
-      "Produtos que Rui Rodrigues criou com Claude Code, com as decisões de produto, o QA e a estratégia de testes a seu cargo.",
+      "Produtos que Afonso Rodrigues criou com Claude Code, com as decisões de produto, o QA e a estratégia de testes a seu cargo.",
   },
   kicker: "ESCOLHA UM CARTUCHO",
   title: "Projetos",

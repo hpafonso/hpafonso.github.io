@@ -9,16 +9,17 @@ _Last updated: 2026-12-15 (#11: PT/EN language toggle)_
 
 ## 1. What we're building
 
-A personal portfolio + interactive resume for **Rui Rodrigues**, QA Analyst (Porto, Portugal).
+A personal portfolio + interactive resume for **Afonso Rodrigues**, QA Analyst (Porto, Portugal).
 
-- Showcases the products Rui builds with Claude Code, starting with the **Albergue das Veigas** site.
+- Showcases the products Afonso builds with Claude Code, starting with the **Albergue das Veigas** site.
 - Doubles as a QA showcase: the site itself is tested with **Playwright** in CI and only deploys when the tests pass. The test results are shown on the site.
+- **Name:** the site always says **Afonso** / **Afonso Rodrigues**, never "Rui" (his decision, 2026-12-15). The mockups in `docs/mockups/` still show the old name; ignore it there. Only the email address, the LinkedIn URL and the CV's own text (full name) keep "Rui". `tests/meta.spec.ts` checks this.
 - Audience: recruiters and hiring managers for QA Tester / QA Analyst roles.
 - Languages: English (default) and European Portuguese, switched in the header (#11; see §5, Languages).
 
 ### Tone rules
 - Use game-UI wording for the theme only (PRESS START, level select, save data, CONTINUE?).
-- **Do not** say Rui is a gamer, and do not mention any games or franchises by name. No Pokémon, Crash Bandicoot, Spyro or similar.
+- **Do not** say Afonso is a gamer, and do not mention any games or franchises by name. No Pokémon, Crash Bandicoot, Spyro or similar.
 - **No third-party characters, logos or game art anywhere**, including sprites, icons, backgrounds and easter eggs. All art is original.
 - Be honest about AI assistance: "Built with Claude Code. I own the product decisions, QA and test strategy."
 
@@ -54,11 +55,11 @@ A personal portfolio + interactive resume for **Rui Rodrigues**, QA Analyst (Por
 
 - **They are the visual source of truth.** Match their layout, spacing, colours, type sizes, borders, shadows and copy. Before building a page, read its mockup's HTML for the exact values.
 - **They are a reference, not code to ship.** Rebuild each page as Next.js components with the shared design tokens from Phase 3. Don't copy the files into the app, and don't keep their inline styles.
-- If a mockup and the text in §5 disagree, ask Rui.
-- The original design canvas (Rui's Claude account only): https://claude.ai/artifact/UDFk3SbC3a3vjgbKxtogSJ, page "Design A · Arcade Night".
+- If a mockup and the text in §5 disagree, ask Afonso.
+- The original design canvas (Afonso's Claude account only): https://claude.ai/artifact/UDFk3SbC3a3vjgbKxtogSJ, page "Design A · Arcade Night".
 Design B ("Pocket Console", light lilac) was **not chosen**. Only its Contact layout was reused (see §5).
 
-### Colour tokens (taken from Rui's logo)
+### Colour tokens (taken from Afonso's logo)
 | Token | Hex | Use |
 |---|---|---|
 | `night` | `#2C0734` | Page background |
@@ -84,11 +85,11 @@ Design B ("Pocket Console", light lilac) was **not chosen**. Only its Contact la
 - Buttons: chunky, 4px border, hard shadow. On hover they shift down-right by 3px and the shadow shrinks.
 - Cards lift on hover (translate -3px, bigger shadow).
 - Animations use `steps()` timing for an 8-bit feel: the mascot bobs, cursors and countdowns blink.
-- Nav: `ink` bar with a 4px `signature` bottom border. The logo sits at 48px with a lilac border, then "RUI RODRIGUES / QA ANALYST". The active link is filled `signature` and starts with "▶ ".
-- Footer: "© 2026 RUI RODRIGUES · HPAFONSO.GITHUB.IO" and "Built with Next.js & Claude Code · Tested with Playwright on every deploy".
+- Nav: `ink` bar with a 4px `signature` bottom border. The logo sits at 48px with a lilac border, then "AFONSO RODRIGUES / QA ANALYST". The active link is filled `signature` and starts with "▶ ".
+- Footer: "© 2026 AFONSO RODRIGUES · HPAFONSO.GITHUB.IO" and "Built with Next.js & Claude Code · Tested with Playwright on every deploy".
 
 ### Logo
-- Rui's own logo (purple, made by a friend for his Twitch). File: `logo_hpafonso.png`.
+- Afonso's own logo (purple, made by a friend for his Twitch). File: `logo_hpafonso.png`.
 - Used **only small**: in the nav brand and as the favicon. It is **not** used large in the home hero; the mascot is there instead.
 
 ---
@@ -96,7 +97,7 @@ Design B ("Pocket Console", light lilac) was **not chosen**. Only its Contact la
 ## 4. Mascot — the hooded ghost
 
 Original character: a small hooded spirit in a purple cloak, with glowing gold eyes in a dark hood and a curled hood tip. Small mitten hands float beside the body, and the cloak's hem crumbles into drifting pixels.
-- **Name:** none. Rui decided the mascot stays unnamed.
+- **Name:** none. Afonso decided the mascot stays unnamed.
 - Not based on any existing character. Keep it that way in any redraw.
 
 ### Sprites (pixel art, 1x source files)
@@ -122,7 +123,7 @@ Rendering rules:
 
 ## 5. Pages & content
 
-Placeholders in `[brackets]` are things Rui still has to provide. Never invent them. A test (`tests/meta.spec.ts`) fails if one appears on any page.
+Placeholders in `[brackets]` are things Afonso still has to provide. Never invent them. A test (`tests/meta.spec.ts`) fails if one appears on any page.
 
 ### Languages (EN / PT, #11)
 - English is at the root; Portuguese has the same paths under `/pt/`. Each language is static HTML with its own root layout (`app/(en)`, `app/(pt)`), `<html lang>`, canonical URL and `hreflang` links. Pages live once in `views/` and take a `lang`.
@@ -136,7 +137,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 The copy below is the English one.
 
 ### Home
-- Hero, left: kicker "PLAYER 1 · PORTO, PORTUGAL _" (blinking cursor), then H1 "Hi, I'm Rui. / I find bugs / before users do." with "I find bugs" in lilac. Intro: "QA Analyst since 2020. I test web and retail systems for a living, and I build my own products with AI-assisted development, then test them properly." Buttons: "▶ PRESS START" goes to Projects; "VIEW RESUME" goes to Resume.
+- Hero, left: kicker "PLAYER 1 · PORTO, PORTUGAL _" (blinking cursor), then H1 "Hi, I'm Afonso. / I find bugs / before users do." with "I find bugs" in lilac. Intro: "QA Analyst since 2020. I test web and retail systems for a living, and I build my own products with AI-assisted development, then test them properly." Buttons: "▶ PRESS START" goes to Projects; "VIEW RESUME" goes to Resume.
 - Hero, right: the **ghost with the bug net** at 6×, bobbing over a small oval shadow, with the speech bubble "Bugs, beware."
 - Stat strip with 3 panels: "6+ YRS" (hands-on QA experience), "E2E · BDD" (regression, acceptance, smoke & Gherkin scenarios), "CI ✓" (this site runs Playwright tests before every deploy).
 - Featured project card: Albergue das Veigas, with a screenshot, short blurb, stack chips and "PLAY CASE STUDY ▶".
@@ -156,7 +157,7 @@ The copy below is the English one.
   - I build with: Next.js, Supabase, Vercel
 - Languages (CEFR levels from the CV): Portuguese · native; English · C1 proficient; Spanish · B2 listening & reading · B1 speaking · A2 writing.
 - Education: Bachelor's Degree in Computer Engineering, Universidade Fernando Pessoa, started 2018 (on hold).
-- Button: "⬇ DOWNLOAD CV (PDF)" downloads `public/cv-rui-rodrigues.pdf`, a public web copy of the CV with no phone number, date of birth, email or client end date. Rui's private CV files in `docs/cv/` are git-ignored and must never be committed. Before replacing the public copy, check the new file (visible text, text layer and metadata) for those details.
+- Button: "⬇ DOWNLOAD CV (PDF)" downloads `public/cv-afonso-rodrigues.pdf`, a public web copy of the CV with no phone number, date of birth, email or client end date. Afonso's private CV files in `docs/cv/` are git-ignored and must never be committed. Before replacing the public copy, check the new file (visible text, text layer and metadata) for those details.
 - The page H1 is "Career · level select" (kicker "WORLD MAP"), as in the mockup. Resume text lives in `content/resume.ts`.
 - No self-rated skill bars and no invented stats.
 
@@ -165,7 +166,7 @@ The copy below is the English one.
 - Three cartridge cards (screenshot, status chip, title, blurb, tags), content in `content/projects.ts`:
   1. Albergue das Veigas: LIVE, links to the case study.
   2. This portfolio: LIVE, links to the Quality Log.
-  3. "Next project": "LOADING…" / coming soon (Rui's decision: keep it that way until a real project exists). Not a link until then.
+  3. "Next project": "LOADING…" / coming soon (Afonso's decision: keep it that way until a real project exists). Not a link until then.
 - Curious ghost: "Pick a cartridge to open its case study."
 
 ### Albergue das Veigas case study
@@ -174,7 +175,7 @@ The copy below is the English one.
 - Back link, kicker "CASE STUDY · WORLD 1", title and summary: a booking website for the family's albergue on the Camino de Santiago; guests request a bed or a guided walk and confirm with an emailed code; the family runs it from a phone-first back office.
 - Buttons: "▶ VISIT LIVE SITE" (https://albergue-das-veigas.vercel.app, opens in a new tab; will move to its own domain, alberguedasveigas.com per the albergue docs, via Cloudflare) and "SEE TEST RESULTS" (Quality Log).
 - Main screenshot. Info panels: My role (product owner, QA and test strategy; code written with Claude Code), Status (live on Vercel, the family already runs the albergue from its back office, moving to its own domain), Timeline "Sep 2026 – ongoing".
-- The brief, from Rui's own notes: his mother ran bookings by phone, WhatsApp and a paper diary; the site makes her life easier and tested his Claude Code skills; she and her business partner needed the same up-to-date information in real time. Don't name either of them. What I built: Next.js + Supabase; landing page and booking flow in EN/PT/ES with email one-time codes via Resend; phone-first back office (stays, bookings, availability, guests, statistics, roles, privacy tools); SMS codes planned (Twilio).
+- The brief, from Afonso's own notes: his mother ran bookings by phone, WhatsApp and a paper diary; the site makes her life easier and tested his Claude Code skills; she and her business partner needed the same up-to-date information in real time. Don't name either of them. What I built: Next.js + Supabase; landing page and booking flow in EN/PT/ES with email one-time codes via Resend; phone-first back office (stays, bookings, availability, guests, statistics, roles, privacy tools); SMS codes planned (Twilio).
 - Stack chips: Next.js, Supabase, Resend, Tailwind, Vitest, Playwright, Vercel, Twilio (planned), Cloudflare (planned).
 - "How I tested it", in 4 numbered steps: (1) one command runs lint, Vitest with coverage minimums, the build, Playwright (desktop + phone) and read-only database checks; (2) hand-written Playwright tests against the live deploy; (3) end-to-end checks of the email-code flows, roles and access, refused double bookings, the language switch; (4) exploratory testing: in the early phases, walking the normal flows around each change by hand on the local server, on top of the unit and Playwright tests.
 - Two extra screenshot slots: mobile and the Playwright report (both real; the report is its summary bar only).
@@ -193,7 +194,7 @@ The copy below is the English one.
 - Left column: "SEND A MESSAGE" form card with Your name, Your email and Message fields, and a "SEND MESSAGE ▶" button.
   - Validation runs in the browser (name required; a valid email; message of at least 10 characters), with the error under each field, `aria-invalid`, and focus moved to the first invalid field.
   - GitHub Pages can't send email, so the form posts to **Formspree** (decided). The form ID is set in `content/contact.ts`. A hidden `_gotcha` field traps spam bots. If sending fails, the form shows an "email me instead" message.
-- Right column: link rows for Email (ruiafonsor@outlook.com; Rui chose to publish it), LinkedIn (the profile linked from the CV), GitHub (hpafonso), and CV (Download PDF ⬇). Content is in `content/contact.ts`. Below them, the curious ghost: "I'll float your message straight to Rui's inbox."
+- Right column: link rows for Email (ruiafonsor@outlook.com; Afonso chose to publish it), LinkedIn (the profile linked from the CV), GitHub (hpafonso), and CV (Download PDF ⬇). Content is in `content/contact.ts`. Below them, the curious ghost: "I'll float your message straight to Afonso's inbox."
 
 ---
 
@@ -210,11 +211,11 @@ The copy below is the English one.
 
 ## 7. Workflow — every phase is a GitHub issue
 
-**Setup:** Claude handles all git and GitHub work end to end. Rui doesn't run git commands himself.
+**Setup:** Claude handles all git and GitHub work end to end. Afonso doesn't run git commands himself.
 
-**Rule: Claude does everything up to the merge; the merge is Rui's call.**
+**Rule: Claude does everything up to the merge; the merge is Afonso's call.**
 - Claude creates the branch, commits, pushes, opens the PR and updates the issue.
-- **Claude never merges a PR.** When the PR is ready and CI is green, stop and tell Rui. Wait for his explicit "merge" call, then merge (squash) and clean up.
+- **Claude never merges a PR.** When the PR is ready and CI is green, stop and tell Afonso. Wait for his explicit "merge" call, then merge (squash) and clean up.
 - **Commit and push only when every local check passes:** type check, build, unit tests (when any exist) and, from Phase 2 on, the full Playwright suite. If anything fails, fix it first. Never commit or push red work, and never skip or weaken a test to get to green.
 - Never force-push, rewrite published history or push directly to `main`.
 - **`main` is protected** (set up in Phase 2): changes land only through a PR, the `Build` and `Playwright tests` checks must pass before merging, force-pushes and deletion are blocked, and the rules apply to admins too.
@@ -226,7 +227,7 @@ The copy below is the English one.
 3. **Branch per issue** (Claude creates it from an up-to-date `main`), named `phase-<n>-<short-name>` (e.g. `phase-3-design-system`).
 4. **Small commits**, each referencing the issue (`#<issue>`), made only when the local checks pass.
 5. **Pull request** (Claude opens it): the description says `Closes #<issue>`, summarises what changed, and ticks off each acceptance criterion.
-6. **Merge only when CI is green and Rui says so.** Claude reports the PR link and CI status, then waits. After Rui's call: squash-merge, delete the branch, pull `main`.
+6. **Merge only when CI is green and Afonso says so.** Claude reports the PR link and CI status, then waits. After Afonso's call: squash-merge, delete the branch, pull `main`.
 7. Every phase from Phase 4 onward **adds or updates Playwright tests** for what it builds. A phase isn't done without its tests.
 8. When a decision changes, update this CLAUDE.md in the same PR.
 
@@ -261,12 +262,12 @@ The copy below is the English one.
 - **Done when:** it matches `docs/mockups/resume.html`, clicking each level updates the dialog, it works by keyboard, and tests cover level switching.
 
 ### Phase 6 — Projects page & Albergue case study
-- The cartridge grid and the full Albergue case study, as in §5. Screenshots are placeholders until Rui provides real ones.
+- The cartridge grid and the full Albergue case study, as in §5. Screenshots are placeholders until Afonso provides real ones.
 - **Done when:** both pages match `docs/mockups/projects.html` and `albergue.html`, every card links correctly, the external link to the live site works, and tests cover them.
 
 ### Phase 7 — Contact page
 - Two-column layout, form with validation, link rows, the looping countdown and the curious ghost, as in §5.
-- Wire the form to the chosen form service (confirm with Rui first; Formspree is the likely pick).
+- Wire the form to the chosen form service (confirm with Afonso first; Formspree is the likely pick).
 - **Done when:** it matches `docs/mockups/contact.html`, form validation and the countdown are tested (use Playwright's clock API), and a real test submission arrives.
 
 ### Phase 8 — Quality Log with real results
@@ -275,8 +276,8 @@ The copy below is the English one.
 
 ### Phase 9 — Polish & launch
 - Accessibility pass (contrast, focus states, labels, alt text), responsive check, page titles and meta/Open Graph tags, a 404 page, Lighthouse check.
-- Fill in Rui's real content and remove every `[placeholder]`.
-- **Done when:** no placeholders remain, the accessibility checks pass, and Rui signs off. *(Rui moved the albergue case-study text, the last placeholders, to #25 and signed off on the rest.)*
+- Fill in Afonso's real content and remove every `[placeholder]`.
+- **Done when:** no placeholders remain, the accessibility checks pass, and Afonso signs off. *(Afonso moved the albergue case-study text, the last placeholders, to #25 and signed off on the rest.)*
 
 ### Backlog (after launch, one `backlog` issue each)
 - Layered mascot animation (body, hands and net animated independently; see §4). *(Done: #10.)*
@@ -290,8 +291,8 @@ The copy below is the English one.
 - [x] Mascot name: stays unnamed
 - [x] QAValue experience details (from the CV)
 - [x] Email, LinkedIn URL
-- [x] Web copy of the CV PDF (`public/cv-rui-rodrigues.pdf`)
-- [x] Albergue brief, exploratory testing, what I learned: done in #25, from Rui's notes (timeline and site screenshots done in Phase 6; the report screenshot done in Phase 9 as the summary bar only, by Rui's choice, since the full report lists the back office's access rules)
+- [x] Web copy of the CV PDF (`public/cv-afonso-rodrigues.pdf`)
+- [x] Albergue brief, exploratory testing, what I learned: done in #25, from Afonso's notes (timeline and site screenshots done in Phase 6; the report screenshot done in Phase 9 as the summary bar only, by Afonso's choice, since the full report lists the back office's access rules)
 - [x] Contact form service: Formspree
 - [x] Mascot layered animation: done in #10
 - [x] PT/EN toggle: done in #11

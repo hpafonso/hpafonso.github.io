@@ -4,10 +4,10 @@ import type { Lang } from "./i18n";
 const en = {
   meta: {
     description:
-      "Portfolio and interactive resume of Rui Rodrigues, QA Analyst in Porto, Portugal. Products built with Claude Code and tested with Playwright.",
+      "Portfolio and interactive resume of Afonso Rodrigues, QA Analyst in Porto, Portugal. Products built with Claude Code and tested with Playwright.",
   },
   kicker: "PLAYER 1 · PORTO, PORTUGAL",
-  headline: ["Hi, I'm Rui.", "I find bugs", "before users do."],
+  headline: ["Hi, I'm Afonso.", "I find bugs", "before users do."],
   intro:
     "QA Analyst since 2020. I test web and retail systems for a living, and I build my own products with AI-assisted development, then test them properly.",
   start: "PRESS START",
@@ -32,10 +32,10 @@ const en = {
 const pt: typeof en = {
   meta: {
     description:
-      "Portefólio e currículo interativo de Rui Rodrigues, QA Analyst no Porto. Produtos feitos com Claude Code e testados com Playwright.",
+      "Portefólio e currículo interativo de Afonso Rodrigues, QA Analyst no Porto. Produtos feitos com Claude Code e testados com Playwright.",
   },
   kicker: "JOGADOR 1 · PORTO, PORTUGAL",
-  headline: ["Olá, sou o Rui.", "Encontro bugs", "antes dos utilizadores."],
+  headline: ["Sou o Afonso.", "Encontro bugs", "antes dos utilizadores."],
   intro:
     "QA Analyst desde 2020. Testo sistemas web e de retalho profissionalmente e crio os meus próprios produtos com desenvolvimento assistido por IA, que depois testo a sério.",
   start: "COMEÇAR",
