@@ -132,7 +132,7 @@ export const ALBERGUE = {
     },
     {
       title: "Exploratory testing",
-      text: "In the early phases, after every change, I walked through the normal user flows around it by hand on my local server, on top of the unit tests written for each release.",
+      text: "In the early phases, after every change, I walked through the normal user flows around it by hand on my local server, on top of the unit and Playwright tests that ran for each release.",
     },
   ],
   clear: "WORLD 1 CLEAR! I got much better at instructing Claude efficiently.",
