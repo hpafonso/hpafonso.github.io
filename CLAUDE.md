@@ -115,7 +115,7 @@ Rendering rules:
 ### Animation (layers, #10)
 - `node scripts/build-mascot-layers.mjs` splits each still sprite into layers (body, hands or net, eyes, crumbling cloak pixels) and writes one strip per pose, `public/ghost-<pose>-layers.png`. Cell order is in `components/mascot-layers.json`. Nothing is redrawn: the resting layers must add up to the still sprite exactly. Run it again whenever a still sprite changes.
 - `PixelSprite` stacks the layers over the still `<img>`, which keeps the alt text. The keyframes are in `globals.css` ("Mascot"): always `steps()`, and always whole sprite pixels (`--px`). To resize a sprite at a breakpoint, set `--scale` to a whole number, not a width and height.
-- All poses: cloak pixels fall and restart. All but happy: blinks and eye glances. Mischievous and curious: hands bob out of sync; mischievous waves now and then; curious's "?" bobs. Happy (Quality Log, all green): cheers. Net: both hands move with the net, which swings every 7 seconds, and continuously on hover.
+- All poses: cloak pixels fall and restart. All but happy: blinks and eye glances. Mischievous and curious: hands bob out of sync; mischievous waves now and then; curious's "?" bobs. Happy (Quality Log, all green): cheers. Net: both hands move with the net, which swings every 5 seconds, and continuously on hover.
 - With `prefers-reduced-motion`, only the still sprite shows.
 
 ---

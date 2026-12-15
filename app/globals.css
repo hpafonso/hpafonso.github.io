@@ -381,7 +381,7 @@ a:hover {
 
   /* A swing now and then, and over and over while hovered. */
   .mascot__layer[data-layer="net"] {
-    animation: mascot-net-idle 7s steps(1) infinite;
+    animation: mascot-net-idle 5s steps(1) infinite;
   }
 
   .mascot:hover .mascot__layer[data-layer="net"] {
@@ -453,19 +453,19 @@ a:hover {
 }
 
 @keyframes mascot-net-idle {
-  80% {
+  75% {
     background-position-x: calc(-1 * (var(--cell) + 1) * var(--cell-w));
   }
-  86% {
+  83.4% {
     background-position-x: calc(-1 * (var(--cell) + 2) * var(--cell-w));
   }
-  88% {
+  86.2% {
     background-position-x: calc(-1 * (var(--cell) + 3) * var(--cell-w));
   }
-  94% {
+  94.6% {
     background-position-x: calc(-1 * (var(--cell) + 2) * var(--cell-w));
   }
-  96% {
+  97.4% {
     background-position-x: calc(-1 * var(--cell) * var(--cell-w));
   }
 }
