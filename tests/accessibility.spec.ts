@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { openMenu } from "./menu";
 import { ALL_ROUTES } from "./routes";
 
 /** WCAG 2.2 A + AA, plus axe's best practices. */
@@ -40,6 +41,13 @@ test.describe("Accessibility (axe, WCAG 2.2 AA)", () => {
       await expectNoViolations(page);
     });
   }
+
+  test("the open phone menu has no violations", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "phone-width menu");
+    await page.goto("/pt/");
+    await openMenu(page);
+    await expectNoViolations(page);
+  });
 
   test("the 404 page has no violations", async ({ page }) => {
     await page.goto("/no-such-level/");
@@ -123,6 +131,8 @@ test.describe("Keyboard and touch", () => {
         });
         if (!info || seen.has(info.key)) break;
         seen.add(info.key);
+        // Phones: open the menu from the keyboard, so its links are part of the walk.
+        if (info.key.includes("|menu-button|")) await page.keyboard.press("Enter");
         // The skip link appears only while focused.
         expect.soft(info.visible, `${info.key} is visible when focused`).toBe(true);
         expect.soft(info.outline, `${info.key} shows a focus ring`).toBe(true);

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { openMenu } from "./menu";
 import { PT_ROUTES, ROUTES } from "./routes";
 
 const SITE = "https://hpafonso.github.io";
@@ -37,6 +38,7 @@ test.describe("Language switch", () => {
       await expect(page).toHaveTitle(pt.title);
       await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
       await expect(portuguese(page)).toHaveAttribute("aria-current", "true");
+      await openMenu(page);
       await expect(nav(page).locator('[aria-current="page"]')).toHaveAccessibleName(pt.activeNav);
 
       await english(page).click();
@@ -159,7 +161,10 @@ test.describe("Portuguese pages", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nível não encontrado");
     await expect(page).toHaveTitle("Página não encontrada · Afonso Rodrigues");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-PT");
+    await openMenu(page);
+    await expect(nav(page).getByRole("link")).toHaveCount(5);
     await expect(nav(page).locator("[aria-current]")).toHaveCount(0);
+    await page.keyboard.press("Escape");
     await expect(english(page)).toHaveAttribute("href", "/");
     await page.getByRole("link", { name: "VOLTAR AO INÍCIO" }).click();
     await expect(page).toHaveURL("/pt/");

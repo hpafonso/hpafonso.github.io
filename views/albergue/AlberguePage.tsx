@@ -129,6 +129,14 @@ export default function AlberguePage({ lang }: { lang: Lang }) {
             loading="lazy"
             className={styles.reportShot}
           />
+          <dl className={styles.reportStats}>
+            {t.report.map(({ value, label }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
           <figcaption className={styles.reportCaption}>
             {labels.reportCaption}
           </figcaption>

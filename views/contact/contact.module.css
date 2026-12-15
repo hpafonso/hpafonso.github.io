@@ -221,8 +221,7 @@
     padding: 24px 20px;
   }
 
-  .mascot img {
-    width: 96px;
-    height: 108px;
+  .mascot > :global(.mascot) {
+    --scale: 2;
   }
 }

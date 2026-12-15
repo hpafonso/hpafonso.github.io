@@ -26,7 +26,7 @@ const en = {
   stackLabel: "Stack",
   featuredCta: "PLAY CASE STUDY",
   tip: "Psst… every page on this site is covered by automated tests.",
-  tipLink: "Check the Quality Log ▶",
+  tipLink: "Check the Quality Log\u00a0▶",
 };
 
 const pt: typeof en = {
@@ -54,7 +54,7 @@ const pt: typeof en = {
   stackLabel: "Tecnologias",
   featuredCta: "VER CASO DE ESTUDO",
   tip: "Psst… todas as páginas deste site têm testes automáticos.",
-  tipLink: "Veja o Registo de Qualidade ▶",
+  tipLink: "Veja o Registo de Qualidade\u00a0▶",
 };
 
 export const HOME: Record<Lang, typeof en> = { en, pt };

@@ -1,7 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
+import { openMenu } from "./menu";
 import { NAV_ITEMS, ROUTES } from "./routes";
 
 const mainNav = (page: Page) => page.getByRole("navigation", { name: "Main" });
+const menuButton = (page: Page) => page.getByRole("button", { name: "Menu", exact: true });
 
 test.describe("Shared layout", () => {
   for (const route of ROUTES) {
@@ -11,6 +13,7 @@ test.describe("Shared layout", () => {
 
       await expect(page).toHaveTitle(route.title);
       await expect(page.getByRole("banner")).toBeVisible();
+      await openMenu(page);
       await expect(mainNav(page)).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
@@ -44,6 +47,7 @@ test.describe("Main navigation", () => {
   for (const route of ROUTES) {
     test(`only ${route.activeNav} is active on ${route.path}`, async ({ page }) => {
       await page.goto(route.path);
+      await openMenu(page);
       const current = mainNav(page).locator('[aria-current="page"]');
       await expect(current).toHaveCount(1);
       await expect(current).toHaveAccessibleName(route.activeNav);
@@ -57,8 +61,10 @@ test.describe("Main navigation", () => {
     test(`${item.label} link navigates to ${item.path}`, async ({ page }) => {
       // Start somewhere else so every click is a real navigation.
       await page.goto(item.path === "/contact/" ? "/" : "/contact/");
+      await openMenu(page);
       await mainNav(page).getByRole("link", { name: item.label, exact: true }).click();
       await expect(page).toHaveURL(item.path);
+      await openMenu(page);
       await expect(
         mainNav(page).getByRole("link", { name: item.label, exact: true }),
       ).toHaveAttribute("aria-current", "page");
@@ -67,6 +73,7 @@ test.describe("Main navigation", () => {
 
   test("inactive links show no marker", async ({ page }) => {
     await page.goto("/resume/");
+    await openMenu(page);
     const home = mainNav(page).getByRole("link", { name: "HOME", exact: true });
     await expect(home).not.toHaveAttribute("aria-current");
     await expect(home).toHaveText("HOME");
@@ -74,6 +81,7 @@ test.describe("Main navigation", () => {
 
   test("nav links are at least 44px tall", async ({ page }) => {
     await page.goto("/");
+    await openMenu(page);
     for (const link of await mainNav(page).getByRole("link").all()) {
       const box = await link.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -82,6 +90,7 @@ test.describe("Main navigation", () => {
 
   test("nav fits the viewport without horizontal scrolling", async ({ page }) => {
     await page.goto("/");
+    await openMenu(page);
     const viewport = page.viewportSize()!;
     for (const link of await mainNav(page).getByRole("link").all()) {
       await expect(link).toBeVisible();
@@ -102,14 +111,84 @@ test.describe("Main navigation", () => {
   });
 });
 
-test.describe("Mobile layout", () => {
-  test("nav wraps onto more than one row at phone width", async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== "mobile-chromium", "phone-width check");
+test.describe("Menu button", () => {
+  test("is only there at phone width", async ({ page, isMobile }) => {
     await page.goto("/");
-    const tops = new Set<number>();
-    for (const link of await mainNav(page).getByRole("link").all()) {
-      tops.add(Math.round((await link.boundingBox())!.y));
-    }
-    expect(tops.size).toBeGreaterThan(1);
+    await expect(menuButton(page)).toBeVisible({ visible: isMobile });
+    await expect(mainNav(page)).toBeVisible({ visible: !isMobile });
+  });
+});
+
+test.describe("Phone menu", () => {
+  test.skip(({ isMobile }) => !isMobile, "phone-width checks");
+
+  for (const width of [412, 375, 320]) {
+    test(`header is one row at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      expect((await page.getByRole("banner").boundingBox())!.height).toBeLessThanOrEqual(90);
+      const box = (await menuButton(page).boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    });
+  }
+
+  test("opens over the page without moving it, and the button closes it again", async ({ page }) => {
+    await page.goto("/");
+    const top = (await page.getByRole("main").boundingBox())!.y;
+    await menuButton(page).tap();
+    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(mainNav(page).getByRole("link")).toHaveText(["▶ HOME", "RESUME", "PROJECTS", "QUALITY LOG", "CONTACT"]);
+    expect((await page.getByRole("main").boundingBox())!.y).toBe(top);
+    await menuButton(page).tap();
+    await expect(mainNav(page)).toBeHidden();
+    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("Escape closes it and returns focus to the button", async ({ page }) => {
+    await page.goto("/");
+    await menuButton(page).focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(mainNav(page).getByRole("link", { name: "HOME" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(mainNav(page)).toBeHidden();
+    await expect(menuButton(page)).toBeFocused();
+  });
+
+  test("a tap outside closes it", async ({ page }) => {
+    await page.goto("/");
+    await menuButton(page).tap();
+    await page.touchscreen.tap(200, 650);
+    await expect(mainNav(page)).toBeHidden();
+  });
+
+  test("tabbing past the last link closes it", async ({ page }) => {
+    await page.goto("/");
+    await menuButton(page).tap();
+    await mainNav(page).getByRole("link", { name: "CONTACT" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(mainNav(page)).toBeHidden();
+  });
+
+  test("choosing a link opens the page with the menu closed", async ({ page }) => {
+    await page.goto("/pt/");
+    await menuButton(page).tap();
+    await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "PROJETOS" }).tap();
+    await expect(page).toHaveURL("/pt/projects/");
+    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+test.describe("Phone menu without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test.skip(({ isMobile }) => !isMobile, "phone-width checks");
+
+  test("the links are simply visible", async ({ page }) => {
+    await page.goto("/");
+    await expect(mainNav(page).getByRole("link", { name: "CONTACT" })).toBeVisible();
+    await expect(menuButton(page)).toBeHidden();
   });
 });

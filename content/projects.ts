@@ -187,6 +187,13 @@ const albergueEn = {
     reportCaption: "The albergue's own Playwright suite, at desktop and phone size: every test green.",
     clear: "World 1 clear",
   },
+  /** The report image's numbers, shown as text on phones, where the image is too small to read. */
+  report: [
+    { value: "271", label: "passed" },
+    { value: "0", label: "failed" },
+    { value: "0", label: "flaky" },
+    { value: "28", label: "skipped" },
+  ],
   summary:
     "A booking website for my family's albergue (hostel) on the Camino de Santiago. Guests request a bed or a guided walk and confirm it with a code sent by email; the family runs the albergue from a phone-first back office.",
   role: "Product owner, QA and test strategy. Code written with Claude Code.",
@@ -252,6 +259,12 @@ const alberguePt: typeof albergueEn = {
     reportCaption: "Os testes Playwright do próprio albergue, em tamanho de computador e de telemóvel: todos verdes.",
     clear: "Mundo 1 concluído",
   },
+  report: [
+    { value: "271", label: "passaram" },
+    { value: "0", label: "falharam" },
+    { value: "0", label: "instáveis" },
+    { value: "28", label: "ignorados" },
+  ],
   summary:
     "Um site de reservas para o albergue da minha família no Caminho de Santiago. Os hóspedes pedem uma cama ou uma caminhada guiada e confirmam com um código enviado por email; a família gere o albergue num back office pensado primeiro para o telemóvel.",
   role: "Product owner, QA e estratégia de testes. Código escrito com Claude Code.",
