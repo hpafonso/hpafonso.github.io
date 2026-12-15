@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-15 (#10: layered mascot animation)_
+_Last updated: 2026-12-15 (#11: PT/EN language toggle)_
 
 ---
 
@@ -14,7 +14,7 @@ A personal portfolio + interactive resume for **Rui Rodrigues**, QA Analyst (Por
 - Showcases the products Rui builds with Claude Code, starting with the **Albergue das Veigas** site.
 - Doubles as a QA showcase: the site itself is tested with **Playwright** in CI and only deploys when the tests pass. The test results are shown on the site.
 - Audience: recruiters and hiring managers for QA Tester / QA Analyst roles.
-- Language: English for now. A PT/EN toggle is an optional later addition.
+- Languages: English (default) and European Portuguese, switched in the header (#11; see §5, Languages).
 
 ### Tone rules
 - Use game-UI wording for the theme only (PRESS START, level select, save data, CONTINUE?).
@@ -124,6 +124,17 @@ Rendering rules:
 
 Placeholders in `[brackets]` are things Rui still has to provide. Never invent them. A test (`tests/meta.spec.ts`) fails if one appears on any page.
 
+### Languages (EN / PT, #11)
+- English is at the root; Portuguese has the same paths under `/pt/`. Each language is static HTML with its own root layout (`app/(en)`, `app/(pt)`), `<html lang>`, canonical URL and `hreflang` links. Pages live once in `views/` and take a `lang`.
+- All copy is in `content/`, once per language, so a missing translation fails the type check. **Every copy change goes into both languages.**
+- Portuguese is always **pt-PT**, never Brazilian, in a neutral-formal voice ("Escolha", "Veja"). Job titles and QA terms stay in English where that's how the trade says them (QA Analyst, smoke, test plans, deploy).
+- The EN / PT switch sits beside the logo and opens the same page in the other language. There is no automatic redirect by browser language.
+- English only: the CV PDF (its Portuguese buttons say so), the Playwright report, the social card and the screenshots.
+- GitHub Pages serves a single `404.html`, so the 404 is in English and switches to Portuguese in the browser under `/pt/`.
+- New page or route: add it in both `app/` groups, `app/sitemap.ts` and `tests/routes.ts`. The accessibility, 320px, metadata and placeholder tests run on both languages.
+
+The copy below is the English one.
+
 ### Home
 - Hero, left: kicker "PLAYER 1 · PORTO, PORTUGAL _" (blinking cursor), then H1 "Hi, I'm Rui. / I find bugs / before users do." with "I find bugs" in lilac. Intro: "QA Analyst since 2020. I test web and retail systems for a living, and I build my own products with AI-assisted development, then test them properly." Buttons: "▶ PRESS START" goes to Projects; "VIEW RESUME" goes to Resume.
 - Hero, right: the **ghost with the bug net** at 6×, bobbing over a small oval shadow, with the speech bubble "Bugs, beware."
@@ -173,7 +184,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 ### Quality Log ("Save data")
 - Intro: every push runs the Playwright suite in GitHub Actions and only deploys if everything passes.
 - Four tiles: RESULT ("ALL GREEN"), TESTS, DURATION, LAST RUN. CI fills in the real values.
-- A table of suites (a real `<table>`): Suite / Spec file / Tests / Status (green PASS chip). **One row per real spec file** (home, navigation, resume, projects, contact, quality, design-system, mascot), named in `content/quality.ts`. The mockup's `nav.spec.ts` and `mobile.spec.ts` don't exist: every spec runs at desktop and phone width, which a note under the table says, with links to the Actions run and the commit.
+- A table of suites (a real `<table>`): Suite / Spec file / Tests / Status (green PASS chip). **One row per real spec file** (home, navigation, resume, projects, contact, quality, design-system, mascot, i18n, accessibility, meta), named in `content/quality.ts`. The mockup's `nav.spec.ts` and `mobile.spec.ts` don't exist: every spec runs at desktop and phone width, which a note under the table says, with links to the Actions run and the commit.
 - **How the numbers get there:** the deploy ships the exact build that was tested, plus `/quality/results.json` (written by `scripts/quality-summary.mjs` from Playwright's JSON reporter) and the full HTML report at `/report/`. The page loads the JSON when it opens, and shows a "NO DATA" state when the file is missing (local builds, PR builds).
 - Happy ghost: "All green! Deploy unlocked." Button: "OPEN FULL REPORT ▶".
 
@@ -269,7 +280,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 
 ### Backlog (after launch, one `backlog` issue each)
 - Layered mascot animation (body, hands and net animated independently; see §4). *(Done: #10.)*
-- PT/EN language toggle.
+- PT/EN language toggle. *(Done: #11.)*
 - Custom domain for the portfolio.
 - More projects as they're built.
 
@@ -283,5 +294,5 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - [x] Albergue brief, exploratory testing, what I learned: done in #25, from Rui's notes (timeline and site screenshots done in Phase 6; the report screenshot done in Phase 9 as the summary bar only, by Rui's choice, since the full report lists the back office's access rules)
 - [x] Contact form service: Formspree
 - [x] Mascot layered animation: done in #10
-- [ ] Optional PT/EN toggle
+- [x] PT/EN toggle: done in #11
 - [ ] Custom domain for the portfolio (later, optional)

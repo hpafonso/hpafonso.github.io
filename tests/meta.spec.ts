@@ -1,18 +1,18 @@
 import { test, expect } from "@playwright/test";
-import { ROUTES } from "./routes";
+import { ALL_ROUTES } from "./routes";
 
 const SITE = "https://hpafonso.github.io";
 
 test.describe("Page metadata", () => {
   test.skip(({ isMobile }) => isMobile, "metadata doesn't depend on the viewport");
 
-  for (const route of ROUTES) {
+  for (const route of ALL_ROUTES) {
     test(`${route.path} has a description, canonical URL and social card`, async ({ page }) => {
       await page.goto(route.path);
       const meta = (selector: string) => page.locator(selector).first();
       const title = await page.title();
 
-      await expect(page.locator("html")).toHaveAttribute("lang", "en");
+      await expect(page.locator("html")).toHaveAttribute("lang", route.path.startsWith("/pt/") ? "pt-PT" : "en");
       const description = await meta('meta[name="description"]').getAttribute("content");
       expect(description!.length).toBeGreaterThan(50);
       expect(description!.length).toBeLessThanOrEqual(170);
@@ -35,13 +35,14 @@ test.describe("Page metadata", () => {
   test("every page has its own title and description", async ({ page }) => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
-    for (const route of ROUTES) {
+    for (const route of ALL_ROUTES) {
       await page.goto(route.path);
       titles.add(await page.title());
       descriptions.add((await page.locator('meta[name="description"]').getAttribute("content"))!);
     }
-    expect(titles.size).toBe(ROUTES.length);
-    expect(descriptions.size).toBe(ROUTES.length);
+    // The home page and the case study are called the same in both languages.
+    expect(titles.size).toBe(ALL_ROUTES.length - 2);
+    expect(descriptions.size).toBe(ALL_ROUTES.length);
   });
 
   test("the social card image is a 1200×630 PNG", async ({ request }) => {
@@ -55,7 +56,7 @@ test.describe("Page metadata", () => {
 
   test("sitemap lists every page and robots.txt points to it", async ({ request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
-    for (const route of ROUTES) expect(sitemap).toContain(`<loc>${SITE}${route.path}</loc>`);
+    for (const route of ALL_ROUTES) expect(sitemap).toContain(`<loc>${SITE}${route.path}</loc>`);
     const robots = await (await request.get("/robots.txt")).text();
     expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);
     expect(robots).toContain("Disallow: /report/");
@@ -65,7 +66,7 @@ test.describe("Page metadata", () => {
 test.describe("No placeholders", () => {
   test.skip(({ isMobile }) => isMobile, "content doesn't depend on the viewport");
 
-  for (const path of [...ROUTES.map((r) => r.path), "/no-such-level/"]) {
+  for (const path of [...ALL_ROUTES.map((r) => r.path), "/no-such-level/", "/pt/no-such-level/"]) {
     test(`${path} has no [bracketed placeholder]`, async ({ page }) => {
       await page.goto(path);
       const placeholders = () =>
@@ -81,8 +82,8 @@ test.describe("No placeholders", () => {
       expect(await placeholders()).toEqual([]);
 
       // Each resume level shows its own text in the dialog.
-      if (path === "/resume/") {
-        for (const name of [/^LV 01/, /^LV 02/, /^LV \?\?/]) {
+      if (path.endsWith("/resume/")) {
+        for (const name of [/^(LV|NÍVEL) 01/, /^(LV|NÍVEL) 02/, /^(LV|NÍVEL) \?\?/]) {
           const level = page.getByRole("button", { name });
           await level.click();
           await expect(level).toHaveAttribute("aria-pressed", "true");

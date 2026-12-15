@@ -15,3 +15,15 @@ export const NAV_ITEMS = [
   { label: "QUALITY LOG", path: "/quality/" },
   { label: "CONTACT", path: "/contact/" },
 ] as const;
+
+/** The same pages in Portuguese (#11), under /pt/. */
+export const PT_ROUTES = [
+  { path: "/pt/", activeNav: "INÍCIO", title: /Rui Rodrigues · QA Analyst/ },
+  { path: "/pt/resume/", activeNav: "CURRÍCULO", title: /^Currículo · Rui Rodrigues$/ },
+  { path: "/pt/projects/", activeNav: "PROJETOS", title: /^Projetos · Rui Rodrigues$/ },
+  { path: "/pt/projects/albergue/", activeNav: "PROJETOS", title: /^Albergue das Veigas · Rui Rodrigues$/ },
+  { path: "/pt/quality/", activeNav: "QUALIDADE", title: /^Registo de Qualidade · Rui Rodrigues$/ },
+  { path: "/pt/contact/", activeNav: "CONTACTO", title: /^Contacto · Rui Rodrigues$/ },
+] as const;
+
+export const ALL_ROUTES = [...ROUTES, ...PT_ROUTES];

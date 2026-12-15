@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import PixelSprite from "@/components/PixelSprite";
 import SpeechBubble from "@/components/SpeechBubble";
+import type { Lang } from "@/content/i18n";
+import { LAYOUT } from "@/content/layout";
 import {
+  QUALITY,
   REPORT_URL,
   RESULTS_URL,
   formatDuration,
@@ -22,7 +25,9 @@ type State = { kind: "loading" } | { kind: "missing" } | { kind: "ready"; data: 
  * table and the ghost. The file is added after the tests pass, so the page that
  * was tested is exactly the page that ships.
  */
-export default function QualityResults() {
+export default function QualityResults({ lang }: { lang: Lang }) {
+  const t = QUALITY[lang];
+  const { newTab } = LAYOUT[lang];
   const [state, setState] = useState<State>({ kind: "loading" });
 
   useEffect(() => {
@@ -41,23 +46,23 @@ export default function QualityResults() {
   const data = state.kind === "ready" ? state.data : null;
   const green = data?.result === "pass";
   const placeholder = state.kind === "loading" ? "…" : "—";
-  const date = data ? formatRunDate(data.startedAt) : null;
+  const date = data ? formatRunDate(data.startedAt, lang) : null;
 
   const tiles = [
-    { label: "RESULT", value: data ? (green ? "ALL GREEN" : "RED") : state.kind === "loading" ? "…" : "NO DATA" },
-    { label: "TESTS", value: data ? String(data.tests) : placeholder },
-    { label: "DURATION", value: data ? formatDuration(data.durationMs) : placeholder },
-    { label: "LAST RUN", value: date ? date.day : placeholder, detail: date?.detail },
+    { id: "RESULT", label: t.tiles.result, value: data ? (green ? t.green : t.red) : state.kind === "loading" ? "…" : t.noData },
+    { id: "TESTS", label: t.tiles.tests, value: data ? String(data.tests) : placeholder },
+    { id: "DURATION", label: t.tiles.duration, value: data ? formatDuration(data.durationMs) : placeholder },
+    { id: "LAST RUN", label: t.tiles.lastRun, value: date ? date.day : placeholder, detail: date?.detail },
   ];
 
   return (
     <div className={styles.results} aria-busy={state.kind === "loading"}>
-      <section aria-label="Latest test run">
+      <section aria-label={t.latestRun}>
         <ul className={styles.tiles}>
           {tiles.map((tile) => (
-            <li key={tile.label} className={`panel ${styles.tile}`} data-tile={tile.label}>
+            <li key={tile.id} className={`panel ${styles.tile}`} data-tile={tile.id}>
               <p className={styles.tileLabel}>{tile.label}</p>
-              <p className={`${styles.tileValue} ${tile.label === "RESULT" && data && !green ? styles.red : ""}`}>
+              <p className={`${styles.tileValue} ${tile.id === "RESULT" && data && !green ? styles.red : ""}`}>
                 {tile.value}
               </p>
               {tile.detail && <p className={styles.tileDetail}>{tile.detail}</p>}
@@ -69,13 +74,13 @@ export default function QualityResults() {
       <div className={styles.tableBlock}>
         <div className={styles.tableFrame}>
           <table className={styles.table}>
-            <caption className="sr-only">Playwright suites in the latest run</caption>
+            <caption className="sr-only">{t.caption}</caption>
             <thead>
               <tr>
-                <th scope="col" className={styles.colSuite}>SUITE</th>
-                <th scope="col" className={styles.colFile}>SPEC FILE</th>
-                <th scope="col" className={styles.colTests}>TESTS</th>
-                <th scope="col" className={styles.colStatus}>STATUS</th>
+                <th scope="col" className={styles.colSuite}>{t.columns.suite}</th>
+                <th scope="col" className={styles.colFile}>{t.columns.file}</th>
+                <th scope="col" className={styles.colTests}>{t.columns.tests}</th>
+                <th scope="col" className={styles.colStatus}>{t.columns.status}</th>
               </tr>
             </thead>
             <tbody>
@@ -85,7 +90,7 @@ export default function QualityResults() {
                   return (
                     <tr key={suite.file}>
                       <th scope="row">
-                        {suiteName(suite.file)}
+                        {suiteName(suite.file, lang)}
                         {/* Phone width: the file sits under the suite name instead of in its own column. */}
                         <span className={styles.fileInline} aria-hidden="true">
                           {suite.file}
@@ -95,7 +100,7 @@ export default function QualityResults() {
                       <td className={styles.num}>{suite.tests}</td>
                       <td className={styles.num}>
                         <span className={`chip chip--pass ${pass ? "" : styles.failChip}`}>
-                          {pass ? "PASS" : "FAIL"}
+                          {pass ? t.pass : t.fail}
                         </span>
                       </td>
                     </tr>
@@ -105,8 +110,8 @@ export default function QualityResults() {
                 <tr>
                   <td colSpan={4} className={styles.empty}>
                     {state.kind === "loading"
-                      ? "Loading the latest run…"
-                      : "No test run is recorded in this build. CI adds the results when it deploys."}
+                      ? t.tableLoading
+                      : t.tableMissing}
                   </td>
                 </tr>
               )}
@@ -115,20 +120,20 @@ export default function QualityResults() {
         </div>
         {data && (
           <p className={styles.note}>
-            Each test runs at desktop and phone width
-            {data.skipped ? `; ${data.skipped} checks only apply to one width and are skipped on the other` : ""}.
-            {data.run || data.commit ? " From " : ""}
+            {t.widths}
+            {data.skipped ? t.skipped(data.skipped) : ""}.
+            {data.run ? ` ${t.from} ` : data.commit ? ` ${t.fromCommit} ` : ""}
             {data.run && (
               <a href={data.run.url} target="_blank" rel="noopener noreferrer">
-                GitHub Actions run{data.run.number ? ` #${data.run.number}` : ""}
-                <span className="sr-only"> (opens in a new tab)</span>
+                {t.run(data.run.number)}
+                <span className="sr-only"> {newTab}</span>
               </a>
             )}
-            {data.run && data.commit ? " on commit " : data.commit ? "commit " : ""}
+            {data.run && data.commit ? ` ${t.onCommit} ` : ""}
             {data.commit && (
               <a href={data.commit.url} target="_blank" rel="noopener noreferrer">
                 <code>{data.commit.sha.slice(0, 7)}</code>
-                <span className="sr-only"> (opens in a new tab)</span>
+                <span className="sr-only"> {newTab}</span>
               </a>
             )}
             {data.run || data.commit ? "." : ""}
@@ -142,16 +147,16 @@ export default function QualityResults() {
           <SpeechBubble className={styles.bubble}>
             {data
               ? green
-                ? "All green! Deploy unlocked."
-                : "Bugs found! Deploy locked."
+                ? t.bubbleGreen
+                : t.bubbleRed
               : state.kind === "loading"
-                ? "Loading save data…"
-                : "No save data yet."}
+                ? t.bubbleLoading
+                : t.bubbleMissing}
           </SpeechBubble>
         </div>
         {data && (
           <a href={REPORT_URL} className="btn">
-            OPEN FULL REPORT<span aria-hidden="true">&nbsp;▶</span>
+            {t.report}<span aria-hidden="true">&nbsp;▶</span>
           </a>
         )}
       </section>

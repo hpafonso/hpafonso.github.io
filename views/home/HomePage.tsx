@@ -1,55 +1,57 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PixelSprite from "@/components/PixelSprite";
 import SpeechBubble from "@/components/SpeechBubble";
-import { ALBERGUE_SCREENSHOTS } from "@/content/projects";
+import { FEATURED_STACK, HOME } from "@/content/home";
+import { localePath, type Lang } from "@/content/i18n";
+import { LAYOUT } from "@/content/layout";
+import { albergueScreenshots } from "@/content/projects";
+import { pageMetadata } from "@/content/site";
 import styles from "./home.module.css";
 
-const STATS = [
-  { value: "6+ YRS", label: "Hands-on QA experience" },
-  { value: "E2E · BDD", label: "Regression, acceptance, smoke & Gherkin scenarios" },
-  { value: "CI ✓", label: "This site runs Playwright tests before every deploy" },
-];
+export const homeMetadata = (lang: Lang): Metadata => pageMetadata({ lang, ...HOME[lang].meta, path: "/" });
 
-const FEATURED_STACK = ["NEXT.JS", "SUPABASE", "PLAYWRIGHT"];
+export default function HomePage({ lang }: { lang: Lang }) {
+  const t = HOME[lang];
+  const screenshot = albergueScreenshots(lang).desktop;
 
-export default function Home() {
   return (
     <main id="main" className={`page ${styles.home}`}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroText}>
           <p className={`kicker ${styles.heroKicker}`}>
-            PLAYER 1 · PORTO, PORTUGAL{" "}
+            {t.kicker}{" "}
             <span className="blink" aria-hidden="true">
               _
             </span>
           </p>
           <h1 id="hero-title" className={styles.heroTitle}>
-            Hi, I&apos;m Rui.
+            {t.headline[0]}
             <br />
-            <span className={styles.accent}>I find bugs</span>
+            <span className={styles.accent}>{t.headline[1]}</span>
             <br />
-            before users do.
+            {t.headline[2]}
           </h1>
           <p className={styles.intro}>
-            QA Analyst since 2020. I test web and retail systems for a living, and I build my own
-            products with AI-assisted development, then test them properly.
+            {t.intro}
           </p>
           <div className={styles.actions}>
-            <Link href="/projects/" className="btn">
-              <span aria-hidden="true">▶&nbsp;</span>PRESS START
+            <Link href={localePath(lang, "/projects/")} className="btn">
+              <span aria-hidden="true">▶&nbsp;</span>
+              {t.start}
             </Link>
-            <Link href="/resume/" className="btn btn--outline">
-              VIEW RESUME
+            <Link href={localePath(lang, "/resume/")} className="btn btn--outline">
+              {t.resume}
             </Link>
           </div>
         </div>
 
         <div className={styles.heroArt}>
-          <SpeechBubble className={styles.heroBubble}>Bugs, beware.</SpeechBubble>
+          <SpeechBubble className={styles.heroBubble}>{t.heroBubble}</SpeechBubble>
           <PixelSprite
             pose="net"
             scale={6}
-            alt="Hooded ghost mascot holding a bug net"
+            alt={t.heroAlt}
             bob
             className={styles.heroSprite}
           />
@@ -57,8 +59,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.stats} aria-label="At a glance">
-        {STATS.map(({ value, label }) => (
+      <section className={styles.stats} aria-label={t.statsLabel}>
+        {t.stats.map(({ value, label }) => (
           <div key={value} className={`panel ${styles.stat}`}>
             <p className={styles.statValue}>{value}</p>
             <p className={styles.statLabel}>{label}</p>
@@ -68,7 +70,7 @@ export default function Home() {
 
       <section className={styles.featured} aria-labelledby="featured-title">
         <div className={styles.featuredHeading}>
-          <p className="kicker">FEATURED PROJECT</p>
+          <p className="kicker">{t.featuredKicker}</p>
           <h2 id="featured-title" className={styles.featuredTitle}>
             Albergue das Veigas
           </h2>
@@ -77,39 +79,36 @@ export default function Home() {
         <div className={`panel card ${styles.featuredCard}`}>
           <div className={styles.screenshot}>
             <img
-              src={ALBERGUE_SCREENSHOTS.desktop.src}
-              alt={ALBERGUE_SCREENSHOTS.desktop.alt}
-              width={ALBERGUE_SCREENSHOTS.desktop.width}
-              height={ALBERGUE_SCREENSHOTS.desktop.height}
+              src={screenshot.src}
+              alt={screenshot.alt}
+              width={screenshot.width}
+              height={screenshot.height}
               loading="lazy"
             />
           </div>
           <div className={styles.featuredBody}>
             <p className={styles.featuredBlurb}>
-              Booking website for my family&apos;s albergue (hostel) on the Camino: guests confirm
-              requests with a code sent by email, and staff run it from a phone-first back office.
-              Built with Claude Code, tested with Playwright.
+              {t.featuredBlurb}
             </p>
-            <ul className={styles.chips} aria-label="Stack">
+            <ul className={styles.chips} aria-label={t.stackLabel}>
               {FEATURED_STACK.map((tech) => (
                 <li key={tech} className="chip">
                   {tech}
                 </li>
               ))}
             </ul>
-            <Link href="/projects/albergue/" className={`stretched-link ${styles.featuredCta}`}>
-              PLAY CASE STUDY<span aria-hidden="true"> ▶</span>
+            <Link href={localePath(lang, "/projects/albergue/")} className={`stretched-link ${styles.featuredCta}`}>
+              {t.featuredCta}<span aria-hidden="true"> ▶</span>
               <span className="sr-only"> (Albergue das Veigas)</span>
             </Link>
           </div>
         </div>
       </section>
 
-      <section className={`mascot-row ${styles.tip}`} aria-label="Tip">
+      <section className={`mascot-row ${styles.tip}`} aria-label={LAYOUT[lang].tipLabel}>
         <PixelSprite pose="mischievous" alt="" bob />
         <SpeechBubble className={styles.tipBubble}>
-          Psst… every page on this site is covered by automated tests.{" "}
-          <Link href="/quality/">Check the Quality Log ▶</Link>
+          {t.tip} <Link href={localePath(lang, "/quality/")}>{t.tipLink}</Link>
         </SpeechBubble>
       </section>
     </main>

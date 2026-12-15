@@ -1,9 +1,10 @@
 import Link from "next/link";
-import type { Project } from "@/content/projects";
+import { localePath, type Lang } from "@/content/i18n";
+import { PROJECTS_PAGE, type Project } from "@/content/projects";
 import styles from "./projects.module.css";
 
 /** A project card styled as a game cartridge. */
-export default function Cartridge({ project }: { project: Project }) {
+export default function Cartridge({ lang, project }: { lang: Lang; project: Project }) {
   const body = (
     <>
       <div className={styles.label} aria-hidden="true">
@@ -23,17 +24,17 @@ export default function Cartridge({ project }: { project: Project }) {
           />
         ) : (
           <span className={styles.unknown} aria-hidden="true">
-            {project.screenshotLabel}
+            ?
           </span>
         )}
       </div>
       <div className={styles.body}>
-        <span className={project.status === "LIVE" ? styles.live : styles.loading}>
+        <span className={project.live ? styles.live : styles.loading}>
           {project.status}
         </span>
         <h2 className={styles.title}>
           {project.href ? (
-            <Link href={project.href} className="stretched-link">
+            <Link href={localePath(lang, project.href)} className="stretched-link">
               {project.title}
             </Link>
           ) : (
@@ -41,7 +42,7 @@ export default function Cartridge({ project }: { project: Project }) {
           )}
         </h2>
         <p className={styles.blurb}>{project.blurb}</p>
-        <ul className={styles.tags} aria-label="Tags">
+        <ul className={styles.tags} aria-label={PROJECTS_PAGE[lang].tagsLabel}>
           {project.tags.map((tag) => (
             <li key={tag} className="chip chip--small">
               {tag}

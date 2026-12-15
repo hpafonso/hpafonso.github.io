@@ -2,19 +2,22 @@
 
 import { useState } from "react";
 import PixelSprite from "@/components/PixelSprite";
-import { DEFAULT_LEVEL, LEVELS } from "@/content/resume";
+import type { Lang } from "@/content/i18n";
+import { DEFAULT_LEVEL, RESUME } from "@/content/resume";
 import styles from "./resume.module.css";
 
 /** World-map level select: picking a level card updates the RPG dialog box below it. */
-export default function LevelSelect() {
+export default function LevelSelect({ lang }: { lang: Lang }) {
+  const t = RESUME[lang];
+  const levels = t.levels;
   const [selectedId, setSelectedId] = useState(DEFAULT_LEVEL);
-  const current = LEVELS.find((level) => level.id === selectedId) ?? LEVELS[0];
+  const current = levels.find((level) => level.id === selectedId) ?? levels[0];
 
   return (
-    <section className={styles.map} aria-label="Career levels">
+    <section className={styles.map} aria-label={t.mapLabel}>
       <div className={styles.path} aria-hidden="true" />
       <ul className={styles.levels}>
-        {LEVELS.map((level) => {
+        {levels.map((level) => {
           const selected = level.id === selectedId;
           const classes = [
             styles.level,
@@ -41,7 +44,7 @@ export default function LevelSelect() {
                       <span className={styles.levelArrow} aria-hidden="true">
                         ▼
                       </span>{" "}
-                      SELECTED
+                      {t.selected}
                     </>
                   ) : (
                     level.status
@@ -59,7 +62,7 @@ export default function LevelSelect() {
           id="level-dialog"
           className={styles.dialog}
           role="region"
-          aria-label="Level details"
+          aria-label={t.dialogLabel}
           aria-live="polite"
         >
           <p className={styles.dialogTitle}>

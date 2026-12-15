@@ -68,6 +68,7 @@ npm run test:report               # open the HTML report
 | `/projects/albergue/` | Albergue das Veigas case study |
 | `/quality/` | Quality Log |
 | `/contact/` | Contact |
+| `/pt/`, `/pt/resume/`, … | The same pages in European Portuguese |
 | `/quality/results.json`, `/report/` | Latest test summary and full Playwright report (added by CI at deploy) |
 | `/sitemap.xml`, `/robots.txt` | Generated at build |
 | anything else | 404 page ("Level not found", `out/404.html`) |
@@ -76,8 +77,9 @@ npm run test:report               # open the HTML report
 
 | Path | What's there |
 |---|---|
-| `app/` | Next.js App Router pages, `globals.css` (design tokens and shared styles), `icon.png` (favicon) |
-| `content/` | Page copy and data (resume, projects, contact, quality) and `site.ts` (page metadata helper) |
+| `app/` | Next.js App Router routes: `(en)/` and `(pt)/pt/`, each with its own root layout, plus `global-not-found.tsx` (404), `globals.css` (design tokens and shared styles), `icon.png` (favicon) |
+| `views/` | The pages themselves, shared by both languages, with their CSS modules |
+| `content/` | All page copy, in English and Portuguese (`i18n.ts` has the language helpers), and `site.ts` (page metadata helper) |
 | `components/` | Shared layout and design-system components (nav, footer, pixel sprite, speech bubble) |
 | `tests/` | Playwright specs, including `accessibility.spec.ts` (axe, keyboard, touch targets, 320px) and `meta.spec.ts` (titles, Open Graph, 404) |
 | `public/` | Static assets (logo, mascot sprites, CV, project screenshots, `og-image.png` social card) |
