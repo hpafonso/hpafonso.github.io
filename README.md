@@ -81,6 +81,6 @@ npm run test:report               # open the HTML report
 | `components/` | Shared layout and design-system components (nav, footer, pixel sprite, speech bubble) |
 | `tests/` | Playwright specs, including `accessibility.spec.ts` (axe, keyboard, touch targets, 320px) and `meta.spec.ts` (titles, Open Graph, 404) |
 | `public/` | Static assets (logo, mascot sprites, CV, project screenshots, `og-image.png` social card) |
-| `scripts/` | Screenshot and social-card capture, and the Quality Log summary |
+| `scripts/` | Screenshot and social-card capture, the mascot layer builder, and the Quality Log summary |
 | `docs/mockups/` | Approved design mockups (reference only, not shipped) |
 | `CLAUDE.md` | Project brief and decisions |

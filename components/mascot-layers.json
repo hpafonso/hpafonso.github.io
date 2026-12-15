@@ -1,0 +1,9 @@
+{
+  "pad": 6,
+  "poses": {
+    "mischievous": ["body", "flakes", "flakes1", "flakes2", "flakes3", "eyes", "eyesClosed", "handLeft", "handRight"],
+    "happy": ["body", "flakes", "flakes1", "flakes2", "flakes3", "handLeft", "handRight"],
+    "curious": ["body", "flakes", "flakes1", "flakes2", "flakes3", "eyes", "eyesClosed", "handLeft", "handRight", "mark"],
+    "net": ["body", "flakes", "flakes1", "flakes2", "flakes3", "eyes", "eyesClosed", "net", "net1", "net2", "net3"]
+  }
+}
