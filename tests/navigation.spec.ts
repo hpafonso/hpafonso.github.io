@@ -15,7 +15,7 @@ test.describe("Shared layout", () => {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
       const footer = page.getByRole("contentinfo");
-      await expect(footer).toContainText("© 2026 RUI RODRIGUES · HPAFONSO.GITHUB.IO");
+      await expect(footer).toContainText("© 2026 AFONSO RODRIGUES · HPAFONSO.GITHUB.IO");
       await expect(footer).toContainText(
         "Built with Next.js & Claude Code · Tested with Playwright on every deploy",
       );
@@ -24,7 +24,7 @@ test.describe("Shared layout", () => {
 
   test("brand links home and shows the logo", async ({ page }) => {
     await page.goto("/contact/");
-    const brand = page.getByRole("link", { name: "Rui Rodrigues, QA Analyst: home" });
+    const brand = page.getByRole("link", { name: "Afonso Rodrigues, QA Analyst: home" });
     await expect(brand.locator("img")).toHaveJSProperty("naturalWidth", 300);
     await brand.click();
     await expect(page).toHaveURL("/");
@@ -98,7 +98,7 @@ test.describe("Main navigation", () => {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "SKIP TO CONTENT" })).toBeFocused();
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: "Rui Rodrigues, QA Analyst: home" })).toBeFocused();
+    await expect(page.getByRole("link", { name: "Afonso Rodrigues, QA Analyst: home" })).toBeFocused();
   });
 });
 

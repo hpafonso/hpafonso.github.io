@@ -1,0 +1,31 @@
+/* Two-position switch: the current language is filled, like the active nav link. */
+.list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 3px solid var(--lilac);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  text-decoration: none;
+  color: var(--text-soft);
+}
+
+.link:hover {
+  color: var(--white);
+  background: var(--deep);
+}
+
+.active,
+.active:hover {
+  color: var(--white);
+  background: var(--signature);
+}

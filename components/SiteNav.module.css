@@ -9,6 +9,14 @@
   border-bottom: 4px solid var(--signature);
 }
 
+/* Brand + language switch: side by side on desktop, at both ends of the row on phones. */
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -73,5 +81,20 @@
 @media (max-width: 640px) {
   .header {
     padding: 14px 20px;
+  }
+
+  .start {
+    flex: 1 0 100%;
+    justify-content: space-between;
+    column-gap: 12px;
+  }
+
+  /* Keeps the name and the language switch on one row down to 375px. */
+  .brand {
+    gap: 10px;
+  }
+
+  .name {
+    font-size: 10px;
   }
 }

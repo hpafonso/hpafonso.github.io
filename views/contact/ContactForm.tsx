@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { EMAIL, FORMSPREE_ENDPOINT, MESSAGE_MAX, MESSAGE_MIN, NAME_MAX } from "@/content/contact";
+import type { Lang } from "@/content/i18n";
+import { CONTACT, EMAIL, FORMSPREE_ENDPOINT, MESSAGE_MAX, MESSAGE_MIN, NAME_MAX } from "@/content/contact";
 import styles from "./contact.module.css";
 
 type Field = "name" | "email" | "message";
@@ -14,29 +15,31 @@ const EMPTY: Values = { name: "", email: "", message: "" };
 // Pragmatic check: something@something.tld, no spaces.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function validate(values: Values): Errors {
+export function validate(values: Values, lang: Lang): Errors {
+  const t = CONTACT[lang].errors;
   const errors: Errors = {};
   const name = values.name.trim();
   const email = values.email.trim();
   const message = values.message.trim();
 
-  if (!name) errors.name = "Please enter your name.";
-  else if (name.length > NAME_MAX) errors.name = `Please keep your name under ${NAME_MAX} characters.`;
+  if (!name) errors.name = t.nameMissing;
+  else if (name.length > NAME_MAX) errors.name = t.nameLong;
 
-  if (!email) errors.email = "Please enter your email.";
-  else if (!EMAIL_PATTERN.test(email)) errors.email = "Please enter a valid email, like jane@company.com.";
+  if (!email) errors.email = t.emailMissing;
+  else if (!EMAIL_PATTERN.test(email)) errors.email = t.emailInvalid;
 
-  if (!message) errors.message = "Please write a message.";
+  if (!message) errors.message = t.messageMissing;
   else if (message.length < MESSAGE_MIN)
-    errors.message = `Please write at least ${MESSAGE_MIN} characters.`;
+    errors.message = t.messageShort;
   else if (message.length > MESSAGE_MAX)
-    errors.message = `Please keep your message under ${MESSAGE_MAX} characters.`;
+    errors.message = t.messageLong;
 
   return errors;
 }
 
 /** "SEND A MESSAGE" card: validates in the browser, then posts to Formspree. */
-export default function ContactForm() {
+export default function ContactForm({ lang }: { lang: Lang }) {
+  const t = CONTACT[lang].form;
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
@@ -51,7 +54,7 @@ export default function ContactForm() {
     const next = { ...values, [field]: value };
     setValues(next);
     // After the first submit attempt, errors clear as soon as a field is fixed.
-    if (submitted) setErrors(validate(next));
+    if (submitted) setErrors(validate(next, lang));
     if (status === "sent" || status === "failed") setStatus("idle");
   }
 
@@ -59,7 +62,7 @@ export default function ContactForm() {
     event.preventDefault();
     if (status === "sending") return;
     setSubmitted(true);
-    const found = validate(values);
+    const found = validate(values, lang);
     setErrors(found);
     const firstInvalid = FIELDS.find((field) => found[field]);
     if (firstInvalid) {
@@ -118,19 +121,19 @@ export default function ContactForm() {
       onSubmit={onSubmit}
     >
       <h2 id="contact-form-title" className={styles.formTitle}>
-        SEND A MESSAGE
+        {t.title}
       </h2>
 
       <div className={styles.field}>
         <label htmlFor="contact-name" className={styles.label}>
-          YOUR NAME
+          {t.name}
         </label>
         <input
           {...fieldProps("name")}
           ref={refs.name}
           type="text"
           autoComplete="name"
-          placeholder="Jane Doe"
+          placeholder={t.namePlaceholder}
           required
           maxLength={NAME_MAX}
           onChange={(e) => update("name", e.target.value)}
@@ -140,14 +143,14 @@ export default function ContactForm() {
 
       <div className={styles.field}>
         <label htmlFor="contact-email" className={styles.label}>
-          YOUR EMAIL
+          {t.email}
         </label>
         <input
           {...fieldProps("email")}
           ref={refs.email}
           type="email"
           autoComplete="email"
-          placeholder="jane@company.com"
+          placeholder={t.emailPlaceholder}
           required
           onChange={(e) => update("email", e.target.value)}
         />
@@ -156,13 +159,13 @@ export default function ContactForm() {
 
       <div className={styles.field}>
         <label htmlFor="contact-message" className={styles.label}>
-          MESSAGE
+          {t.message}
         </label>
         <textarea
           {...fieldProps("message")}
           ref={refs.message}
           className={`${styles.input} ${styles.textarea}`}
-          placeholder="Hi Rui, …"
+          placeholder={t.messagePlaceholder}
           rows={5}
           required
           minLength={MESSAGE_MIN}
@@ -177,10 +180,10 @@ export default function ContactForm() {
 
       <button type="submit" className={`btn ${styles.submit}`} disabled={status === "sending"}>
         {status === "sending" ? (
-          "SENDING…"
+          t.sending
         ) : (
           <>
-            SEND MESSAGE<span aria-hidden="true">&nbsp;▶</span>
+            {t.send}<span aria-hidden="true">&nbsp;▶</span>
           </>
         )}
       </button>
@@ -188,15 +191,16 @@ export default function ContactForm() {
       <div role="status" className={styles.statusSlot}>
         {status === "sent" && (
           <p className={`${styles.status} ${styles.sent}`}>
-            <strong>MESSAGE SENT ✓</strong> Thanks! I&apos;ll get back to you soon.
+            <strong>{t.sentTitle}</strong> {t.sentText}
           </p>
         )}
       </div>
       <div role="alert" className={styles.statusSlot}>
         {status === "failed" && (
           <p className={`${styles.status} ${styles.failed}`}>
-            <strong>MESSAGE NOT SENT.</strong> Something went wrong on the way. Please email me at{" "}
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a> instead.
+            <strong>{t.failedTitle}</strong> {t.failedText[0]}
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            {t.failedText[1]}
           </p>
         )}
       </div>

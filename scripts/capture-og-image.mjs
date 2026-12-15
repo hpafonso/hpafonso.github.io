@@ -35,7 +35,7 @@ const html = `<!doctype html>
 </style></head>
 <body>
   <div class="text">
-    <p class="kicker">RUI RODRIGUES · QA ANALYST</p>
+    <p class="kicker">AFONSO RODRIGUES · QA ANALYST</p>
     <h1>I find bugs<br><span>before users</span><br>do.</h1>
     <p class="footer">PORTO, PORTUGAL<br><b>✓</b> TESTED WITH PLAYWRIGHT</p>
   </div>

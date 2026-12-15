@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { ROUTES } from "./routes";
+import { ALL_ROUTES } from "./routes";
 
 /** WCAG 2.2 A + AA, plus axe's best practices. */
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa", "best-practice"];
@@ -30,9 +30,9 @@ const SUMMARY = {
 };
 
 test.describe("Accessibility (axe, WCAG 2.2 AA)", () => {
-  for (const route of ROUTES) {
+  for (const route of ALL_ROUTES) {
     test(`${route.path} has no violations`, async ({ page }) => {
-      if (route.path === "/quality/") {
+      if (route.path.endsWith("/quality/")) {
         await page.route("**/quality/results.json", (r) => r.fulfill({ json: SUMMARY }));
       }
       await page.goto(route.path);
@@ -43,6 +43,13 @@ test.describe("Accessibility (axe, WCAG 2.2 AA)", () => {
 
   test("the 404 page has no violations", async ({ page }) => {
     await page.goto("/no-such-level/");
+    await expectNoViolations(page);
+  });
+
+  test("the Portuguese contact form with errors shown has no violations", async ({ page }) => {
+    await page.goto("/pt/contact/");
+    await page.getByRole("button", { name: "ENVIAR" }).click();
+    await expect(page.getByText("Indique o seu nome.")).toBeVisible();
     await expectNoViolations(page);
   });
 
@@ -81,11 +88,11 @@ test.describe("Accessibility (axe, WCAG 2.2 AA)", () => {
 });
 
 test.describe("Keyboard and touch", () => {
-  for (const route of ROUTES) {
+  for (const route of ALL_ROUTES) {
     test(`${route.path}: every control is reachable by Tab, shows a focus ring, and is big enough to tap`, async ({
       page,
     }) => {
-      if (route.path === "/quality/") {
+      if (route.path.endsWith("/quality/")) {
         await page.route("**/quality/results.json", (r) => r.fulfill({ json: SUMMARY }));
       }
       await page.goto(route.path);
@@ -124,8 +131,8 @@ test.describe("Keyboard and touch", () => {
           expect.soft(info.width, `${info.key} is at least 44px wide`).toBeGreaterThanOrEqual(44);
         }
       }
-      // Skip link + logo + 5 nav links, at least.
-      expect(seen.size).toBeGreaterThanOrEqual(7);
+      // Skip link + logo + 2 languages + 5 nav links, at least.
+      expect(seen.size).toBeGreaterThanOrEqual(9);
     });
   }
 
@@ -144,7 +151,16 @@ test.describe("Responsive: 320px wide", () => {
   test.use({ viewport: { width: 320, height: 640 } });
   test.skip(({ isMobile }) => isMobile, "one run is enough");
 
-  for (const route of [...ROUTES.map((r) => r.path), "/no-such-level/"]) {
+  for (const route of ["/quality/", "/pt/quality/"]) {
+    test(`${route} with results doesn't scroll sideways`, async ({ page }) => {
+      await page.route("**/quality/results.json", (r) => r.fulfill({ json: SUMMARY }));
+      await page.goto(route);
+      await expect(page.locator("[aria-busy]")).toHaveAttribute("aria-busy", "false");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    });
+  }
+
+  for (const route of [...ALL_ROUTES.map((r) => r.path), "/no-such-level/", "/pt/no-such-level/"]) {
     test(`${route} doesn't scroll sideways`, async ({ page }) => {
       await page.goto(route);
       await page.waitForLoadState("networkidle");

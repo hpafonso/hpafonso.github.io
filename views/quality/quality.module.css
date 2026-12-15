@@ -264,3 +264,10 @@
     height: 108px;
   }
 }
+
+/* Small phones: the bubble's longest words don't fit beside the ghost. */
+@media (max-width: 380px) {
+  .mascot {
+    flex-wrap: wrap;
+  }
+}

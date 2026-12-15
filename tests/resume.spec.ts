@@ -177,10 +177,10 @@ test.describe("Resume page", () => {
   test("CV button downloads the public PDF", async ({ page, request }) => {
     const cv = page.getByRole("link", { name: "DOWNLOAD CV (PDF)" });
     await expect(cv).toBeVisible();
-    await expect(cv).toHaveAttribute("href", "/cv-rui-rodrigues.pdf");
+    await expect(cv).toHaveAttribute("href", "/cv-afonso-rodrigues.pdf");
     await expect(cv).toHaveAttribute("download", "");
 
-    const response = await request.get("/cv-rui-rodrigues.pdf");
+    const response = await request.get("/cv-afonso-rodrigues.pdf");
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("application/pdf");
     const body = await response.body();
