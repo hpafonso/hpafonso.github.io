@@ -3,7 +3,7 @@
 Living document from the planning sessions. It records every decision made so far.
 Treat it as the source of truth; ask before deviating from it.
 
-_Last updated: 2026-12-14 (Phase 9: polish & launch)_
+_Last updated: 2026-12-15 (#25: albergue case study text)_
 
 ---
 
@@ -120,7 +120,7 @@ Rendering rules:
 
 ## 5. Pages & content
 
-Placeholders in `[brackets]` are things Rui still has to provide. Never invent them.
+Placeholders in `[brackets]` are things Rui still has to provide. Never invent them. A test (`tests/meta.spec.ts`) fails if one appears on any page.
 
 ### Home
 - Hero, left: kicker "PLAYER 1 · PORTO, PORTUGAL _" (blinking cursor), then H1 "Hi, I'm Rui. / I find bugs / before users do." with "I find bugs" in lilac. Intro: "QA Analyst since 2020. I test web and retail systems for a living, and I build my own products with AI-assisted development, then test them properly." Buttons: "▶ PRESS START" goes to Projects; "VIEW RESUME" goes to Resume.
@@ -161,11 +161,11 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - Back link, kicker "CASE STUDY · WORLD 1", title and summary: a booking website for the family's albergue on the Camino de Santiago; guests request a bed or a guided walk and confirm with an emailed code; the family runs it from a phone-first back office.
 - Buttons: "▶ VISIT LIVE SITE" (https://albergue-das-veigas.vercel.app, opens in a new tab; will move to its own domain, alberguedasveigas.com per the albergue docs, via Cloudflare) and "SEE TEST RESULTS" (Quality Log).
 - Main screenshot. Info panels: My role (product owner, QA and test strategy; code written with Claude Code), Status (live on Vercel, the family already runs the albergue from its back office, moving to its own domain), Timeline "Sep 2026 – ongoing".
-- The brief `[in Rui's words]`. What I built: Next.js + Supabase; landing page and booking flow in EN/PT/ES with email one-time codes via Resend; phone-first back office (stays, bookings, availability, guests, statistics, roles, privacy tools); SMS codes planned (Twilio).
+- The brief, from Rui's own notes: his mother ran bookings by phone, WhatsApp and a paper diary; the site makes her life easier and tested his Claude Code skills; she and her business partner needed the same up-to-date information in real time. Don't name either of them. What I built: Next.js + Supabase; landing page and booking flow in EN/PT/ES with email one-time codes via Resend; phone-first back office (stays, bookings, availability, guests, statistics, roles, privacy tools); SMS codes planned (Twilio).
 - Stack chips: Next.js, Supabase, Resend, Tailwind, Vitest, Playwright, Vercel, Twilio (planned), Cloudflare (planned).
-- "How I tested it", in 4 numbered steps: (1) one command runs lint, Vitest with coverage minimums, the build, Playwright (desktop + phone) and read-only database checks; (2) hand-written Playwright tests against the live deploy; (3) end-to-end checks of the email-code flows, roles and access, refused double bookings, the language switch; (4) `[exploratory testing]`.
-- Two extra screenshot slots: mobile (real), and the Playwright report (`[placeholder]`).
-- Ghost with net: "WORLD 1 CLEAR! `[what you learned / next]`".
+- "How I tested it", in 4 numbered steps: (1) one command runs lint, Vitest with coverage minimums, the build, Playwright (desktop + phone) and read-only database checks; (2) hand-written Playwright tests against the live deploy; (3) end-to-end checks of the email-code flows, roles and access, refused double bookings, the language switch; (4) exploratory testing: in the early phases, walking the normal flows around each change by hand on the local server.
+- Two extra screenshot slots: mobile and the Playwright report (both real; the report is its summary bar only).
+- Ghost with net: "WORLD 1 CLEAR! I got much better at instructing Claude efficiently.".
 - **Screenshots** are in `public/projects/`, taken from the albergue's **public pages only** (never `/admin`) and from this site, by `node scripts/capture-screenshots.mjs`.
 
 ### Quality Log ("Save data")
@@ -278,7 +278,7 @@ Placeholders in `[brackets]` are things Rui still has to provide. Never invent t
 - [x] QAValue experience details (from the CV)
 - [x] Email, LinkedIn URL
 - [x] Web copy of the CV PDF (`public/cv-rui-rodrigues.pdf`)
-- [ ] Albergue brief (in Rui's words), exploratory testing, what I learned: **moved out of Phase 9 to #25** by Rui's call (timeline and site screenshots done in Phase 6; the report screenshot done in Phase 9 as the summary bar only, by Rui's choice, since the full report lists the back office's access rules)
+- [x] Albergue brief, exploratory testing, what I learned: done in #25, from Rui's notes (timeline and site screenshots done in Phase 6; the report screenshot done in Phase 9 as the summary bar only, by Rui's choice, since the full report lists the back office's access rules)
 - [x] Contact form service: Formspree
 - [ ] Mascot layered animation (post-launch)
 - [ ] Optional PT/EN toggle

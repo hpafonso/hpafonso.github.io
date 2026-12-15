@@ -62,6 +62,37 @@ test.describe("Page metadata", () => {
   });
 });
 
+test.describe("No placeholders", () => {
+  test.skip(({ isMobile }) => isMobile, "content doesn't depend on the viewport");
+
+  for (const path of [...ROUTES.map((r) => r.path), "/no-such-level/"]) {
+    test(`${path} has no [bracketed placeholder]`, async ({ page }) => {
+      await page.goto(path);
+      const placeholders = () =>
+        page.evaluate(() => {
+          const text = [document.title, document.body.innerText];
+          for (const el of document.querySelectorAll("[alt], [aria-label], [placeholder], meta[content]")) {
+            for (const name of ["alt", "aria-label", "placeholder", "content"]) text.push(el.getAttribute(name) ?? "");
+          }
+          return text.flatMap((t) => t.match(/\[[^\]]+\]/g) ?? []);
+        });
+
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      expect(await placeholders()).toEqual([]);
+
+      // Each resume level shows its own text in the dialog.
+      if (path === "/resume/") {
+        for (const name of [/^LV 01/, /^LV 02/, /^LV \?\?/]) {
+          const level = page.getByRole("button", { name });
+          await level.click();
+          await expect(level).toHaveAttribute("aria-pressed", "true");
+          expect(await placeholders()).toEqual([]);
+        }
+      }
+    });
+  }
+});
+
 test.describe("404 page", () => {
   test("an unknown path answers 404 with a way back", async ({ page }) => {
     const response = await page.goto("/no-such-level/");

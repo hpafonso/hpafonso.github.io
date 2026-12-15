@@ -131,7 +131,7 @@ test.describe("Albergue case study", () => {
       "Automated suite on every change",
       "Hand-written tests against the live deploy",
       "Verification flows",
-      "[Exploratory testing]",
+      "Exploratory testing",
     ]);
   });
 
@@ -179,7 +179,7 @@ test.describe("Albergue case study", () => {
 
   test("ghost with net closes the world", async ({ page }) => {
     const clear = page.getByRole("region", { name: "World 1 clear" });
-    await expect(clear).toContainText("WORLD 1 CLEAR!");
+    await expect(clear).toContainText("WORLD 1 CLEAR! I got much better at instructing Claude efficiently.");
     await expect(clear.locator("img.sprite")).toHaveAttribute("src", "/ghost-net.png");
   });
 });
