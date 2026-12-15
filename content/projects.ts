@@ -1,6 +1,7 @@
 /**
  * Projects and the Albergue das Veigas case study (CLAUDE.md §5).
- * Text in [brackets] is a placeholder Rui still has to provide. Never invent it.
+ * If Rui still has to provide a text, put it in [brackets]. Never invent it;
+ * tests/meta.spec.ts fails while any bracketed placeholder is on a page.
  * The albergue repo is private: describe it only at this level, never its
  * security internals, and show it only through public screenshots and the live link.
  */
@@ -100,7 +101,7 @@ export const ALBERGUE = {
   status: "Live on Vercel, and the family already runs the albergue from its back office. Moving to its own domain.",
   timeline: "Sep 2026 – ongoing",
   brief:
-    "[Why the albergue needed a site, who uses it, and what it had to do. Two or three sentences in your own words.]",
+    "Since she opened the albergue, my mother had taken every request by phone or WhatsApp and written it by hand in a paper diary. I built this to make her life easier, and to put my skills with Claude Code to the test. She runs the albergue with her business partner, so the main job was managing stays, with both of them seeing the same up-to-date information in real time.",
   built: [
     "A Next.js app on Supabase with two sides. Guests get a landing page and a booking flow in English, Portuguese and Spanish: they ask for a stay or a guided activity and confirm the request with a one-time code sent by email through Resend.",
     "Staff get a back office built phone-first, because that's where they use it: stays, bookings, availability, guests and statistics, with roles that decide who can see and change what, and privacy tools to export or anonymise a guest's data. SMS codes are planned.",
@@ -130,9 +131,9 @@ export const ALBERGUE = {
       text: "The email-code flows are tested end to end: a guest asks for a stay or an activity, confirms it with the code, and staff take it from request to confirmed. Roles and access, refused double bookings and the language switch are covered too.",
     },
     {
-      title: "[Exploratory testing]",
-      text: "[What you check by hand before a release: devices, browsers, edge cases]",
+      title: "Exploratory testing",
+      text: "In the early phases, after every change, I walked through the normal user flows around it by hand on my local server, on top of the unit and Playwright tests that ran for each release.",
     },
   ],
-  clear: "WORLD 1 CLEAR! [What you learned or would do next.]",
+  clear: "WORLD 1 CLEAR! I got much better at instructing Claude efficiently.",
 };
